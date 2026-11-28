@@ -2169,9 +2169,11 @@
         internalRegimento: `Regimento Interno — ${cfg.name} (${id})\n\n(Editável pelos administradores deste órgão).`,
         internalRegimentoTitle: `Regimento Interno (RI)`,
         internalRegimentoMeta: { updatedBy: FOUNDER_NICK, updatedAt: nowStamp },
+        internalRegimentoDeleted: false,
         penalCode: `Código Penal — ${cfg.name} (${id})\n\n(Editável pelos administradores deste órgão).`,
         penalCodeTitle: `Código Penal`,
         penalCodeMeta: { updatedBy: FOUNDER_NICK, updatedAt: nowStamp },
+        penalCodeDeleted: false,
         extraDocs: [],
         scripts: [],
         forumPosts: [],
@@ -2443,9 +2445,11 @@
           internalRegimento: found.internalRegimento ?? def.internalRegimento,
           internalRegimentoTitle: found.internalRegimentoTitle || def.internalRegimentoTitle,
           internalRegimentoMeta: found.internalRegimentoMeta || def.internalRegimentoMeta,
+          internalRegimentoDeleted: found.internalRegimentoDeleted === true,
           penalCode: found.penalCode ?? def.penalCode,
           penalCodeTitle: found.penalCodeTitle || def.penalCodeTitle,
           penalCodeMeta: found.penalCodeMeta || def.penalCodeMeta,
+          penalCodeDeleted: found.penalCodeDeleted === true,
           extraDocs: Array.isArray(found.extraDocs) ? found.extraDocs : [],
           scripts: Array.isArray(found.scripts) ? found.scripts : [],
           forumPosts: Array.isArray(found.forumPosts) ? found.forumPosts : [],
@@ -2518,7 +2522,8 @@
       } catch (err) {
         console.error("Erro ao salvar no Firestore:", err);
         if (footer) footer.textContent = "Modo local ativo";
-        return true;
+        showToast("Não foi possível salvar as alterações no Firebase. Tente novamente.", true);
+        return false;
       } finally {
         setTimeout(() => { isSavingToDb = false; }, 350);
       }
@@ -5524,21 +5529,6 @@
             <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">
               Navegue pelas abas acima para acessar os <strong>Documentos</strong>, <strong>Scripts</strong>, <strong>Fórum</strong> e <strong>Aulas</strong> do órgão.
             </div>
-            ${isSupremeCommand(user.nick) ? `
-              <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:11px;padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span style="font-size:0.76rem;font-weight:800;color:var(--red-bright);">Acesso Alto Comando Supremo:</span>
-                ${!isMemberHere ? `
-                  <button type="button" class="btn btn-green btn-sm" onclick="addSelfToOrg('${org.id}', '${escapeHtml(firstRoleName)}')">${ICONS.plus} Colocar-me como ${escapeHtml(firstRoleName)}</button>
-                ` : `
-                  <select id="self-org-role-select" class="form-select" style="width:auto;padding:4px 8px;font-size:0.76rem;" onchange="changeOrgMemberRole('${org.id}', '${escapeHtml(user.nick)}', this.value)">
-                    ${roleCfg.map(r => `<option value="${escapeHtml(r.name)}" ${myEntryHere?.role === r.name ? "selected" : ""}>${escapeHtml(r.name)}</option>`).join("")}
-                  </select>
-                  ${!(isFounderNick(user.nick) && org.id === "ACS") ? `
-                    <button type="button" class="btn btn-red btn-sm" onclick="removeOrgMember('${org.id}', '${escapeHtml(user.nick)}')">${ICONS.trash} Remover-me do Órgão</button>
-                  ` : ""}
-                `}
-              </div>
-            ` : ""}
             <div style="font-size:0.74rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;">Membros do Órgão (${(org.members || []).length})</div>
             ${(org.members || []).length ? (org.members || []).map(m => `
               <div class="listing-card" style="cursor:pointer;" onclick="openUserProfile('${m.nick.replace(/'/g, "\\'")}')">
@@ -5561,20 +5551,34 @@
             </div>
 
             <div class="doc-index-box">
-              <div class="doc-index-row">
-                <button type="button" class="doc-link-title" onclick="openOrgDocDetail('${org.id}', 'ri')">${escapeHtml(org.internalRegimentoTitle || "Regimento Interno (RI)")}</button>
-                ${memberControlBtnHtml}
-              </div>
-              <div class="doc-index-row">
-                <button type="button" class="doc-link-title" onclick="openOrgDocDetail('${org.id}', 'cp')">${escapeHtml(org.penalCodeTitle || "Código Penal")}</button>
-                ${memberControlBtnHtml}
-              </div>
-              ${extraDocs.map(d => `
+              ${!org.internalRegimentoDeleted ? `
                 <div class="doc-index-row">
-                  <button type="button" class="doc-link-title" onclick="openOrgDocDetail('${org.id}', '${d.id}')">${escapeHtml(d.title)}</button>
-                  ${memberControlBtnHtml}
+                  <div style="min-width:0;flex:1;">
+                    <button type="button" class="doc-link-title" onclick="openOrgDocDetail('${org.id}', 'ri')">${escapeHtml(org.internalRegimentoTitle || "Regimento Interno (RI)")}</button>
+                    <div style="font-size:0.69rem;color:var(--text-muted);margin-top:4px;">Última modificação por <strong>${escapeHtml(org.internalRegimentoMeta?.updatedBy || "Não registrado")}</strong> • ${escapeHtml(org.internalRegimentoMeta?.updatedAt || "Data não registrada")}</div>
+                  </div>
+                  ${isAdminHere ? `<div style="display:flex;gap:5px;flex-shrink:0;"><button type="button" class="btn btn-dark btn-sm" title="Editar nome e conteúdo" aria-label="Editar documento" onclick="openOrgDocEdit('${org.id}', 'ri')">${ICONS.edit}</button><button type="button" class="btn btn-red btn-sm" title="Excluir documento" aria-label="Excluir documento" onclick="deleteOrgDocument('${org.id}', 'ri')">${ICONS.trash}</button></div>` : ""}
+                </div>
+              ` : ""}
+              ${!org.penalCodeDeleted ? `
+                <div class="doc-index-row">
+                  <div style="min-width:0;flex:1;">
+                    <button type="button" class="doc-link-title" onclick="openOrgDocDetail('${org.id}', 'cp')">${escapeHtml(org.penalCodeTitle || "Código Penal")}</button>
+                    <div style="font-size:0.69rem;color:var(--text-muted);margin-top:4px;">Última modificação por <strong>${escapeHtml(org.penalCodeMeta?.updatedBy || "Não registrado")}</strong> • ${escapeHtml(org.penalCodeMeta?.updatedAt || "Data não registrada")}</div>
+                  </div>
+                  ${isAdminHere ? `<div style="display:flex;gap:5px;flex-shrink:0;"><button type="button" class="btn btn-dark btn-sm" title="Editar nome e conteúdo" aria-label="Editar documento" onclick="openOrgDocEdit('${org.id}', 'cp')">${ICONS.edit}</button><button type="button" class="btn btn-red btn-sm" title="Excluir documento" aria-label="Excluir documento" onclick="deleteOrgDocument('${org.id}', 'cp')">${ICONS.trash}</button></div>` : ""}
+                </div>
+              ` : ""}
+              ${extraDocs.filter(d => !d.deleted).map(d => `
+                <div class="doc-index-row">
+                  <div style="min-width:0;flex:1;">
+                    <button type="button" class="doc-link-title" onclick="openOrgDocDetail('${org.id}', '${d.id}')">${escapeHtml(d.title)}</button>
+                    <div style="font-size:0.69rem;color:var(--text-muted);margin-top:4px;">Última modificação por <strong>${escapeHtml(d.meta?.updatedBy || "Não registrado")}</strong> • ${escapeHtml(d.meta?.updatedAt || "Data não registrada")}</div>
+                  </div>
+                  ${isAdminHere ? `<div style="display:flex;gap:5px;flex-shrink:0;"><button type="button" class="btn btn-dark btn-sm" title="Editar nome e conteúdo" aria-label="Editar documento" onclick="openOrgDocEdit('${org.id}', '${d.id}')">${ICONS.edit}</button><button type="button" class="btn btn-red btn-sm" title="Excluir documento" aria-label="Excluir documento" onclick="deleteOrgDocument('${org.id}', '${d.id}')">${ICONS.trash}</button></div>` : ""}
                 </div>
               `).join("")}
+              ${org.internalRegimentoDeleted && org.penalCodeDeleted && !extraDocs.some(d => !d.deleted) ? `<div style="font-size:0.8rem;color:var(--text-muted);padding:8px 4px;">Nenhum documento disponível neste órgão.</div>` : ""}
             </div>
           </div>
         `;
@@ -5865,6 +5869,11 @@
     };
 
     window.openOrgDocDetail = function(orgId, target) {
+      const org = state.orgs.find(o => o.id === orgId);
+      if (!org) return;
+      if ((target === "ri" && org.internalRegimentoDeleted) || (target === "cp" && org.penalCodeDeleted) || (target !== "ri" && target !== "cp" && !(org.extraDocs || []).some(d => d.id === target && !d.deleted))) {
+        return showToast("Documento não encontrado.", true);
+      }
       selectedRoleId = orgId;
       activeOrgDocTarget = target;
       orgSubPage = "doc-detail";
@@ -5874,6 +5883,19 @@
     window.openOrgDocCreate = function(orgId) {
       selectedRoleId = orgId;
       orgSubPage = "doc-create";
+      renderCurrentView();
+    };
+
+    window.openOrgDocEdit = function(orgId, target) {
+      const actor = getCurrentUser();
+      const org = state.orgs.find(o => o.id === orgId);
+      if (!org || !actor || !isOrgAdmin(actor.nick, orgId)) return showToast("Sem permissão.", true);
+      if (target === "ri" && org.internalRegimentoDeleted) return showToast("Este documento foi excluído.", true);
+      if (target === "cp" && org.penalCodeDeleted) return showToast("Este documento foi excluído.", true);
+      if (target !== "ri" && target !== "cp" && !(org.extraDocs || []).some(d => d.id === target && !d.deleted)) return showToast("Documento não encontrado.", true);
+      selectedRoleId = orgId;
+      activeOrgDocTarget = target;
+      orgSubPage = "doc-edit";
       renderCurrentView();
     };
 
@@ -5936,18 +5958,39 @@
       }
     };
 
-    window.deleteOrgExtraDoc = async function(orgId, docId) {
+    window.deleteOrgDocument = async function(orgId, docId) {
       const actor = getCurrentUser();
       const org = state.orgs.find(o => o.id === orgId);
-      if (!org || !isOrgAdmin(actor.nick, orgId)) return showToast("Sem permissão.", true);
-      if (!(await systemConfirm("Deseja excluir permanentemente este documento?", "Excluir documento", "Excluir", true))) return;
-      org.extraDocs = (org.extraDocs || []).filter(d => d.id !== docId);
+      if (!org || !actor || !isOrgAdmin(actor.nick, orgId)) return showToast("Sem permissão.", true);
+      const docName = docId === "ri" ? (org.internalRegimentoTitle || "Regimento Interno (RI)")
+        : docId === "cp" ? (org.penalCodeTitle || "Código Penal")
+        : ((org.extraDocs || []).find(d => d.id === docId)?.title || "documento");
+      if (!(await systemConfirm(`Deseja excluir permanentemente o documento "${docName}"?`, "Excluir documento", "Excluir", true))) return;
+
+      if (docId === "ri") {
+        org.internalRegimentoDeleted = true;
+        org.internalRegimentoTitle = "";
+        org.internalRegimento = "";
+        org.internalRegimentoMeta = null;
+      } else if (docId === "cp") {
+        org.penalCodeDeleted = true;
+        org.penalCodeTitle = "";
+        org.penalCode = "";
+        org.penalCodeMeta = null;
+      } else {
+        org.extraDocs = (org.extraDocs || []).filter(d => d.id !== docId);
+      }
+
       activeOrgDocTarget = "";
       orgSubPage = "docs";
       if (await saveState()) {
         showToast("Documento apagado.");
         renderCurrentView();
       }
+    };
+
+    window.deleteOrgExtraDoc = async function(orgId, docId) {
+      return window.deleteOrgDocument(orgId, docId);
     };
 
     window.openScriptCreator = function(orgId) {
