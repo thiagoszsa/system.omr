@@ -2398,6 +2398,32 @@
       if (u) u.isAdmin = false;
     }
 
+    function purgeDeletedUserRecords(nick) {
+      if (!nick) return;
+      const lower = nick.trim().toLowerCase();
+      const removedReqIds = new Set((state.requirements || [])
+        .filter(r => [r.author, r.targetNick, r.permissor].some(v => String(v || "").trim().toLowerCase() === lower))
+        .map(r => r.id).filter(Boolean));
+      state.requirements = (state.requirements || []).filter(r =>
+        ![r.author, r.targetNick, r.permissor].some(v => String(v || "").trim().toLowerCase() === lower)
+      );
+      Object.values(state.users || {}).forEach(profile => {
+        profile.history = (profile.history || []).filter(h => {
+          if (!h || typeof h !== "object") return true;
+          if (h.reqId && removedReqIds.has(h.reqId)) return false;
+          return ![h.author, h.targetNick, h.nick].some(v => String(v || "").trim().toLowerCase() === lower);
+        });
+      });
+      state.siSecurityAlerts = (state.siSecurityAlerts || []).filter(a =>
+        String(a.nick || "").trim().toLowerCase() !== lower && !String(a.details || "").toLowerCase().includes(lower)
+      );
+      delete state.onlineSessions?.[lower];
+      delete state.activeShifts?.[lower];
+      Object.keys(state.chats || {}).forEach(key => {
+        if (key.split("::").some(part => part.toLowerCase() === lower)) delete state.chats[key];
+      });
+    }
+
     function migrateRankName(rank) {
       if (rank === "Major") return "Tenente-Coronel";
       return rank;
@@ -2521,6 +2547,19 @@
         onlineSessions: raw?.onlineSessions && typeof raw.onlineSessions === "object" ? raw.onlineSessions : {},
         documents: raw?.documents && typeof raw.documents === "object" ? raw.documents : INITIAL_STATE.documents
       };
+
+      // Remove registros órfãos deixados por perfis que já foram excluídos anteriormente.
+      const orphanedRequirements = (state.requirements || []).filter(r =>
+        (r.author && !state.users[String(r.author).trim().toLowerCase()]) ||
+        (r.targetNick && !state.users[String(r.targetNick).trim().toLowerCase()])
+      );
+      const orphanedReqIds = new Set(orphanedRequirements.map(r => r.id).filter(Boolean));
+      state.requirements = (state.requirements || []).filter(r => !orphanedRequirements.includes(r));
+      if (orphanedReqIds.size) {
+        Object.values(state.users).forEach(profile => {
+          profile.history = (profile.history || []).filter(h => !h?.reqId || !orphanedReqIds.has(h.reqId));
+        });
+      }
 
       Object.values(state.users).forEach(u => {
         if (!isFounderNick(u.nick) && (u.status === "Demitido" || u.status === "Exonerado")) {
@@ -4462,7 +4501,14 @@
         <div style="background:var(--bg-card);border:1px solid var(--border-red);border-radius:12px;padding:13px;margin-top:11px;text-align:left;">
           <div style="font-size:0.86rem;font-weight:900;color:var(--red-bright);margin-bottom:8px;">Configurações da Conta</div>
 
-          ${!target.tag ? `
+          ${isFounderNick(target.nick) ? `
+            <div style="background:var(--bg-elevated);border:1px solid var(--border-red);border-radius:10px;padding:10px;margin-bottom:10px;">
+              <div style="font-size:0.76rem;font-weight:800;margin-bottom:4px;">TAG do Fundador</div>
+              <div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:7px;">Somente o próprio Fundador pode alterar esta TAG. Membros do SI não possuem acesso a esta alteração.</div>
+              <input id="cfg-new-tag" class="form-control" maxlength="3" value="${escapeHtml(target.tag || "")}" placeholder="TAG (3 caracteres)" style="text-transform:uppercase;margin-bottom:8px;" />
+              <button type="button" class="btn btn-red btn-sm" onclick="saveOwnTagFromSettings()">Salvar minha TAG</button>
+            </div>
+          ` : !target.tag ? `
             <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:10px;padding:10px;margin-bottom:10px;">
               <div style="font-size:0.76rem;font-weight:800;margin-bottom:4px;">Criar TAG Pessoal (3 letras)</div>
               <div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:7px;">Após criada, a TAG fica bloqueada e não pode ser alterada por você (apenas pelo SI). Requer confirmação da senha atual.</div>
@@ -4607,29 +4653,24 @@
     };
 
     window.saveOwnTagFromSettings = async function() {
-      const u = getCurrentUser();
+      const u = getUser(currentUserNick);
       if (!u) return;
-      if (u.tag) return showToast("A sua TAG já foi criada e não pode ser alterada por você (somente o SI).", true);
+      const isFounderAccount = isFounderNick(u.nick);
+      if (u.tag && !isFounderAccount) return showToast("A sua TAG já foi criada e não pode ser alterada por você (somente o SI).", true);
 
       const rawTag = (document.getElementById("cfg-new-tag")?.value || "").trim().toUpperCase();
       const confirmPass = document.getElementById("cfg-tag-confirm-pass")?.value || "";
-
       if (rawTag.length !== 3) return showToast("A TAG deve ter exatamente 3 caracteres.", true);
       if (Object.values(state.users).some(other => other.tag && other.tag.toUpperCase() === rawTag && other.nick.toLowerCase() !== u.nick.toLowerCase())) {
         return showToast(`A TAG [${rawTag}] já está em uso por outro militar.`, true);
       }
-      if (!isFounderNick(u.nick) && u.password && u.password !== confirmPass) {
-        return showToast("Senha incorreta! Confirme sua senha atual para criar a TAG.", true);
-      }
-      if (!isFounderNick(u.nick) && !confirmPass) {
-        return showToast("Digite sua senha atual para confirmar a criação da TAG.", true);
-      }
-
-      if (!(await systemConfirm(`Criar a TAG [${rawTag}]? Depois de criada, apenas o SI poderá alterá-la.`, "Criar TAG"))) return;
+      if (!isFounderAccount && u.password && u.password !== confirmPass) return showToast("Senha incorreta! Confirme sua senha atual para criar a TAG.", true);
+      if (!isFounderAccount && !confirmPass) return showToast("Digite sua senha atual para confirmar a criação da TAG.", true);
+      if (!(await systemConfirm(`${isFounderAccount ? "Alterar" : "Criar"} a TAG para [${rawTag}]?`, isFounderAccount ? "Alterar TAG do Fundador" : "Criar TAG"))) return;
 
       u.tag = rawTag;
       if (await saveState()) {
-        showToast(`TAG [${rawTag}] criada com sucesso!`);
+        showToast(`TAG [${rawTag}] ${isFounderAccount ? "atualizada" : "criada"} com sucesso!`);
         renderCurrentView();
       }
     };
@@ -4662,6 +4703,7 @@
       if (isFounderNick(nick)) return showToast("Não é possível excluir a conta do Fundador (Hereseu).", true);
       if (!(await systemConfirm(`Tem certeza que deseja excluir permanentemente a conta de ${nick}?`, "Excluir conta", "Excluir", true))) return;
       purgeUserFromAllRolesAndPermissions(nick);
+      purgeDeletedUserRecords(nick);
       delete state.users[nick.toLowerCase()];
       if (await saveState()) {
         showToast(`Conta de ${nick} apagada.`);
@@ -4724,25 +4766,49 @@
     function buildRecentRequirementsHtml(type) {
       const items = (state.requirements || [])
         .filter(r => r.type === type && ["Aprovado", "Reprovado"].includes(r.status))
+        .filter(r => getUser(r.author) && (!r.targetNick || getUser(r.targetNick)))
         .sort((a, b) => parseRequirementDate(b.date) - parseRequirementDate(a.date));
+      const canDeleteAnyRequirement = isFounderNick(currentUserNick);
       return `
         <div class="card-box" style="margin-top:12px;">
           <div class="section-title"><span class="section-title-left">${ICONS.clipboard} Requerimentos recentes — ${escapeHtml(type)}</span></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px;">
             <input id="recent-req-author" class="form-control" placeholder="Filtrar Requerente" oninput="filterRecentRequirements()" />
             <input id="recent-req-target" class="form-control" placeholder="Filtrar Requerido" oninput="filterRecentRequirements()" />
           </div>
           <div id="recent-req-list">
-            ${items.length ? items.map(r => `
-              <div class="listing-card recent-req-item" data-author="${escapeHtml((r.author || "").toLowerCase())}" data-target="${escapeHtml((r.targetNick || "").toLowerCase())}" style="margin-bottom:7px;">
-                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;">
-                  <strong>${escapeHtml(r.type)} — ${escapeHtml(r.targetNick || r.author || "")}</strong>
-                  <span class="${r.status === "Aprovado" ? "badge-approved" : "badge-rejected"}">${escapeHtml(r.status)}</span>
-                </div>
-                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Requerente: ${escapeHtml(r.author || "—")} · Requerido: ${escapeHtml(r.targetNick || "—")}</div>
-                <div style="font-size:0.7rem;color:var(--text-muted);margin-top:3px;">${escapeHtml(r.date || "Data não informada")}</div>
-              </div>
-            `).join("") : '<p style="font-size:0.78rem;color:var(--text-muted);">Ainda não há requerimentos aprovados ou reprovados nesta modalidade.</p>'}
+            ${items.length ? items.map((r, i) => {
+              const target = getUser(r.targetNick);
+              const statusClass = r.status === "Aprovado" ? "badge-approved" : "badge-rejected";
+              const modalityColor = POSITIVE_REQ_TYPES.has(r.type) ? "#16a34a" : "var(--red-bright)";
+              const safeReqId = String(r.id || i).replace(/[^a-zA-Z0-9_-]/g, "_");
+              return `
+                <div class="listing-card recent-req-item" data-author="${escapeHtml((r.author || "").toLowerCase())}" data-target="${escapeHtml((r.targetNick || "").toLowerCase())}" style="display:block;margin-bottom:8px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;">
+                    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                      <img src="${habboHeadUrl(r.targetNick || r.author)}" alt="Avatar de ${escapeHtml(r.targetNick || r.author || "militar")}" style="width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border-subtle);object-fit:cover;" />
+                      <div style="min-width:0;">
+                        <strong style="font-size:0.88rem;color:${modalityColor};">${escapeHtml(r.type)}</strong>
+                        <div style="font-size:0.76rem;color:var(--text-muted);">Envolvido: <strong style="color:var(--text-main);">${escapeHtml(r.targetNick || "—")}</strong>${target ? ` (${escapeHtml(target.rank)})` : ""}</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span class="badge ${statusClass}">${escapeHtml(r.status)}</span>
+                      ${canDeleteAnyRequirement ? `<button type="button" class="btn btn-red btn-sm" title="Apagar requerimento" aria-label="Apagar requerimento" onclick="deleteAnyRequirement('${String(r.id || "").replace(/'/g, "\\'")}')">${ICONS.trash}</button>` : ""}
+                    </div>
+                  </div>
+                  <div style="font-size:0.76rem;line-height:1.5;color:var(--text-main);">
+                    <div><strong>Requerente:</strong> ${escapeHtml(r.author || "—")} [${escapeHtml(r.tagUsed || "OMR")}] · <strong>Data:</strong> ${escapeHtml(r.date || "Data não informada")}</div>
+                    ${r.newRank ? `<div><strong>Nova Patente:</strong> ${escapeHtml(r.newRank)}</div>` : ""}
+                    ${r.type === "Gratificação" ? `<div><strong>Medalhas:</strong> ${Number(r.medals) > 0 ? "+" : ""}${escapeHtml(r.medals)}</div>` : ""}
+                    ${r.endDate ? `<div><strong>Término da Licença:</strong> ${escapeHtml(r.endDate)}</div>` : ""}
+                    ${r.permissor ? `<div><strong>Permissor:</strong> ${escapeHtml(r.permissor)}</div>` : ""}
+                    ${r.proofs ? `<div><strong>Provas:</strong> ${escapeHtml(r.proofs)}</div>` : ""}
+                    ${r.obs ? `<div style="margin-top:3px;"><strong>Observações:</strong> ${escapeHtml(r.obs)}</div>` : ""}
+                    ${r.drhObs ? `<div style="color:var(--red-bright);margin-top:3px;"><strong>Parecer DRH:</strong> ${escapeHtml(r.drhObs)}</div>` : ""}
+                  </div>
+                </div>`;
+            }).join("") : '<p style="font-size:0.78rem;color:var(--text-muted);">Ainda não há requerimentos aprovados ou reprovados nesta modalidade.</p>'}
           </div>
         </div>`;
     }
@@ -4754,6 +4820,21 @@
         const matches = item.dataset.author.includes(author) && item.dataset.target.includes(target);
         item.style.display = matches ? "" : "none";
       });
+    };
+
+    window.deleteAnyRequirement = async function(reqId) {
+      if (!isFounderNick(currentUserNick)) return showToast("Somente o Fundador pode apagar requerimentos de qualquer perfil.", true);
+      const req = (state.requirements || []).find(r => String(r.id) === String(reqId));
+      if (!req) return showToast("Requerimento não encontrado.", true);
+      if (!(await systemConfirm(`Apagar permanentemente o requerimento de ${req.type} relacionado a ${req.targetNick || req.author}? O registro também será removido do histórico do perfil.`, "Apagar requerimento", "Apagar", true))) return;
+      state.requirements = (state.requirements || []).filter(r => String(r.id) !== String(reqId));
+      Object.values(state.users || {}).forEach(u => {
+        u.history = (u.history || []).filter(h => !h || String(h.reqId || "") !== String(reqId));
+      });
+      if (await saveState()) {
+        showToast("Requerimento apagado dos registros e históricos.");
+        renderCurrentView();
+      }
     };
 
     function buildReqFormHtml(user) {
@@ -6539,7 +6620,7 @@
       const actor = getCurrentUser();
       if (!actor || (!isSI(actor.nick) && !isHighAuthority(actor.nick))) return showToast("Sem permissão.", true);
       const u = getUser(targetNick);
-      if (!u || isFounderNick(targetNick)) return showToast("Conta inválida ou protegida.", true);
+      if (!u || isFounderNick(targetNick)) return showToast("Conta do Fundador protegida: somente o próprio Fundador pode alterar sua TAG.", true);
       const newTag = (document.getElementById(inputId)?.value || "").trim().toUpperCase();
       if (newTag && newTag.length !== 3) return showToast("A TAG deve ter 3 letras (ou deixe vazio para remover).", true);
       if (newTag && Object.values(state.users).some(other => other.tag && other.tag.toUpperCase() === newTag && other.nick.toLowerCase() !== u.nick.toLowerCase())) {
@@ -6558,7 +6639,7 @@
       const actor = getCurrentUser();
       if (!actor || (!isSI(actor.nick) && !isHighAuthority(actor.nick))) return showToast("Sem permissão.", true);
       const u = getUser(targetNick);
-      if (!u || isFounderNick(targetNick)) return showToast("Conta inválida ou protegida.", true);
+      if (!u || isFounderNick(targetNick)) return showToast("Conta do Fundador protegida: somente o próprio Fundador pode alterar sua senha.", true);
       const newPass = document.getElementById(inputId)?.value || "";
       if (newPass.length < 4) return showToast("A nova senha deve ter pelo menos 4 caracteres.", true);
       if (!(await systemConfirm(`Alterar a senha da conta de ${u.nick}?`, "Trocar senha"))) return;
