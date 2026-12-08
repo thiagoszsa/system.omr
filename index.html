@@ -1587,7 +1587,7 @@
       <div id="login-form-box">
         <div class="habbo-preview-box">
           <div class="habbo-head-frame">
-            <img id="login-avatar-head" src="https://www.habbo.com.br/habbo-imaging/avatarimage?user=A-Twink&headonly=1&direction=3&head_direction=3&size=l" alt="Avatar" />
+            <img id="login-avatar-head" src="https://www.habbo.com.br/habbo-imaging/avatarimage?user=Hereseu&headonly=1&direction=3&head_direction=3&size=l" alt="Avatar" />
           </div>
           <div>
             <div style="font-size:0.68rem;color:var(--text-muted);">Identificação Habbo</div>
@@ -1597,7 +1597,7 @@
 
         <div class="form-group">
           <label class="form-label">Nick do Habbo</label>
-          <input id="login-nick" class="form-control" placeholder="Ex: A-Twink" oninput="updateAuthPreview('login')" onkeydown="if(event.key==='Enter') handleLogin()" />
+          <input id="login-nick" class="form-control" placeholder="Ex: Hereseu" oninput="updateAuthPreview('login')" onkeydown="if(event.key==='Enter') handleLogin()" />
         </div>
         <div class="form-group">
           <label class="form-label">Senha</label>
@@ -1609,7 +1609,7 @@
       <div id="register-form-box" class="hidden">
         <div class="habbo-preview-box">
           <div class="habbo-head-frame">
-            <img id="reg-avatar-head" src="https://www.habbo.com.br/habbo-imaging/avatarimage?user=A-Twink&headonly=1&direction=3&head_direction=3&size=l" alt="Avatar" />
+            <img id="reg-avatar-head" src="https://www.habbo.com.br/habbo-imaging/avatarimage?user=Hereseu&headonly=1&direction=3&head_direction=3&size=l" alt="Avatar" />
           </div>
           <div>
             <div style="font-size:0.68rem;color:var(--text-muted);">Pré-visualização do Avatar</div>
@@ -1619,7 +1619,7 @@
 
         <div class="form-group">
           <label class="form-label">Nick do Habbo</label>
-          <input id="reg-nick" class="form-control" placeholder="Ex: A-Twink" oninput="updateAuthPreview('reg')" />
+          <input id="reg-nick" class="form-control" placeholder="Ex: Hereseu" oninput="updateAuthPreview('reg')" />
         </div>
         <div class="form-group">
           <label class="form-label">Crie uma Senha</label>
@@ -1837,7 +1837,7 @@
       const nick = input.value.trim();
       const img = document.getElementById(mode === "login" ? "login-avatar-head" : "reg-avatar-head");
       const lbl = document.getElementById(mode === "login" ? "login-nick-preview" : "reg-nick-preview");
-      if (img) img.src = `https://www.habbo.com.br/habbo-imaging/avatarimage?user=${encodeURIComponent(nick || "A-Twink")}&headonly=1&direction=3&head_direction=3&size=l`;
+      if (img) img.src = `https://www.habbo.com.br/habbo-imaging/avatarimage?user=${encodeURIComponent(nick || "Hereseu")}&headonly=1&direction=3&head_direction=3&size=l`;
       if (lbl) lbl.textContent = nick || (mode === "login" ? "Digite seu nick abaixo" : "Aguardando nick...");
     };
 
@@ -1918,8 +1918,8 @@
     const STATE_DOC = doc(db, "omr_state", "main");
 
     const OMR_LOGO_PATH = window.OMR_LOGO_PATH;
-    const FOUNDER_NICK = "A-Twink";
-    const FOUNDER_KEY = FOUNDER_NICK.toLowerCase();
+    let FOUNDER_NICK = "Hereseu";
+    let FOUNDER_KEY = FOUNDER_NICK.toLowerCase();
 
     const ICONS = {
       sun: `<svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
@@ -2256,6 +2256,7 @@
     let selectedProfileTab = "historico";
     let showProfileSettings = false;
     let currentReqType = "Promoção";
+    let soldierPreviewMode = false;
     let drhSelectedModality = "Todos";
     let currentDocKey = "RGM";
     let selectedListingCategory = "";
@@ -2377,6 +2378,7 @@
     function isFounderNick(nick) { return (nick || "").trim().toLowerCase() === FOUNDER_KEY; }
 
     function isSupremeCommand(nick) {
+      if (soldierPreviewMode) return false;
       if (!nick) return false;
       if (isFounderNick(nick)) return true;
       const u = getUser(nick);
@@ -2464,6 +2466,34 @@
             notifications: Array.isArray(u.notifications) ? u.notifications : [],
             lastLogin: u.lastLogin || u.date || "Sem registo"
           };
+        }
+      }
+
+      // Migração da conta blindada: A-Twink passou a utilizar o nick Hereseu.
+      const oldFounderKey = "a-twink";
+      const newFounderKey = FOUNDER_KEY;
+      if (normalizedUsers[oldFounderKey]) {
+        const oldFounder = normalizedUsers[oldFounderKey];
+        const currentNew = normalizedUsers[newFounderKey];
+        normalizedUsers[newFounderKey] = {
+          ...(currentNew || {}),
+          ...oldFounder,
+          nick: FOUNDER_NICK,
+          rank: "Fundador",
+          isAdmin: true
+        };
+        delete normalizedUsers[oldFounderKey];
+        mergedOrgs.forEach(org => (org.members || []).forEach(member => {
+          if ((member.nick || "").toLowerCase() === oldFounderKey) member.nick = FOUNDER_NICK;
+        }));
+        (raw?.requirements || []).forEach(req => {
+          if ((req.author || "").toLowerCase() === oldFounderKey) req.author = FOUNDER_NICK;
+          if ((req.targetNick || "").toLowerCase() === oldFounderKey) req.targetNick = FOUNDER_NICK;
+          if ((req.permissor || "").toLowerCase() === oldFounderKey) req.permissor = FOUNDER_NICK;
+        });
+        if (currentUserNick.toLowerCase() === oldFounderKey) {
+          currentUserNick = FOUNDER_NICK;
+          localStorage.setItem("omr_logged_nick", FOUNDER_NICK);
         }
       }
 
@@ -2565,7 +2595,10 @@
       return state.users[nick.trim().toLowerCase()] || null;
     }
 
-    function getCurrentUser() { return getUser(currentUserNick); }
+    function getCurrentUser() {
+      const user = getUser(currentUserNick);
+      return user && soldierPreviewMode ? { ...user, rank: "Soldado", isAdmin: false } : user;
+    }
 
     function pushUserNotification(targetNick, title, text) {
       const u = getUser(targetNick);
@@ -3135,6 +3168,7 @@
     }
 
     function isOrgMember(nick, orgId) {
+      if (soldierPreviewMode) return false;
       const u = getUser(nick);
       if (u && !isFounderNick(nick) && (u.status === "Demitido" || u.status === "Exonerado")) return false;
       return !!getOrgMemberEntry(orgId, nick);
@@ -3424,7 +3458,7 @@
 
       const canDrh = isOrgMember(user.nick, "DRH") || isSI(user.nick) || isHighAuthority(user.nick);
       const canSi = isSI(user.nick) || isHighAuthority(user.nick);
-      const canAdmin = isHighAuthority(user.nick);
+      const canAdmin = soldierPreviewMode ? (!!getUser(currentUserNick)?.isAdmin || isFounderNick(currentUserNick)) : isHighAuthority(user.nick);
 
       document.getElementById("nav-drh-panel").classList.toggle("hidden", !canDrh);
       document.getElementById("nav-si-panel").classList.toggle("hidden", !canSi);
@@ -3594,7 +3628,7 @@
       else if (currentRoute === "profile") innerHtml = buildProfileHtml(user);
       else if (currentRoute === "shift") innerHtml = buildShiftHtml(user);
       else if (currentRoute === "chat") innerHtml = buildChatHtml(user);
-      else if (currentRoute === "req-form") innerHtml = buildReqFormHtml(user);
+      else if (currentRoute === "req-form") innerHtml = buildReqFormHtml(user) + buildRecentRequirementsHtml(currentReqType);
       else if (currentRoute === "drh-panel") innerHtml = buildDRHPanelHtml();
       else if (currentRoute === "classes") innerHtml = buildClassesHtml(user);
       else if (currentRoute === "docs") innerHtml = buildDocsHtml(user);
@@ -4615,7 +4649,7 @@
     };
 
     window.toggleAccountStatus = async function(nick, status) {
-      if (isFounderNick(nick)) return showToast("A conta do Fundador (A-Twink) é blindada.", true);
+      if (isFounderNick(nick)) return showToast("A conta do Fundador (Hereseu) é blindada.", true);
       if (!(await systemConfirm(`Confirmar alteração do status de ${nick} para ${status}?`, "Alterar status"))) return;
       const u = getUser(nick);
       if (!u) return;
@@ -4625,7 +4659,7 @@
     };
 
     window.deleteAccount = async function(nick) {
-      if (isFounderNick(nick)) return showToast("Não é possível excluir a conta do Fundador (A-Twink).", true);
+      if (isFounderNick(nick)) return showToast("Não é possível excluir a conta do Fundador (Hereseu).", true);
       if (!(await systemConfirm(`Tem certeza que deseja excluir permanentemente a conta de ${nick}?`, "Excluir conta", "Excluir", true))) return;
       purgeUserFromAllRolesAndPermissions(nick);
       delete state.users[nick.toLowerCase()];
@@ -4680,6 +4714,47 @@
       }
       return withoutRecruta.filter(r => r !== "Supremo" && r !== "Fundador");
     }
+
+    function parseRequirementDate(value) {
+      const match = String(value || "").match(/(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}))?/);
+      if (!match) return 0;
+      return new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]), Number(match[4] || 0), Number(match[5] || 0)).getTime();
+    }
+
+    function buildRecentRequirementsHtml(type) {
+      const items = (state.requirements || [])
+        .filter(r => r.type === type && ["Aprovado", "Reprovado"].includes(r.status))
+        .sort((a, b) => parseRequirementDate(b.date) - parseRequirementDate(a.date));
+      return `
+        <div class="card-box" style="margin-top:12px;">
+          <div class="section-title"><span class="section-title-left">${ICONS.clipboard} Requerimentos recentes — ${escapeHtml(type)}</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <input id="recent-req-author" class="form-control" placeholder="Filtrar Requerente" oninput="filterRecentRequirements()" />
+            <input id="recent-req-target" class="form-control" placeholder="Filtrar Requerido" oninput="filterRecentRequirements()" />
+          </div>
+          <div id="recent-req-list">
+            ${items.length ? items.map(r => `
+              <div class="listing-card recent-req-item" data-author="${escapeHtml((r.author || "").toLowerCase())}" data-target="${escapeHtml((r.targetNick || "").toLowerCase())}" style="margin-bottom:7px;">
+                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <strong>${escapeHtml(r.type)} — ${escapeHtml(r.targetNick || r.author || "")}</strong>
+                  <span class="${r.status === "Aprovado" ? "badge-approved" : "badge-rejected"}">${escapeHtml(r.status)}</span>
+                </div>
+                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Requerente: ${escapeHtml(r.author || "—")} · Requerido: ${escapeHtml(r.targetNick || "—")}</div>
+                <div style="font-size:0.7rem;color:var(--text-muted);margin-top:3px;">${escapeHtml(r.date || "Data não informada")}</div>
+              </div>
+            `).join("") : '<p style="font-size:0.78rem;color:var(--text-muted);">Ainda não há requerimentos aprovados ou reprovados nesta modalidade.</p>'}
+          </div>
+        </div>`;
+    }
+
+    window.filterRecentRequirements = function() {
+      const author = (document.getElementById("recent-req-author")?.value || "").trim().toLowerCase();
+      const target = (document.getElementById("recent-req-target")?.value || "").trim().toLowerCase();
+      document.querySelectorAll(".recent-req-item").forEach(item => {
+        const matches = item.dataset.author.includes(author) && item.dataset.target.includes(target);
+        item.style.display = matches ? "" : "none";
+      });
+    };
 
     function buildReqFormHtml(user) {
       const type = currentReqType;
@@ -4898,7 +4973,7 @@
 
       const targetUser = getUser(targetNick);
       if (isFounderNick(targetNick) && !isFounderNick(actor.nick)) {
-        return showToast("A conta do Fundador (A-Twink) é blindada e não pode sofrer ações disciplinares ou alterações.", true);
+        return showToast("A conta do Fundador (Hereseu) é blindada e não pode sofrer ações disciplinares ou alterações.", true);
       }
 
       let newRank = "";
@@ -5037,7 +5112,7 @@
       if (!req) return;
       if (req.status !== "Pendente") return showToast("Este requerimento já foi finalizado.", true);
       if (isFounderNick(req.targetNick) && !isFounderNick(actor.nick)) {
-        return showToast("Não é permitido alterar o status ou patente da conta blindada A-Twink.", true);
+        return showToast("Não é permitido alterar o status ou patente da conta blindada Hereseu.", true);
       }
 
       const confirmLabel = decision === "Aprovado" ? "Aprovar" : decision === "Reprovado" ? "Reprovar" : "Cancelar";
@@ -6343,7 +6418,17 @@
               <div style="font-size:0.68rem;color:var(--text-muted);">Rede: <strong>${escapeHtml(netDisplay)}</strong> • Último acesso: ${escapeHtml(u.lastLogin || "Sem registo")}</div>
             </td>
             <td>
-              ${isFounderRow ? `<span style="font-size:0.72rem;color:var(--text-muted);">Conta Protegida</span>` : `
+              ${isFounderRow ? `
+                ${isFounderNick(currentUserNick) ? `
+                  <div style="display:flex;flex-direction:column;gap:5px;min-width:190px;">
+                    <span style="font-size:0.72rem;color:var(--text-muted);">Conta blindada — transferência exclusiva do Fundador</span>
+                    <div style="display:flex;gap:4px;">
+                      <input id="si-newnick-input-${safeId}" class="form-control" placeholder="Novo nick Habbo..." style="width:120px;padding:4px 7px;font-size:0.74rem;" />
+                      <button type="button" class="btn btn-red btn-sm" onclick="siTransferAccountNick('${escNick}', 'si-newnick-input-${safeId}')">Transferir meu nick</button>
+                    </div>
+                  </div>
+                ` : `<span style="font-size:0.72rem;color:var(--text-muted);">Conta Protegida</span>`}
+              ` : `
                 <div style="display:flex;flex-direction:column;gap:5px;min-width:190px;">
                   <div style="display:flex;gap:4px;">
                     <input id="si-tag-input-${safeId}" class="form-control" maxlength="3" placeholder="TAG (3)" value="${escapeHtml(u.tag || "")}" style="width:72px;padding:4px 7px;font-size:0.74rem;text-transform:uppercase;" />
@@ -6489,7 +6574,8 @@
       const actor = getCurrentUser();
       if (!actor || (!isSI(actor.nick) && !isHighAuthority(actor.nick))) return showToast("Sem permissão.", true);
       const oldUser = getUser(oldNick);
-      if (!oldUser || isFounderNick(oldNick)) return showToast("Conta não encontrada ou protegida.", true);
+      const transferringOwnFounderAccount = !!(actor && isFounderNick(actor.nick) && isFounderNick(oldNick) && actor.nick.toLowerCase() === oldNick.toLowerCase());
+      if (!oldUser || (isFounderNick(oldNick) && !transferringOwnFounderAccount)) return showToast("Conta não encontrada ou protegida.", true);
 
       const newNick = (document.getElementById(inputId)?.value || "").trim();
       if (!newNick) return showToast("Informe o novo nick existente no Habbo.", true);
@@ -6539,6 +6625,11 @@
         ...(oldUser.history || [])
       ];
 
+      if (transferringOwnFounderAccount) {
+        FOUNDER_NICK = newNick;
+        FOUNDER_KEY = newKey;
+      }
+
       state.users[newKey] = {
         ...oldUser,
         nick: newNick,
@@ -6584,6 +6675,13 @@
       return `
         <div class="card-box">
           <div class="section-title"><span class="section-title-left">${ICONS.gear} Painel de Administração</span></div>
+
+          <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:13px;">
+            <div style="font-size:0.84rem;font-weight:900;color:var(--red-bright);margin-bottom:8px;">Permissões de Soldado</div>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin:0 0 9px;">Visualize o sistema com patente Soldado e sem permissões administrativas ou de órgãos. O painel de administração permanece disponível para encerrar a pré-visualização.</p>
+            <button type="button" class="btn ${soldierPreviewMode ? "btn-green" : "btn-red"} btn-sm" onclick="toggleSoldierPreview()">${soldierPreviewMode ? "Desativar Permissões de Soldado" : "Ativar Permissões de Soldado"}</button>
+            ${soldierPreviewMode ? '<span style="margin-left:8px;font-size:0.72rem;color:var(--green);font-weight:800;">PRÉ-VISUALIZAÇÃO ATIVA</span>' : ""}
+          </div>
 
           <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:13px;">
             <div style="font-size:0.84rem;font-weight:900;color:var(--red-bright);margin-bottom:8px;">Conceder / Revogar Admin e Alterar Patente</div>
@@ -6692,6 +6790,14 @@
         </div>
       `;
     }
+
+    window.toggleSoldierPreview = function() {
+      const actor = getUser(currentUserNick);
+      if (!actor || (!isFounderNick(actor.nick) && !actor.isAdmin)) return showToast("Sem permissão.", true);
+      soldierPreviewMode = !soldierPreviewMode;
+      showToast(soldierPreviewMode ? "Pré-visualização como Soldado ativada." : "Pré-visualização como Soldado desativada.");
+      renderCurrentView();
+    };
 
     window.onAdminTargetNickInput = function(val) {
       showNickSuggestions("admin-target-nick", "admin-target-suggestions", val, "selectAdminTargetNick('__NICK__')");
