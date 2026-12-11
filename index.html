@@ -2448,20 +2448,26 @@
 
     let state = structuredClone(INITIAL_STATE);
     let currentUserNick = localStorage.getItem("omr_logged_nick") || "";
-    let currentRoute = "home";
+    const persistedNavigationState = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("omr_navigation_state") || "null");
+        return saved && typeof saved === "object" ? saved : {};
+      } catch (_) { return {}; }
+    })();
+    let currentRoute = typeof persistedNavigationState.route === "string" ? persistedNavigationState.route : "home";
     let navStack = [];
-    let selectedProfileNick = "";
-    let selectedProfileTab = "historico";
+    let selectedProfileNick = persistedNavigationState.profileNick || "";
+    let selectedProfileTab = persistedNavigationState.profileTab || "historico";
     let showProfileSettings = false;
-    let currentReqType = "Promoção";
+    let currentReqType = persistedNavigationState.reqType || "Promoção";
     let soldierPreviewMode = false;
     let drhSelectedModality = "Todos";
-    let currentDocKey = "RGM";
-    let selectedListingCategory = "";
-    let selectedRoleId = "";
-    let orgSubPage = "overview";
-    let activeOrgDocTarget = "";
-    let activeOrgForumTopicId = "";
+    let currentDocKey = persistedNavigationState.docKey || "RGM";
+    let selectedListingCategory = persistedNavigationState.listingCat || "";
+    let selectedRoleId = persistedNavigationState.roleId || "";
+    let orgSubPage = persistedNavigationState.orgSub || "overview";
+    let activeOrgDocTarget = persistedNavigationState.orgDocTarget || "";
+    let activeOrgForumTopicId = persistedNavigationState.orgForumTopicId || "";
     let orgWeekKey = getMondayKey();
     let editingScriptId = "";
     let editingAnnId = "";
@@ -3066,6 +3072,7 @@
     }, 30000);
 
     setInterval(() => {
+      checkExpiredMilitaryLicenses();
       const liveClockEl = document.getElementById("home-live-clock");
       if (liveClockEl) {
         liveClockEl.textContent = formatTimeOnly(new Date());
@@ -3728,11 +3735,20 @@
       };
     }
 
+    function persistNavigationState() {
+      try {
+        localStorage.setItem("omr_navigation_state", JSON.stringify(snapshotNavState()));
+      } catch (error) {
+        console.warn("Não foi possível salvar a página atual:", error);
+      }
+    }
+
     window.navigate = function(route, pushHistory = true) {
       if (pushHistory && currentRoute !== route) {
         navStack.push(snapshotNavState());
       }
       currentRoute = route;
+      persistNavigationState();
       showProfileSettings = false;
       notifPopoverOpen = false;
       document.getElementById("notif-popover")?.classList.add("hidden");
@@ -3853,9 +3869,11 @@
     }
 
     function renderCurrentView() {
+      checkExpiredMilitaryLicenses();
       const main = document.getElementById("main-content");
       const user = getCurrentUser();
       if (!user) return;
+      persistNavigationState();
 
       main.classList.remove("view-animate");
       void main.offsetWidth;
@@ -4502,7 +4520,7 @@
       const days = ["DOMINGO", "SEGUNDA-FEIRA", "TERÇA-FEIRA", "QUARTA-FEIRA", "QUINTA-FEIRA", "SEXTA-FEIRA", "SÁBADO"];
       const timeStr = formatTimeOnly(now);
       const users = Object.values(state.users || {});
-      const activeMilitaryCount = users.filter(u => u && u.status === "Ativo").length;
+      const activeMilitaryCount = users.length;
       const activeShiftCount = Object.keys(state.activeShifts || {}).length;
       const officialPublicationCount = (state.announcements || []).length;
       const latestAnnouncement = (state.announcements || [])[0];
@@ -4552,7 +4570,7 @@
           </section>
 
           <section class="home-stats" aria-label="Indicadores institucionais">
-            <div class="home-stat"><span class="home-stat-icon">${ICONS.users || "◉"}</span><div><small>EFETIVO ATIVO</small><strong>${activeMilitaryCount.toLocaleString("pt-BR")}</strong><span>Militares ativos</span></div></div>
+            <div class="home-stat"><span class="home-stat-icon">${ICONS.users || "◉"}</span><div><small>EFETIVO ATIVO</small><strong>${activeMilitaryCount.toLocaleString("pt-BR")}</strong><span>Usuários cadastrados</span></div></div>
             <div class="home-stat"><span class="home-stat-icon">${ICONS.clock || "◷"}</span><div><small>TURNOS ATIVOS</small><strong>${activeShiftCount.toLocaleString("pt-BR")}</strong><span>Militares em serviço agora</span></div></div>
             <div class="home-stat"><span class="home-stat-icon gold">${ICONS.megaphone || "✦"}</span><div><small>COMUNICADOS</small><strong>${officialPublicationCount.toLocaleString("pt-BR")}</strong><span>Publicações institucionais</span></div></div>
           </section>
@@ -4648,17 +4666,39 @@
       const status = linkedReq?.status || h?.status || "Registrado";
       const rawText = typeof h === "string" ? h : (h.obs || "");
       const linkedType = linkedReq?.type || String(modalityText).split(" — ")[0];
-      const isPromotionOrDemotion = ["Promoção", "Rebaixamento"].includes(linkedType);
-      const lines = rawText.split("\\n").map(l => l.trim()).filter(l => l && !l.startsWith("Observação do DRH:") && !l.startsWith("Provas:") && !l.startsWith("Permissor:") && !/^Modalidade\\s*:/i.test(l) && !/^Patente\\s*:/i.test(l))
-        .filter(l => isPromotionOrDemotion || /^Observações\\s*:/i.test(l) || !l.includes(":"))
-        .map(l => /^Motivo\\s*:/i.test(l) ? l.replace(/^Motivo\\s*:/i, "Observações:") : l);
-      const rankValue = linkedReq?.newRank || (rawText.match(/^Patente:\\s*(.+)$/im)?.[1] || "");
+      const hasRankDetail = ["Promoção", "Rebaixamento", "Contrato", "Venda"].includes(linkedType);
+      const isLicenseRecord = linkedType === "Licença";
+      // Normaliza históricos antigos e atuais, inclusive quebras gravadas como \\n.
+      const historyLines = String(rawText || "").split(/\r?\n|\\n/g).map(l => l.trim()).filter(Boolean);
+      const rankFromText = String(rawText || "").match(/Patente\s*:\s*(.*?)(?=\s+Patente\s*:|\s+Observações\s*:|\\n|\r?\n|$)/i)?.[1]?.trim() || "";
+      const rankValue = linkedReq?.newRank || rankFromText;
+      const cleanedLines = [];
+      for (const sourceLine of historyLines) {
+        const normalized = sourceLine
+          .replace(/\s+Patente\s*:\s*/gi, "\nPatente: ")
+          .replace(/\s+Observações\s*:\s*/gi, "\nObservações: ");
+        for (const part of normalized.split(/\r?\n/).map(v => v.trim()).filter(Boolean)) {
+          if (/^(Patente|Modalidade|Observação do DRH|Provas|Permissor)\s*:/i.test(part)) continue;
+          if (/^Motivo\s*:/i.test(part)) {
+            const value = part.replace(/^Motivo\s*:/i, "").trim();
+            if (!cleanedLines.some(v => /^Observações\s*:/i.test(v))) cleanedLines.push(`Observações: ${value}`);
+            continue;
+          }
+          if (/^Observações\s*:/i.test(part)) {
+            if (!cleanedLines.some(v => /^Observações\s*:/i.test(v))) cleanedLines.push(part);
+            continue;
+          }
+          if (!part.includes(":") && !cleanedLines.includes(part)) cleanedLines.push(part);
+        }
+      }
+      const lines = cleanedLines;
       const renderLine = line => {
         const idx = line.indexOf(":");
         if (idx > 0 && idx < 32) return `<div class="history-detail-row"><strong>${escapeHtml(line.slice(0,idx+1))}</strong><span>${escapeHtml(line.slice(idx+1).trim())}</span></div>`;
         return `<div class="history-detail-row plain">${escapeHtml(line)}</div>`;
       };
-      const detailLinesHtml = `${isPromotionOrDemotion && rankValue ? `<div class="history-detail-row"><strong>Patente:</strong><span>${escapeHtml(rankValue)}</span></div>` : ""}${lines.map(renderLine).join("")}`;
+      const licensePeriod = linkedReq?.endDate ? `Até ${String(linkedReq.endDate).split("-").reverse().join("/")}` : "";
+      const detailLinesHtml = `${hasRankDetail && rankValue ? `<div class="history-detail-row"><strong>Patente:</strong><span>${escapeHtml(rankValue)}</span></div>` : ""}${isLicenseRecord && licensePeriod ? `<div class="history-detail-row"><strong>Período:</strong><span>${escapeHtml(licensePeriod)}</span></div>` : ""}${lines.map(renderLine).join("")}`;
       return `
         <article class="history-item pab-history-card">
           <div class="pab-history-topline"><span class="pab-history-category">${escapeHtml(h?.category === "gratification" ? "RECONHECIMENTO" : "REGISTRO FUNCIONAL")}</span><span class="pab-history-date">${escapeHtml(h?.date || "")}</span></div>
@@ -4693,7 +4733,7 @@
         ? `<span style="color:var(--red-bright);font-weight:800;">[${escapeHtml(target.tag)}]</span>`
         : `<span style="color:var(--text-muted);font-size:0.78rem;">[TAG não definida]</span>`;
 
-      const statusColors = { "Ativo": "badge-approved", "Desativado": "badge-pending", "Pendente": "badge-pending", "Exonerado": "badge-rejected", "Demitido": "badge-rejected" };
+      const statusColors = { "Ativo": "badge-approved", "Licença": "badge-pending", "Desativado": "badge-pending", "Pendente": "badge-pending", "Exonerado": "badge-rejected", "Demitido": "badge-rejected" };
 
       const visibleHistory = (target.history || []).filter(h => {
         if (!h || typeof h !== "object") return true;
@@ -4910,7 +4950,7 @@
       const u = getUser(nick);
       if (!u) return;
       u.status = status;
-      if (status === "Demitido" || status === "Exonerado") purgeUserFromAllRolesAndPermissions(u.nick);
+      if (status === "Demitido" || status === "Exonerado") { u.rank = "Recruta"; purgeUserFromAllRolesAndPermissions(u.nick); }
       if (await saveState()) { showToast(`Estado de ${u.nick} alterado para ${status}.`); renderCurrentView(); }
     };
 
@@ -5038,11 +5078,50 @@
       });
     };
 
+    function applyApprovedLicense(req, targetUser) {
+      if (!req || !targetUser || req.type !== "Licença" || !req.endDate) return;
+      if (targetUser.status !== "Licença" || targetUser.activeLicenseReqId !== req.id) {
+        req.previousStatus = targetUser.status === "Licença" ? (targetUser.licensePreviousStatus || "Ativo") : targetUser.status;
+      }
+      targetUser.licensePreviousStatus = req.previousStatus || targetUser.licensePreviousStatus || "Ativo";
+      targetUser.activeLicenseReqId = req.id;
+      targetUser.licenseEndDate = req.endDate;
+      targetUser.status = "Licença";
+    }
+
+    function restoreLicenseStatus(req, targetUser) {
+      if (!req || !targetUser || req.type !== "Licença") return;
+      if (targetUser.activeLicenseReqId === req.id || (!targetUser.activeLicenseReqId && targetUser.status === "Licença")) {
+        targetUser.status = req.previousStatus || targetUser.licensePreviousStatus || "Ativo";
+        delete targetUser.activeLicenseReqId;
+        delete targetUser.licenseEndDate;
+        delete targetUser.licensePreviousStatus;
+      }
+    }
+
+    async function checkExpiredMilitaryLicenses() {
+      const today = new Date();
+      const todayKey = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+      let changed = false;
+      Object.values(state.users || {}).forEach(u => {
+        if (u.status === "Licença" && u.licenseEndDate && todayKey > u.licenseEndDate) {
+          const req = (state.requirements || []).find(r => String(r.id) === String(u.activeLicenseReqId));
+          u.status = u.licensePreviousStatus || req?.previousStatus || "Ativo";
+          delete u.activeLicenseReqId;
+          delete u.licenseEndDate;
+          delete u.licensePreviousStatus;
+          changed = true;
+        }
+      });
+      if (changed) await saveState();
+    }
+
     window.deleteAnyRequirement = async function(reqId) {
       if (!(isFounderNick(currentUserNick) || isOrgMember(currentUserNick, "DRH") || isSI(currentUserNick) || isHighAuthority(currentUserNick))) return showToast("Você não tem permissão para apagar requerimentos.", true);
       const req = (state.requirements || []).find(r => String(r.id) === String(reqId));
       if (!req) return showToast("Requerimento não encontrado.", true);
       if (!(await systemConfirm(`Apagar permanentemente o requerimento de ${req.type} relacionado a ${req.targetNick || req.author}? O registro também será removido do histórico do perfil.`, "Apagar requerimento", "Apagar", true))) return;
+      if (req.type === "Licença" && req.status === "Aprovado") restoreLicenseStatus(req, getUser(req.targetNick));
       state.requirements = (state.requirements || []).filter(r => String(r.id) !== String(reqId));
       Object.values(state.users || {}).forEach(u => {
         u.history = (u.history || []).filter(h => !h || String(h.reqId || "") !== String(reqId));
@@ -5444,6 +5523,11 @@
         `Alterar a situação deste requerimento de "${oldStatus}" para "${decision}"? Atenção: alterações de patente, status ou histórico já aplicadas ao militar não serão revertidas automaticamente.`,
         "Alterar decisão", "Confirmar", decision === "Reprovado"
       ))) return;
+      if (req.type === "Licença") {
+        const licenseTarget = getUser(req.targetNick);
+        if (oldStatus === "Aprovado" && decision !== "Aprovado") restoreLicenseStatus(req, licenseTarget);
+        if (decision === "Aprovado") applyApprovedLicense(req, licenseTarget);
+      }
       req.status = decision;
       req.reviewedBy = actor.nick;
       req.reviewedAt = formatDateTime();
@@ -5549,6 +5633,7 @@
           });
         } else if (req.type === "Demissão") {
           targetUser.status = "Demitido";
+          targetUser.rank = "Recruta";
           purgeUserFromAllRolesAndPermissions(targetUser.nick);
           targetUser.history.unshift({
             reqId: req.id,
@@ -5562,6 +5647,7 @@
           });
         } else if (req.type === "Exoneração") {
           targetUser.status = "Exonerado";
+          targetUser.rank = "Recruta";
           purgeUserFromAllRolesAndPermissions(targetUser.nick);
           targetUser.history.unshift({
             reqId: req.id,
@@ -5569,18 +5655,19 @@
             category: "military",
             modalityText: "Exoneração",
             isPositive: false,
-            obs: `Motivo: ${req.obs || "Sem motivo informado"}\n${promoSignature}`,
+            obs: `Observações: ${req.obs || "Sem observações"}\n${promoSignature}`,
             date: formatDateTime(),
             status: "Aprovado"
           });
         } else if (req.type === "Licença") {
+          applyApprovedLicense(req, targetUser);
           targetUser.history.unshift({
             reqId: req.id,
             author: req.author,
             category: "military",
             modalityText: "Licença Aprovada",
             isPositive: true,
-            obs: `Data de término: ${req.endDate}\nObservações: ${req.obs || "Sem observações"}\n${promoSignature}`,
+            obs: `Observações: ${req.obs || "Sem observações"}\n${promoSignature}`,
             date: formatDateTime(),
             status: "Aprovado"
           });
@@ -7509,6 +7596,35 @@
     body.light-theme .nav-item { color:#354252!important; }
     body.light-theme .nav-subitem { color:#596674!important; }
     body.light-theme .home-masthead { color:#fff!important; }
+
+    /* OMR visual refresh: wider desktop canvas, stronger hierarchy and restrained image accents. */
+    @media (min-width: 900px) {
+      .main-wrap { max-width: min(1480px, calc(100vw - 310px)); padding: 26px clamp(24px,3vw,52px) 70px; }
+      .role-directory { max-width: 100%; }
+      .role-directory-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+      .role-directory-head { min-height: 190px; padding: 34px 38px; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden; background:linear-gradient(100deg,rgba(10,17,27,.96),rgba(18,31,45,.88) 58%,rgba(45,25,34,.78)),url("Background2.jpg") center 42%/cover; }
+      .role-directory-head p { max-width:760px; }
+      .org-header-banner { min-height:116px; padding:22px 26px; border-radius:17px; background:linear-gradient(100deg,rgba(12,20,30,.95),rgba(19,31,44,.83) 62%,rgba(50,27,36,.78)),url("Background2.jpg") center 48%/cover; box-shadow:0 12px 30px rgba(0,0,0,.18); }
+      .org-subnav-tabs { gap:9px; padding:10px; margin:0 0 20px; border:1px solid var(--border-subtle); border-radius:14px; background:linear-gradient(100deg,rgba(8,13,20,.82),rgba(20,27,37,.86)),url("background1.jpg") center 55%/cover; }
+      .org-tab-btn { padding:10px 17px; border-radius:10px; font-size:.8rem; }
+      .pab-history-card { border-radius:15px!important; }
+      .pab-history-participants { max-width:900px; }
+    }
+    @media (min-width: 641px) and (max-width: 899px) {
+      .main-wrap { max-width: calc(100% - 230px); padding:22px 20px 70px; }
+      .role-directory { max-width:100%; }
+    }
+    .role-directory-head { position:relative; overflow:hidden; background:linear-gradient(105deg,rgba(12,19,29,.97),rgba(26,39,53,.9) 65%,rgba(57,29,39,.84)),url("Background2.jpg") center/cover; box-shadow:0 14px 34px rgba(0,0,0,.2); }
+    .role-directory-head:after { content:""; position:absolute; width:230px; height:230px; right:-55px; top:-90px; border:1px solid rgba(220,180,140,.2); border-radius:50%; box-shadow:0 0 0 22px rgba(255,255,255,.018),0 0 0 48px rgba(255,255,255,.014); pointer-events:none; }
+    .role-directory-card { position:relative; overflow:hidden; }
+    .role-directory-card:after { content:""; position:absolute; inset:auto 0 0; height:3px; background:linear-gradient(90deg,var(--red-primary),rgba(201,173,114,.65),transparent); opacity:.65; }
+    .org-header-banner { background-image:linear-gradient(100deg,rgba(12,20,30,.96),rgba(19,31,44,.9) 70%,rgba(50,27,36,.86)),url("Background2.jpg"); background-size:cover; background-position:center 48%; }
+    .org-subnav-tabs { background-image:linear-gradient(100deg,rgba(8,13,20,.9),rgba(20,27,37,.92)),url("background1.jpg"); background-size:cover; background-position:center 56%; padding:8px; border-radius:12px; }
+    .org-tab-btn { padding:8px 13px; border-radius:9px; }
+    .org-tab-btn.active { box-shadow:0 5px 16px rgba(220,38,38,.22); }
+    .pab-history-details { padding-top:2px; }
+    .history-detail-row { padding:9px 11px; }
+    @media(max-width:640px) { .org-subnav-tabs { padding:5px; } .org-tab-btn { padding:7px 10px; } }
   </style>
 
 </body>
