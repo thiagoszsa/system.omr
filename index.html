@@ -52,7 +52,10 @@
     }
 
     html, body {
-      background: var(--bg-dark);
+      background:
+        linear-gradient(rgba(10,14,21,0.94), rgba(10,14,21,0.97)),
+        url("background1.jpg") center top / cover fixed,
+        var(--bg-dark);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
@@ -239,7 +242,10 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--bg-panel);
+      background:
+        linear-gradient(90deg, rgba(13,18,26,0.94), rgba(24,31,43,0.91)),
+        url("Background2.jpg") center 42% / cover no-repeat,
+        var(--bg-panel);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
@@ -813,10 +819,15 @@
       align-items: center;
       text-align: center;
       padding: 16px 12px;
-      background: var(--bg-elevated);
+      background:
+        linear-gradient(180deg, rgba(18,25,35,0.76), rgba(18,25,35,0.96)),
+        url("perfil.jpg") center 38% / cover no-repeat,
+        var(--bg-elevated);
       border-radius: 13px;
       border: 1px solid var(--border-subtle);
       margin-bottom: 13px;
+      position: relative;
+      overflow: hidden;
     }
 
     .profile-circle-frame {
@@ -4636,18 +4647,24 @@
       const isPositive = typeof h === "string" ? true : !!h.isPositive;
       const status = linkedReq?.status || h?.status || "Registrado";
       const rawText = typeof h === "string" ? h : (h.obs || "");
-      const lines = rawText.split("\\n").map(l => l.trim()).filter(l => l && !l.startsWith("Observação do DRH:") && !l.startsWith("Provas:") && !l.startsWith("Permissor:"));
+      const linkedType = linkedReq?.type || String(modalityText).split(" — ")[0];
+      const isPromotionOrDemotion = ["Promoção", "Rebaixamento"].includes(linkedType);
+      const lines = rawText.split("\\n").map(l => l.trim()).filter(l => l && !l.startsWith("Observação do DRH:") && !l.startsWith("Provas:") && !l.startsWith("Permissor:") && !/^Modalidade\\s*:/i.test(l) && !/^Patente\\s*:/i.test(l))
+        .filter(l => isPromotionOrDemotion || /^Observações\\s*:/i.test(l) || !l.includes(":"))
+        .map(l => /^Motivo\\s*:/i.test(l) ? l.replace(/^Motivo\\s*:/i, "Observações:") : l);
+      const rankValue = linkedReq?.newRank || (rawText.match(/^Patente:\\s*(.+)$/im)?.[1] || "");
       const renderLine = line => {
         const idx = line.indexOf(":");
         if (idx > 0 && idx < 32) return `<div class="history-detail-row"><strong>${escapeHtml(line.slice(0,idx+1))}</strong><span>${escapeHtml(line.slice(idx+1).trim())}</span></div>`;
         return `<div class="history-detail-row plain">${escapeHtml(line)}</div>`;
       };
+      const detailLinesHtml = `${isPromotionOrDemotion && rankValue ? `<div class="history-detail-row"><strong>Patente:</strong><span>${escapeHtml(rankValue)}</span></div>` : ""}${lines.map(renderLine).join("")}`;
       return `
         <article class="history-item pab-history-card">
           <div class="pab-history-topline"><span class="pab-history-category">${escapeHtml(h?.category === "gratification" ? "RECONHECIMENTO" : "REGISTRO FUNCIONAL")}</span><span class="pab-history-date">${escapeHtml(h?.date || "")}</span></div>
           <div class="pab-history-heading"><div class="pab-history-title-wrap"><span class="pab-history-symbol ${isPositive ? "positive" : "negative"}">${isPositive ? "✦" : "!"}</span><div><h3>${escapeHtml(modalityText)}</h3><span class="pab-history-subtitle">Movimentação do histórico militar</span></div></div><div class="pab-history-actions"><span class="pab-history-status ${status === "Aprovado" ? "approved" : status === "Reprovado" ? "rejected" : ""}">${escapeHtml(status)}</span>${canDelete && historyIndex >= 0 ? `<button type="button" class="history-delete-btn pab-history-delete" title="Excluir registro do histórico" aria-label="Excluir registro do histórico" onclick="deleteMilitaryHistoryEntry('${safeNick}', ${historyIndex})">${ICONS.trash}</button>` : ""}</div></div>
           <div class="pab-history-participants"><div class="pab-participant"><img src="${habboHeadUrl(reqAuthor)}" alt="Avatar de ${escapeHtml(reqAuthor)}"/><div><small>REQUERENTE</small><strong>${escapeHtml(reqAuthor)}</strong><span>${escapeHtml(linkedReq?.tagUsed ? `[${linkedReq.tagUsed}]` : "Responsável pela solicitação")}</span></div></div><div class="pab-participant-divider">→</div><div class="pab-participant"><img src="${habboHeadUrl(reqTarget)}" alt="Avatar de ${escapeHtml(reqTarget)}"/><div><small>REQUERIDO</small><strong>${escapeHtml(reqTarget)}</strong><span>${escapeHtml(getUser(reqTarget)?.rank || "Militar")}</span></div></div></div>
-          <div class="pab-history-details">${linkedReq?.newRank ? `<div class="history-detail-row"><strong>Patente:</strong><span>${escapeHtml(linkedReq.newRank)}</span></div>` : ""}${linkedReq?.type ? `<div class="history-detail-row"><strong>Modalidade:</strong><span>${escapeHtml(linkedReq.type)}</span></div>` : ""}${lines.map(renderLine).join("")}</div>
+          <div class="pab-history-details">${detailLinesHtml}</div>
           <div class="pab-history-foot"><span>RESPONSÁVEL PELO REGISTRO</span><div><img src="${habboHeadUrl(actor)}" alt=""/><strong>${escapeHtml(actor)}</strong></div></div>
         </article>`;
     }
@@ -5338,9 +5355,7 @@
             </div>
           ` : `
             <div class="drh-card-actions">
-              <button type="button" class="btn btn-green btn-sm" onclick="manageFinalizedRequirement('${r.id}', 'Aprovado')">${ICONS.check} Aprovar</button>
-              <button type="button" class="btn btn-red btn-sm" onclick="manageFinalizedRequirement('${r.id}', 'Reprovado')">${ICONS.x} Reprovar</button>
-              <button type="button" class="btn btn-dark btn-sm" onclick="deleteAnyRequirement('${r.id}')">${ICONS.trash} Excluir</button>
+              <button type="button" class="btn btn-dark btn-sm" title="Editar status do requerimento" aria-label="Editar status do requerimento" onclick="editFinalizedRequirement('${r.id}')">${ICONS.edit} Editar status</button>
             </div>
             <div class="req-status-note">Este requerimento já foi decidido. A alteração do resultado não desfaz automaticamente mudanças de patente, status ou histórico que já tenham sido aplicadas ao militar.</div>
           `}
@@ -5394,6 +5409,22 @@
     window.selectDRHModality = function(mod) {
       drhSelectedModality = mod;
       renderCurrentView();
+    };
+
+    window.editFinalizedRequirement = async function(reqId) {
+      const actor = getCurrentUser();
+      if (!actor || !(isOrgMember(actor.nick, "DRH") || isSI(actor.nick) || isHighAuthority(actor.nick) || isFounderNick(actor.nick))) {
+        return showToast("Você não tem permissão para editar requerimentos finalizados.", true);
+      }
+      const req = (state.requirements || []).find(r => String(r.id) === String(reqId));
+      if (!req) return showToast("Requerimento não encontrado.", true);
+      if (req.status === "Pendente") return showToast("Requerimentos pendentes devem ser analisados pelos botões próprios.", true);
+      const choice = window.prompt("Editar status do requerimento:\\nDigite 1 para Aprovar\\nDigite 2 para Reprovar\\nDigite 3 para Apagar", "1");
+      if (choice === null) return;
+      if (choice.trim() === "1") return manageFinalizedRequirement(reqId, "Aprovado");
+      if (choice.trim() === "2") return manageFinalizedRequirement(reqId, "Reprovado");
+      if (choice.trim() === "3") return deleteAnyRequirement(reqId);
+      return showToast("Opção inválida. Escolha 1, 2 ou 3.", true);
     };
 
     window.manageFinalizedRequirement = async function(reqId, decision) {
@@ -5469,8 +5500,12 @@
         targetUser.history = targetUser.history || [];
 
         const shortDate = formatShortDate();
-        const tagText = req.isOrgTag ? "" : (targetUser.tag ? `[${targetUser.tag}] ` : "");
-        const promoSignature = `${targetUser.nick} ${tagText}${shortDate}`.replace(/\s+/g, " ").trim();
+        const actorTag = actor.tag || req.tagUsed || "OMR";
+        const signatureTag = req.type === "Rebaixamento" ? `[R/${actorTag}]` : `[${actorTag}]`;
+        const promoSignature = `${targetUser.nick} ${signatureTag} ${shortDate}`.replace(/\s+/g, " ").trim();
+        // A linha copiável identifica quem executou a movimentação, não a TAG pessoal do militar requerido.
+        targetUser.lastPromoLine = promoSignature;
+
         const isPositive = POSITIVE_REQ_TYPES.has(req.type) || (req.type === "Gratificação" && Number(req.medals || 0) >= 0);
 
         if (req.type === "Promoção" || req.type === "Rebaixamento") {
