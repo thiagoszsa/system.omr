@@ -2802,7 +2802,23 @@
       isSavingToDb = true;
       const footer = document.getElementById("sync-status-footer");
       try {
-        await setDoc(STATE_DOC, state);
+        // Serializa gravações gerais com as transações de requerimentos e preserva
+        // pedidos que tenham chegado de outro usuário desde a última leitura local.
+        const committedState = await runTransaction(db, async (transaction) => {
+          const snap = await transaction.get(STATE_DOC);
+          const latest = snap.exists() ? snap.data() : structuredClone(INITIAL_STATE);
+          const mergedRequirements = new Map();
+          (Array.isArray(latest.requirements) ? latest.requirements : []).forEach(req => {
+            if (req && req.id) mergedRequirements.set(String(req.id), req);
+          });
+          (Array.isArray(state.requirements) ? state.requirements : []).forEach(req => {
+            if (req && req.id) mergedRequirements.set(String(req.id), req);
+          });
+          const nextState = { ...state, requirements: [...mergedRequirements.values()] };
+          transaction.set(STATE_DOC, nextState);
+          return nextState;
+        });
+        state.requirements = committedState.requirements || [];
         if (footer) footer.textContent = "Guardado na nuvem (system-omr)";
         return true;
       } catch (err) {
@@ -2845,8 +2861,12 @@
         return;
       }
       if (!document.getElementById("app-shell")?.classList.contains("hidden")) {
-        refreshLiveWidgetsOnly();
-        if (currentRoute === "chat") refreshChatMessagesOnly();
+        if (currentRoute === "drh-panel") {
+          renderCurrentView();
+        } else {
+          refreshLiveWidgetsOnly();
+          if (currentRoute === "chat") refreshChatMessagesOnly();
+        }
       } else {
         refreshSessionUI();
       }
@@ -3128,10 +3148,19 @@
       if (forceSave) {
         await saveState();
       } else {
-        isSavingToDb = true;
-        setDoc(STATE_DOC, state).catch(() => {}).finally(() => {
-          setTimeout(() => { isSavingToDb = false; }, 350);
-        });
+        // Atualiza somente a presença usando o estado mais recente do Firestore.
+        // Nunca grava o documento inteiro neste heartbeat: isso poderia sobrescrever
+        // requerimentos enviados por outro usuário poucos milissegundos antes.
+        const sessionKey = u.nick.toLowerCase();
+        const sessionValue = { ...state.onlineSessions[sessionKey] };
+        runTransaction(db, async (transaction) => {
+          const snap = await transaction.get(STATE_DOC);
+          if (!snap.exists()) return;
+          const latest = snap.data();
+          latest.onlineSessions = latest.onlineSessions && typeof latest.onlineSessions === "object" ? latest.onlineSessions : {};
+          latest.onlineSessions[sessionKey] = sessionValue;
+          transaction.set(STATE_DOC, latest);
+        }).catch((err) => console.warn("Falha ao atualizar presença:", err));
       }
     }
 
@@ -4399,10 +4428,20 @@
       state.chatTyping = state.chatTyping || {};
       state.chatTyping[tid] = state.chatTyping[tid] || {};
       state.chatTyping[tid][u.nick.toLowerCase()] = now;
-      isSavingToDb = true;
-      setDoc(STATE_DOC, state).catch(() => {}).finally(() => {
-        setTimeout(() => { isSavingToDb = false; }, 300);
-      });
+      // A digitação no chat altera somente chatTyping. Evita sobrescrever
+      // requerimentos e demais dados compartilhados com uma cópia antiga do estado.
+      const threadKey = tid;
+      const typingNick = u.nick.toLowerCase();
+      const typingAt = now;
+      runTransaction(db, async (transaction) => {
+        const snap = await transaction.get(STATE_DOC);
+        if (!snap.exists()) return;
+        const latest = snap.data();
+        latest.chatTyping = latest.chatTyping && typeof latest.chatTyping === "object" ? latest.chatTyping : {};
+        latest.chatTyping[threadKey] = latest.chatTyping[threadKey] && typeof latest.chatTyping[threadKey] === "object" ? latest.chatTyping[threadKey] : {};
+        latest.chatTyping[threadKey][typingNick] = typingAt;
+        transaction.set(STATE_DOC, latest);
+      }).catch((err) => console.warn("Falha ao atualizar digitação do chat:", err));
     };
 
     window.promptChatAttachment = function(kind) {
