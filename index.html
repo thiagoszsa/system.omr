@@ -3855,7 +3855,22 @@
       else if (currentRoute === "profile") innerHtml = buildProfileHtml(user);
       else if (currentRoute === "shift") innerHtml = buildShiftHtml(user);
       else if (currentRoute === "chat") innerHtml = buildChatHtml(user);
-      else if (currentRoute === "req-form") innerHtml = buildReqFormHtml(user) + buildRecentRequirementsHtml(currentReqType);
+      else if (currentRoute === "req-form") innerHtml = `
+        <section class="req-workspace view-animate">
+          <header class="req-workspace-head">
+            <div class="req-workspace-mark">${ICONS.clipboard}</div>
+            <div class="req-workspace-copy">
+              <span>GESTÃO DE PESSOAL · PROTOCOLO INSTITUCIONAL</span>
+              <h1>Novo requerimento</h1>
+              <p>Preencha as informações abaixo para encaminhar a solicitação à análise competente.</p>
+            </div>
+            <div class="req-workspace-applicant"><img src="${habboHeadUrl(user.nick)}" alt=""/><span><small>REQUERENTE</small><strong>${escapeHtml(user.nick)}</strong><em>${escapeHtml(user.rank || "")}</em></span></div>
+          </header>
+          <div class="req-workspace-type"><span>MODALIDADE SELECIONADA</span><strong>${escapeHtml(currentReqType || "Requerimento")}</strong><small>Os campos e autorizações variam conforme a modalidade.</small></div>
+          <div class="req-workspace-form">${buildReqFormHtml(user)}</div>
+        </section>
+        <section class="req-recent-workspace">${buildRecentRequirementsHtml(currentReqType)}</section>
+      `;
       else if (currentRoute === "drh-panel") innerHtml = buildDRHPanelHtml();
       else if (currentRoute === "classes") innerHtml = buildClassesHtml(user);
       else if (currentRoute === "docs") innerHtml = buildDocsHtml(user);
@@ -4477,8 +4492,8 @@
       const timeStr = formatTimeOnly(now);
       const users = Object.values(state.users || {});
       const activeMilitaryCount = users.filter(u => u && u.status === "Ativo").length;
-      const pendingReqCount = (state.requirements || []).filter(r => r.status === "Pendente").length;
-      const permanentMedalistCount = (state.permanentMedalists || []).length;
+      const activeShiftCount = Object.keys(state.activeShifts || {}).length;
+      const officialPublicationCount = (state.announcements || []).length;
       const latestAnnouncement = (state.announcements || [])[0];
       const canPostAnn = isHighAuthority(user.nick)
         || isOrgAdmin(user.nick, "SI") || isOrgAdmin(user.nick, "BAEP") || isOrgAdmin(user.nick, "CITE")
@@ -4527,8 +4542,8 @@
 
           <section class="home-stats" aria-label="Indicadores institucionais">
             <div class="home-stat"><span class="home-stat-icon">${ICONS.users || "◉"}</span><div><small>EFETIVO ATIVO</small><strong>${activeMilitaryCount.toLocaleString("pt-BR")}</strong><span>Militares ativos</span></div></div>
-            <div class="home-stat"><span class="home-stat-icon">${ICONS.clipboard}</span><div><small>EM TRAMITAÇÃO</small><strong>${pendingReqCount.toLocaleString("pt-BR")}</strong><span>Requerimentos pendentes</span></div></div>
-            <div class="home-stat"><span class="home-stat-icon gold">✦</span><div><small>GALERIA DE HONRA</small><strong>${permanentMedalistCount.toLocaleString("pt-BR")}</strong><span>Medalhistas permanentes</span></div></div>
+            <div class="home-stat"><span class="home-stat-icon">${ICONS.clock || "◷"}</span><div><small>TURNOS ATIVOS</small><strong>${activeShiftCount.toLocaleString("pt-BR")}</strong><span>Militares em serviço agora</span></div></div>
+            <div class="home-stat"><span class="home-stat-icon gold">${ICONS.megaphone || "✦"}</span><div><small>COMUNICADOS</small><strong>${officialPublicationCount.toLocaleString("pt-BR")}</strong><span>Publicações institucionais</span></div></div>
           </section>
 
           <section class="home-search-panel"><div class="home-panel-heading"><div><span class="home-section-index">01 / CONSULTA</span><h2>Localizar militar</h2><p>Pesquise pelo nick para consultar o perfil e os registros funcionais.</p></div><span class="home-heading-symbol">${ICONS.search || "⌕"}</span></div><div class="home-search-field nick-match-wrap"><span>${ICONS.search || "⌕"}</span><input id="home-search-input" class="search-input" placeholder="Digite o nick do militar..." oninput="filterHomeSearch(this.value)" onblur="setTimeout(() => hideNickSuggestions('home-search-results'), 150)"/><div id="home-search-results" class="nick-suggestions-box"></div></div></section>
@@ -5730,20 +5745,47 @@
       const titles = { RGM: "Regimento Geral Militar (RGM)", RDM: "Regulamento Disciplinar Militar (RDM)", IDI: "Instrução de Defesa Institucional (IDI)" };
       const canEdit = isHighAuthority(user.nick) || isOrgAdmin(user.nick, "COR") || isOrgAdmin(user.nick, "SCP");
       const content = state.documents[currentDocKey] || "";
+      const docTitle = titles[currentDocKey] || currentDocKey;
       return `
-        <div class="card-box">
-          <div class="section-title"><span class="section-title-left">${ICONS.scroll} ${escapeHtml(titles[currentDocKey] || currentDocKey)}</span></div>
-          <div style="display:flex;gap:6px;margin-bottom:11px;flex-wrap:wrap;">
-            <button type="button" class="btn ${currentDocKey === "RGM" ? "btn-red" : "btn-dark"} btn-sm" onclick="openDoc('RGM')">RGM</button>
-            <button type="button" class="btn ${currentDocKey === "RDM" ? "btn-red" : "btn-dark"} btn-sm" onclick="openDoc('RDM')">RDM</button>
-            <button type="button" class="btn ${currentDocKey === "IDI" ? "btn-red" : "btn-dark"} btn-sm" onclick="openDoc('IDI')">IDI</button>
+        <section class="official-document-view">
+          <div class="document-breadcrumb"><span>INÍCIO</span><i>›</i><span>DOCUMENTOS</span><i>›</i><strong>${escapeHtml(currentDocKey)}</strong></div>
+          <header class="document-page-heading">
+            <div class="document-heading-icon">${ICONS.scroll}</div>
+            <div><span>ACERVO NORMATIVO · POLÍCIA OMR</span><h1>${escapeHtml(docTitle)}</h1><p>Publicação institucional para consulta e orientação dos integrantes.</p></div>
+          </header>
+          <nav class="document-tabs" aria-label="Documentos oficiais">
+            <button type="button" class="${currentDocKey === "RGM" ? "active" : ""}" onclick="openDoc('RGM')">RGM <small>Regimento</small></button>
+            <button type="button" class="${currentDocKey === "RDM" ? "active" : ""}" onclick="openDoc('RDM')">RDM <small>Disciplina</small></button>
+            <button type="button" class="${currentDocKey === "IDI" ? "active" : ""}" onclick="openDoc('IDI')">IDI <small>Diretrizes</small></button>
+          </nav>
+          <div class="document-publication-meta">
+            <span><b>OMR</b> · DOCUMENTO OFICIAL</span><span>VERSÃO INSTITUCIONAL</span>
           </div>
           ${canEdit ? `
-            ${buildBBCodeToolbar("doc-editor-textarea", true)}
-            <textarea id="doc-editor-textarea" class="form-textarea" rows="12">${escapeHtml(content)}</textarea>
-            <button type="button" class="btn btn-red" style="margin-top:9px;" onclick="saveGeneralDoc()">Guardar Alterações do Documento</button>
-          ` : `<div class="bb-content-rendered" style="background:var(--bg-elevated);padding:13px;border-radius:10px;font-size:0.84rem;">${renderBBCode(content)}</div>`}
-        </div>
+            <section class="document-editor-panel">
+              <div class="document-editor-title"><div><span>ÁREA RESTRITA</span><strong>Editar publicação</strong></div><small>As alterações são salvas no acervo institucional.</small></div>
+              ${buildBBCodeToolbar("doc-editor-textarea", true)}
+              <textarea id="doc-editor-textarea" class="form-textarea" rows="12">${escapeHtml(content)}</textarea>
+              <button type="button" class="btn btn-red" style="margin-top:10px;" onclick="saveGeneralDoc()">${ICONS.check} Guardar alterações</button>
+            </section>
+          ` : ""}
+          <article class="official-document-paper">
+            <div class="document-paper-cover">
+              <div class="document-paper-seal"><img src="habbo_avatar.png" alt="Emblema Polícia OMR"/></div>
+              <span>POLÍCIA OMR</span>
+              <h2>${escapeHtml(docTitle)}</h2>
+              <i></i>
+              <small>ORGANIZAÇÃO MILITAR RENASCENTE</small>
+              <em>DOCUMENTO INSTITUCIONAL</em>
+            </div>
+            <div class="document-paper-body">
+              <div class="document-paper-running-head"><span>${escapeHtml(currentDocKey)} · ACERVO NORMATIVO</span><span>POLÍCIA OMR</span></div>
+              <div class="document-paper-content bb-content-rendered">${renderBBCode(content) || '<p>Este documento ainda não possui conteúdo publicado.</p>'}</div>
+              <div class="document-paper-end"><span>FIM DA PUBLICAÇÃO</span><i></i><small>ORGANIZAÇÃO MILITAR RENASCENTE</small></div>
+            </div>
+          </article>
+          <p class="document-reader-note">Visualização de leitura · O conteúdo publicado é apresentado em formato documental.</p>
+        </section>
       `;
     }
 
@@ -5757,27 +5799,29 @@
     function buildRolesHtml(user) {
       if (!selectedRoleId) {
         return `
-          <div class="card-box">
-            <div class="section-title"><span class="section-title-left">${ICONS.shield} Funções e Órgãos da Polícia OMR</span></div>
+          <div class="role-directory">
+            <header class="role-directory-head">
+              <span class="role-directory-kicker">ESTRUTURA ORGANIZACIONAL · OMR</span>
+              <h1>Funções e órgãos</h1>
+              <p>Consulte os setores da instituição, suas atribuições e os espaços funcionais disponíveis.</p>
+              <div class="role-directory-meta"><span>${ICONS.shield} ${state.orgs.length} setores cadastrados</span><span>${ICONS.users} Acesso conforme vínculo e permissão</span></div>
+            </header>
+            <div class="role-directory-grid">
             ${state.orgs.map(o => {
               const isMember = isOrgMember(user.nick, o.id);
               const myEntry = getOrgMemberEntry(o.id, user.nick);
               const hasAccess = canViewAndEditOrg(user.nick, o.id);
               const rankText = isMember ? myEntry.role : (isSupremeCommand(user.nick) ? "Alto Comando Supremo" : "Sem função");
               return `
-                <button type="button" class="role-hub-btn" onclick="openOrgWorkspace('${o.id}')">
-                  <div class="role-hub-left">
-                    <img src="${o.emblem || OMR_LOGO_PATH}" alt="${o.id}" class="emblem-img-lg" />
-                    <div class="role-hub-title">
-                      ${escapeHtml(o.name)} (${o.id}) <span class="role-hub-rank">— ${escapeHtml(rankText)}</span>
-                    </div>
-                  </div>
-                  <span style="color:var(--red-bright);display:flex;align-items:center;gap:4px;font-size:0.74rem;font-weight:800;flex-shrink:0;">
-                    ${hasAccess ? "Acessar" : "Ver"} ${ICONS.chevronRight}
-                  </span>
+                <button type="button" class="role-hub-btn role-directory-card" onclick="openOrgWorkspace('${o.id}')">
+                  <div class="role-directory-card-top"><img src="${o.emblem || OMR_LOGO_PATH}" alt="${o.id}" class="emblem-img-lg" /><span class="role-directory-access">${hasAccess ? "ACESSO DISPONÍVEL" : "CONSULTA"}</span></div>
+                  <div class="role-hub-title">${escapeHtml(o.name)}</div>
+                  <div class="role-directory-code">${escapeHtml(o.id)} <i></i> ${escapeHtml(rankText)}</div>
+                  <div class="role-directory-open">${hasAccess ? "Abrir espaço funcional" : "Consultar setor"} ${ICONS.chevronRight}</div>
                 </button>
               `;
             }).join("")}
+            </div>
           </div>
         `;
       }
@@ -7282,5 +7326,155 @@
     updateAuthPreview("reg");
     refreshSessionUI();
   </script>
+
+  <style id="omr-professional-refinement">
+    :root { --omr-ink:#111923; --omr-panel:#18222d; --omr-line:rgba(190,204,218,.16); --omr-rose:#c77d86; --omr-gold:#c9ad72; }
+    /* Home: sharper dashboard hierarchy */
+    .omr-home { max-width:1180px; margin:0 auto; padding:clamp(12px,2vw,24px); }
+    .home-masthead { border:1px solid rgba(190,204,218,.20)!important; border-radius:24px!important; background:radial-gradient(circle at 84% 16%,rgba(199,125,134,.16),transparent 32%),linear-gradient(125deg,#101923 0%,#182431 58%,#241c25 100%)!important; box-shadow:0 22px 55px rgba(0,0,0,.25)!important; }
+    .home-masthead-copy h1 { letter-spacing:-.045em!important; font-size:clamp(1.9rem,5vw,3.1rem)!important; }
+    .home-eyebrow { color:#e1a5ab!important; letter-spacing:.14em!important; }
+    .home-profile-plaque { border:1px solid rgba(201,173,114,.38)!important; background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.018))!important; border-radius:20px!important; }
+    .home-stats { gap:12px!important; margin:16px 0 20px!important; }
+    .home-stat { border:1px solid rgba(122,140,158,.18)!important; border-radius:17px!important; background:linear-gradient(145deg,#fff,#f5f6f8)!important; color:#202a35!important; box-shadow:0 8px 24px rgba(10,20,30,.07)!important; min-height:108px; }
+    .home-stat small { color:#71808d!important; letter-spacing:.1em!important; font-weight:850!important; }
+    .home-stat strong { color:#182431!important; font-size:1.55rem!important; }
+    .home-stat span:last-child { color:#65727e!important; }
+    .home-stat-icon { background:#f4e8e9!important; color:#a84f5b!important; border-radius:13px!important; }
+    .home-stat-icon.gold { background:#f5f0e4!important; color:#a58a4f!important; }
+    .home-search-panel,.home-section-card,.home-social-card,.home-quick-links { border:1px solid rgba(122,140,158,.16)!important; border-radius:20px!important; box-shadow:0 12px 32px rgba(0,0,0,.12)!important; }
+    .home-panel-heading h2 { letter-spacing:-.025em!important; }
+    .home-featured-notice { border-radius:16px!important; border:1px solid rgba(201,173,114,.34)!important; background:linear-gradient(110deg,#f7f2e8,#fff)!important; color:#28313b!important; }
+    .home-featured-notice strong,.home-featured-notice small { color:#28313b!important; }
+    .home-announcement-list { gap:12px!important; }
+    .official-announcement-card { border:1px solid rgba(125,140,155,.17)!important; border-radius:16px!important; background:linear-gradient(145deg,#fff,#f7f8fa)!important; color:#26313c!important; padding:16px!important; box-shadow:0 7px 20px rgba(10,20,30,.045)!important; }
+    .official-announcement-card h3,.official-announcement-card .bb-content-rendered { color:#27323e!important; }
+    .official-announcement-card .home-ann-label { background:#f3e7e8!important; color:#9f4c57!important; }
+    .home-ann-author strong,.home-ann-author small { color:#4d5965!important; }
+    .home-activity-row { border-bottom:1px solid rgba(125,140,155,.15)!important; padding:11px 0!important; }
+    /* Sidebar: less like a raw list, more like a navigation rail */
+    .sidebar-drawer { background:linear-gradient(180deg,#111a24 0%,#151e29 100%)!important; border-right:1px solid rgba(201,173,114,.22)!important; box-shadow:18px 0 50px rgba(0,0,0,.34)!important; }
+    .sidebar-drawer > div:first-child { padding:13px 10px 16px!important; border-bottom:1px solid rgba(255,255,255,.10)!important; }
+    .brand-sub { color:#9baab8!important; letter-spacing:.13em!important; }
+    .brand-main { color:#f0d9dc!important; letter-spacing:.09em!important; }
+    .nav-item { border-radius:12px!important; margin:4px 2px!important; padding:11px 12px!important; color:#c4ced8!important; transition:background .18s ease,transform .18s ease!important; }
+    .nav-item:hover,.nav-item.active { background:rgba(255,255,255,.075)!important; color:#fff!important; transform:translateX(2px); }
+    .nav-item.active { box-shadow:inset 3px 0 #c77d86!important; }
+    .nav-sublist { margin:4px 0 10px 13px!important; padding:5px 0 5px 10px!important; border-left:1px solid rgba(199,125,134,.42)!important; }
+    .nav-subitem { border-radius:9px!important; color:#aebbc7!important; padding:9px 12px!important; margin:2px 0!important; }
+    .nav-subitem:hover { background:rgba(255,255,255,.07)!important; color:#fff!important; }
+    /* Request protocol */
+    .req-workspace { max-width:900px; margin:0 auto 18px; }
+    .req-workspace-head { display:flex; align-items:center; gap:15px; padding:20px; border-radius:20px; background:linear-gradient(120deg,#111b26,#202c39 72%,#30232b); color:#f5f7f9; border:1px solid rgba(201,173,114,.30); box-shadow:0 14px 36px rgba(0,0,0,.18); }
+    .req-workspace-mark { width:52px;height:52px;display:grid;place-items:center;flex:0 0 auto;border-radius:15px;background:rgba(199,125,134,.15);color:#e4a3aa; }
+    .req-workspace-mark svg { width:25px;height:25px; }
+    .req-workspace-copy { min-width:0; flex:1; }
+    .req-workspace-copy>span,.req-workspace-type>span { display:block;font-size:.64rem;font-weight:900;letter-spacing:.15em;color:#d99aa2;margin-bottom:6px; }
+    .req-workspace-copy h1 { font-size:1.45rem;letter-spacing:-.035em;margin:0 0 5px; }
+    .req-workspace-copy p { font-size:.8rem;line-height:1.55;color:#bac5cf; }
+    .req-workspace-applicant { display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid rgba(255,255,255,.14);border-radius:13px;background:rgba(255,255,255,.055); }
+    .req-workspace-applicant img { width:38px;height:38px;object-fit:cover;border-radius:50%;background:#fff; }
+    .req-workspace-applicant span { display:flex;flex-direction:column;gap:2px; }
+    .req-workspace-applicant small { font-size:.57rem;letter-spacing:.12em;color:#b7c2cc;font-weight:800; }
+    .req-workspace-applicant strong { font-size:.8rem;color:#fff; }
+    .req-workspace-applicant em { font-size:.68rem;color:#d9a5aa;font-style:normal; }
+    .req-workspace-type { display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 16px;margin:12px 0;border:1px solid rgba(160,174,188,.2);border-radius:14px;background:linear-gradient(110deg,#f7f4f0,#fff); }
+    .req-workspace-type>span { margin:0;color:#8b6670; }
+    .req-workspace-type strong { color:#202c38;font-size:.94rem; }
+    .req-workspace-type small { margin-left:auto;color:#75818c;font-size:.7rem; }
+    .req-workspace-form .card-box { max-width:900px;margin:0 auto;border:1px solid rgba(130,145,160,.18)!important;border-radius:18px!important;background:var(--bg-card)!important;box-shadow:0 12px 30px rgba(0,0,0,.12)!important;padding:clamp(15px,3vw,24px)!important; }
+    .req-workspace-form .section-title { font-size:1.05rem!important;padding-bottom:12px!important;border-bottom:1px solid var(--border-subtle)!important; }
+    .req-workspace-form .form-group { margin-bottom:17px!important; }
+    .req-workspace-form .form-label { font-size:.68rem!important;letter-spacing:.09em!important;font-weight:850!important;color:var(--text-muted)!important;text-transform:uppercase; }
+    .req-workspace-form .form-control,.req-workspace-form .form-select,.req-workspace-form .form-textarea { min-height:46px!important;border-radius:12px!important;border:1px solid rgba(130,145,160,.24)!important;padding:11px 13px!important; }
+    .req-workspace-form .form-textarea { min-height:112px!important; }
+    .req-workspace-form button.btn { min-height:44px;border-radius:11px!important;font-weight:800!important; }
+    .req-recent-workspace { max-width:900px;margin:0 auto; }
+    /* Function directory */
+    .role-directory { max-width:1100px;margin:0 auto; }
+    .role-directory-head { padding:23px;border-radius:20px;background:linear-gradient(120deg,#111b26,#202c39 72%,#30232b);color:#fff;border:1px solid rgba(201,173,114,.28);margin-bottom:16px; }
+    .role-directory-kicker { color:#d99aa2;font-size:.63rem;letter-spacing:.16em;font-weight:900; }
+    .role-directory-head h1 { font-size:1.65rem;letter-spacing:-.04em;margin:7px 0; }
+    .role-directory-head p { color:#c0cbd5;font-size:.82rem;line-height:1.55;max-width:570px; }
+    .role-directory-meta { display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;color:#d9c8c9;font-size:.68rem;font-weight:750; }
+    .role-directory-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+    .role-directory-card { display:block!important;text-align:left!important;padding:17px!important;border-radius:17px!important;border:1px solid rgba(130,145,160,.18)!important;background:linear-gradient(145deg,var(--bg-card),var(--bg-elevated))!important;min-height:155px;transition:transform .18s ease,border-color .18s ease!important; }
+    .role-directory-card:hover { transform:translateY(-2px);border-color:rgba(199,125,134,.48)!important; }
+    .role-directory-card-top { display:flex;align-items:center;justify-content:space-between;margin-bottom:13px; }
+    .role-directory-card .emblem-img-lg { width:43px!important;height:43px!important;object-fit:contain; }
+    .role-directory-access { font-size:.56rem;font-weight:900;letter-spacing:.1em;color:#b67b82;background:rgba(199,125,134,.10);padding:6px 8px;border-radius:20px; }
+    .role-directory-card .role-hub-title { font-size:1rem!important;font-weight:850!important;color:var(--text-main)!important;line-height:1.35; }
+    .role-directory-code { display:flex;align-items:center;gap:8px;margin-top:5px;color:var(--text-muted);font-size:.69rem; }
+    .role-directory-code i { width:3px;height:3px;border-radius:50%;background:var(--omr-rose); }
+    .role-directory-open { display:flex;align-items:center;gap:5px;margin-top:15px;padding-top:10px;border-top:1px solid var(--border-subtle);color:var(--omr-rose);font-size:.72rem;font-weight:850; }
+    /* Document reader: cover + paper-like reading pages */
+    .official-document-view { max-width:900px;margin:0 auto;padding:0 2px 24px; }
+    .document-breadcrumb { display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:11px 14px;border-radius:12px;background:var(--bg-elevated);border:1px solid var(--border-subtle);font-size:.63rem;letter-spacing:.08em;color:var(--text-muted);font-weight:800; }
+    .document-breadcrumb strong { color:var(--text-main); }
+    .document-page-heading { display:flex;gap:13px;align-items:center;margin:14px 0;padding:18px;border-radius:16px;background:linear-gradient(120deg,#182431,#263443);color:#fff;border:1px solid rgba(201,173,114,.25); }
+    .document-heading-icon { width:47px;height:47px;display:grid;place-items:center;flex:0 0 auto;border-radius:13px;background:rgba(201,173,114,.13);color:#d7bd83; }
+    .document-heading-icon svg { width:24px;height:24px; }
+    .document-page-heading span { color:#d8b7ba;font-size:.59rem;font-weight:900;letter-spacing:.14em; }
+    .document-page-heading h1 { font-size:clamp(1.05rem,3.5vw,1.55rem);letter-spacing:-.03em;margin:4px 0; }
+    .document-page-heading p { color:#c3cdd6;font-size:.73rem;line-height:1.45; }
+    .document-tabs { display:flex;gap:8px;overflow-x:auto;padding:3px 0 12px; }
+    .document-tabs button { flex:1;min-width:90px;text-align:left;padding:10px 12px;border:1px solid var(--border-subtle);border-radius:11px;background:var(--bg-card);color:var(--text-muted);font-weight:900; }
+    .document-tabs button small { display:block;font-size:.59rem;font-weight:600;margin-top:3px; }
+    .document-tabs button.active { border-color:rgba(199,125,134,.55);background:rgba(199,125,134,.12);color:var(--text-main); }
+    .document-publication-meta { display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 2px;color:var(--text-muted);font-size:.59rem;letter-spacing:.1em;font-weight:850; }
+    .document-publication-meta b { color:#c7a96c; }
+    .document-editor-panel { padding:15px;margin:8px 0 16px;border-radius:15px;border:1px solid var(--border-subtle);background:var(--bg-elevated); }
+    .document-editor-title { display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px; }
+    .document-editor-title div { display:flex;flex-direction:column;gap:3px; }
+    .document-editor-title span { font-size:.58rem;letter-spacing:.13em;color:var(--omr-rose);font-weight:900; }
+    .document-editor-title strong { font-size:.9rem; }
+    .document-editor-title small { font-size:.65rem;color:var(--text-muted); }
+    .official-document-paper { overflow:hidden;border-radius:7px;background:#f4f0e6;color:#292720;box-shadow:0 18px 45px rgba(0,0,0,.24);border:1px solid #d8cfb9; }
+    .document-paper-cover { min-height:420px;padding:48px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#e8d57b,#d0b83f 58%,#b79d2d);color:#24251f;position:relative; }
+    .document-paper-cover:before,.document-paper-cover:after { content:"";position:absolute;inset:15px;border:1px solid rgba(51,45,25,.32);pointer-events:none; }
+    .document-paper-cover:after { inset:21px;border:1px solid rgba(51,45,25,.17); }
+    .document-paper-seal { width:108px;height:108px;display:grid;place-items:center;margin-bottom:22px; }
+    .document-paper-seal img { max-width:100%;max-height:100%;object-fit:contain;image-rendering:pixelated; }
+    .document-paper-cover>span { font-size:.75rem;font-weight:900;letter-spacing:.2em; }
+    .document-paper-cover h2 { max-width:620px;font-family:Georgia,serif;font-size:clamp(1.45rem,5vw,2.35rem);line-height:1.2;margin:15px 0; }
+    .document-paper-cover>i { width:80px;height:2px;background:#6e5b20;margin:7px 0 15px; }
+    .document-paper-cover>small { font-size:.65rem;letter-spacing:.16em;font-weight:800; }
+    .document-paper-cover>em { margin-top:52px;font-size:.6rem;letter-spacing:.18em;font-style:normal;font-weight:900; }
+    .document-paper-body { padding:clamp(20px,5vw,54px);background:#f8f6ef; }
+    .document-paper-running-head { display:flex;justify-content:space-between;gap:8px;padding-bottom:11px;border-bottom:1px solid #d8d1c1;color:#8b826e;font-size:.55rem;font-weight:900;letter-spacing:.1em; }
+    .document-paper-content { color:#302e28!important;font-family:Georgia,serif!important;font-size:clamp(.9rem,2.6vw,1.03rem)!important;line-height:1.9!important;overflow-wrap:anywhere; }
+    .document-paper-content * { color:#302e28!important; }
+    .document-paper-content h1,.document-paper-content h2,.document-paper-content h3 { font-family:Georgia,serif!important;text-align:center;margin:26px 0 14px; }
+    .document-paper-content p { margin:12px 0;text-align:justify; }
+    .document-paper-content ul,.document-paper-content ol { padding-left:25px;margin:12px 0; }
+    .document-paper-end { display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:45px;color:#8b826e;font-size:.58rem;font-weight:900;letter-spacing:.14em; }
+    .document-paper-end i { width:70px;height:1px;background:#b8ad95; }
+    .document-reader-note { text-align:center;color:var(--text-muted);font-size:.65rem;margin-top:12px; }
+    @media(max-width:640px) {
+      .home-stats { grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important; }
+      .home-stat { padding:10px 8px!important;min-height:105px!important;gap:7px!important; }
+      .home-stat-icon { width:30px!important;height:30px!important; }
+      .home-stat small { font-size:.53rem!important;line-height:1.25; }
+      .home-stat strong { font-size:1.2rem!important; }
+      .home-stat span:last-child { font-size:.61rem!important;line-height:1.3; }
+      .req-workspace-head { align-items:flex-start;flex-wrap:wrap;padding:15px; }
+      .req-workspace-mark { width:43px;height:43px; }
+      .req-workspace-copy { flex-basis:calc(100% - 60px); }
+      .req-workspace-applicant { margin-left:58px; }
+      .req-workspace-type small { flex-basis:100%;margin-left:0; }
+      .role-directory-grid { grid-template-columns:1fr; }
+      .role-directory-head { padding:18px; }
+      .document-page-heading { align-items:flex-start;padding:14px; }
+      .document-paper-cover { min-height:340px;padding:36px 20px; }
+      .document-paper-seal { width:86px;height:86px; }
+      .document-paper-body { padding:22px 18px; }
+      .document-paper-running-head { font-size:.48rem; }
+    }
+    body.light-theme .sidebar-drawer { background:linear-gradient(180deg,#f7f8fa,#edf0f4)!important; }
+    body.light-theme .nav-item { color:#354252!important; }
+    body.light-theme .nav-subitem { color:#596674!important; }
+    body.light-theme .home-masthead { color:#fff!important; }
+  </style>
+
 </body>
 </html>
