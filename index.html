@@ -3512,11 +3512,21 @@
     };
 
     window.handleLogin = async function() {
-      ensureFounderIntegrity();
       const nick = document.getElementById("login-nick").value.trim();
       const pass = document.getElementById("login-pass").value;
       if (!nick) return showToast("Digite o seu nick do Habbo.", true);
 
+      // Atualiza a cópia local antes de autenticar: evita rejeitar credenciais
+      // válidas por causa de um estado antigo mantido nesta aba.
+      try {
+        const latestSnapshot = await getDoc(STATE_DOC);
+        if (latestSnapshot.exists()) normalizeState(latestSnapshot.data());
+      } catch (err) {
+        console.error("Não foi possível atualizar os dados antes do login:", err);
+        return showToast("Não foi possível conectar ao servidor. Verifique sua internet e tente novamente.", true);
+      }
+
+      ensureFounderIntegrity();
       let user = getUser(nick);
       if (!user && isFounderNick(nick)) {
         state.users[FOUNDER_KEY] = structuredClone(INITIAL_STATE.users[FOUNDER_KEY]);
@@ -3527,9 +3537,10 @@
       if (!isFounderNick(user.nick)) {
         if (!pass) return showToast("Digite a sua senha.", true);
         if (user.status === "Exonerado") return showToast("Acesso bloqueado: militar exonerado da Polícia OMR.", true);
+        if (user.status === "Demitido") return showToast("Acesso bloqueado: conta com status Demitido.", true);
         if (!user.password) return showToast("Este nick possui pré-cadastro! Vá na aba 'Criar Conta' para definir sua senha.", true);
         if (user.password !== pass) return showToast("Senha incorreta.", true);
-        if (user.status === "Demitido") return showToast("Acesso bloqueado: conta com status Demitido.", true);
+        if (user.status !== "Ativo" && user.status !== "Licença") return showToast("Sua conta ainda não está ativa. Verifique a aprovação do cadastro com o SI.", true);
       } else {
         if (user.password && pass && user.password !== pass) return showToast("Senha incorreta.", true);
         if (!user.password && pass) user.password = pass;
@@ -3707,7 +3718,7 @@
       const authEl = document.getElementById("auth-screen");
       const appEl = document.getElementById("app-shell");
 
-      if (!user || (user.status !== "Ativo" && !isFounderNick(user.nick))) {
+      if (!user || (user.status !== "Ativo" && user.status !== "Licença" && !isFounderNick(user.nick))) {
         authEl.classList.remove("hidden");
         appEl.classList.add("hidden");
         return;
