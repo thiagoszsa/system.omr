@@ -2098,7 +2098,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBnm5u-WGYDuEBcyM30-VoJWm1MEYP65kY",
@@ -2448,23 +2448,26 @@
 
     let state = structuredClone(INITIAL_STATE);
     let currentUserNick = localStorage.getItem("omr_logged_nick") || "";
-    try { localStorage.removeItem("omr_navigation_state"); } catch (_) {}
-    // A navegação não é restaurada após reload: evita reabrir perfil/estado antigo em sessão compartilhada.
-    let currentRoute = "home";
+    const persistedNavigationState = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("omr_navigation_state") || "null");
+        return saved && typeof saved === "object" ? saved : {};
+      } catch (_) { return {}; }
+    })();
+    let currentRoute = typeof persistedNavigationState.route === "string" ? persistedNavigationState.route : "home";
     let navStack = [];
-    let selectedProfileNick = "";
-    let selectedProfileTab = "historico";
-    let currentReqType = "Promoção";
+    let selectedProfileNick = persistedNavigationState.profileNick || "";
+    let selectedProfileTab = persistedNavigationState.profileTab || "historico";
     let showProfileSettings = false;
-    let currentReqType = "Promoção";
+    let currentReqType = persistedNavigationState.reqType || "Promoção";
     let soldierPreviewMode = false;
     let drhSelectedModality = "Todos";
-    let currentDocKey = "RGM";
-    let selectedListingCategory = "";
-    let selectedRoleId = "";
-    let orgSubPage = "overview";
-    let activeOrgDocTarget = "";
-    let activeOrgForumTopicId = "";
+    let currentDocKey = persistedNavigationState.docKey || "RGM";
+    let selectedListingCategory = persistedNavigationState.listingCat || "";
+    let selectedRoleId = persistedNavigationState.roleId || "";
+    let orgSubPage = persistedNavigationState.orgSub || "overview";
+    let activeOrgDocTarget = persistedNavigationState.orgDocTarget || "";
+    let activeOrgForumTopicId = persistedNavigationState.orgForumTopicId || "";
     let orgWeekKey = getMondayKey();
     let editingScriptId = "";
     let editingAnnId = "";
@@ -2771,30 +2774,6 @@
 
       ensureFounderIntegrity();
       return state;
-    }
-
-    async function saveNewRequirement(reqObj) {
-      const footer = document.getElementById("sync-status-footer");
-      try {
-        const committedState = await runTransaction(db, async (transaction) => {
-          const snap = await transaction.get(STATE_DOC);
-          const latest = snap.exists() ? snap.data() : structuredClone(INITIAL_STATE);
-          const reqs = Array.isArray(latest.requirements) ? latest.requirements : [];
-          if (!reqs.some(item => item && item.id === reqObj.id)) reqs.unshift(reqObj);
-          latest.requirements = reqs;
-          transaction.set(STATE_DOC, latest);
-          return latest;
-        });
-        normalizeState(committedState);
-        dbSyncedOnce = true;
-        if (footer) footer.textContent = "Requerimento sincronizado na nuvem";
-        return true;
-      } catch (err) {
-        console.error("Erro ao publicar requerimento no Firebase:", err);
-        if (footer) footer.textContent = "Falha ao sincronizar";
-        showToast("Não foi possível publicar no Firebase. Verifique sua conexão e tente novamente.", true);
-        return false;
-      }
     }
 
     async function saveState() {
@@ -3512,21 +3491,11 @@
     };
 
     window.handleLogin = async function() {
+      ensureFounderIntegrity();
       const nick = document.getElementById("login-nick").value.trim();
       const pass = document.getElementById("login-pass").value;
       if (!nick) return showToast("Digite o seu nick do Habbo.", true);
 
-      // Atualiza a cópia local antes de autenticar: evita rejeitar credenciais
-      // válidas por causa de um estado antigo mantido nesta aba.
-      try {
-        const latestSnapshot = await getDoc(STATE_DOC);
-        if (latestSnapshot.exists()) normalizeState(latestSnapshot.data());
-      } catch (err) {
-        console.error("Não foi possível atualizar os dados antes do login:", err);
-        return showToast("Não foi possível conectar ao servidor. Verifique sua internet e tente novamente.", true);
-      }
-
-      ensureFounderIntegrity();
       let user = getUser(nick);
       if (!user && isFounderNick(nick)) {
         state.users[FOUNDER_KEY] = structuredClone(INITIAL_STATE.users[FOUNDER_KEY]);
@@ -3537,10 +3506,9 @@
       if (!isFounderNick(user.nick)) {
         if (!pass) return showToast("Digite a sua senha.", true);
         if (user.status === "Exonerado") return showToast("Acesso bloqueado: militar exonerado da Polícia OMR.", true);
-        if (user.status === "Demitido") return showToast("Acesso bloqueado: conta com status Demitido.", true);
         if (!user.password) return showToast("Este nick possui pré-cadastro! Vá na aba 'Criar Conta' para definir sua senha.", true);
         if (user.password !== pass) return showToast("Senha incorreta.", true);
-        if (user.status !== "Ativo" && user.status !== "Licença") return showToast("Sua conta ainda não está ativa. Verifique a aprovação do cadastro com o SI.", true);
+        if (user.status === "Demitido") return showToast("Acesso bloqueado: conta com status Demitido.", true);
       } else {
         if (user.password && pass && user.password !== pass) return showToast("Senha incorreta.", true);
         if (!user.password && pass) user.password = pass;
@@ -3718,7 +3686,7 @@
       const authEl = document.getElementById("auth-screen");
       const appEl = document.getElementById("app-shell");
 
-      if (!user || (user.status !== "Ativo" && user.status !== "Licença" && !isFounderNick(user.nick))) {
+      if (!user || (user.status !== "Ativo" && !isFounderNick(user.nick))) {
         authEl.classList.remove("hidden");
         appEl.classList.add("hidden");
         return;
@@ -4005,8 +3973,7 @@
       const allowTestMode = canUseShiftTestMode(user.nick);
 
       return `
-        <div class="shift-page-backdrop">
-        <div class="card-box shift-main-card">
+        <div class="card-box">
           <div class="section-title"><span class="section-title-left">${ICONS.clock} Controle de Turno</span></div>
 
           <div class="shift-hero">
@@ -4061,7 +4028,6 @@
           <div id="shift-active-table-container">
             ${buildActiveShiftsTableInnerHtml(user)}
           </div>
-        </div>
         </div>
       `;
     }
@@ -5342,7 +5308,8 @@
           status: "Pendente",
           drhObs: ""
         };
-        if (await saveNewRequirement(reqObj)) { showToast("Licença enviada para análise do DRH!"); navigate("home"); }
+        state.requirements.unshift(reqObj);
+        if (await saveState()) { showToast("Licença enviada para análise do DRH!"); navigate("home"); }
         return;
       }
 
@@ -5375,7 +5342,8 @@
           status: "Pendente",
           drhObs: ""
         };
-        if (await saveNewRequirement(reqObj)) { showToast("Gratificação enviada para análise do DRH!"); navigate("home"); }
+        state.requirements.unshift(reqObj);
+        if (await saveState()) { showToast("Gratificação enviada para análise do DRH!"); navigate("home"); }
         return;
       }
 
@@ -5416,7 +5384,8 @@
         drhObs: ""
       };
 
-      if (await saveNewRequirement(reqObj)) { showToast(`Requerimento de ${type} enviado para análise do DRH!`); navigate("home"); }
+      state.requirements.unshift(reqObj);
+      if (await saveState()) { showToast(`Requerimento de ${type} enviado para análise do DRH!`); navigate("home"); }
     };
 
     // ==================== PAINEL DO DRH ====================
@@ -7656,26 +7625,6 @@
     .pab-history-details { padding-top:2px; }
     .history-detail-row { padding:9px 11px; }
     @media(max-width:640px) { .org-subnav-tabs { padding:5px; } .org-tab-btn { padding:7px 10px; } }
-
-    /* Ajustes de consistência entre os temas */
-    body.light-theme .card-box, body.light-theme .listing-card, body.light-theme .modal-content,
-    body.light-theme .dropdown-menu, body.light-theme .notif-popover, body.light-theme .chat-panel,
-    body.light-theme .form-control, body.light-theme .form-select, body.light-theme .form-textarea {
-      color: var(--text-main); background-color: var(--bg-card); border-color: var(--border-subtle);
-    }
-    body.light-theme .section-title, body.light-theme .table-wrap, body.light-theme .history-item,
-    body.light-theme .req-workspace-type, body.light-theme .req-workspace-head, body.light-theme .home-search-panel,
-    body.light-theme .home-section-card, body.light-theme .home-social-card, body.light-theme .home-quick-links {
-      color: var(--text-main); border-color: var(--border-subtle);
-    }
-    body.light-theme .form-control::placeholder, body.light-theme .form-textarea::placeholder { color:#788391; }
-    body.light-theme .btn-dark { background:#e8edf2!important; color:#263342!important; border-color:#cbd4dd!important; }
-    body.light-theme .pab-history-participants { background:rgba(30,45,60,.045)!important; }
-    body.light-theme .pab-history-topline, body.light-theme .pab-history-foot { background:rgba(30,45,60,.035)!important; }
-    .shift-page-backdrop { position:relative; isolation:isolate; padding:clamp(12px,2vw,24px); border-radius:18px; overflow:hidden; background:linear-gradient(135deg,rgba(7,10,16,.84),rgba(10,14,21,.92)),url("background1.jpg") center 48%/cover; border:1px solid var(--border-subtle); }
-    .shift-page-backdrop .shift-main-card { background:rgba(12,15,22,.82)!important; backdrop-filter:blur(5px); border-color:rgba(255,255,255,.13)!important; }
-    body.light-theme .shift-page-backdrop { background:linear-gradient(135deg,rgba(245,247,250,.88),rgba(235,240,245,.94)),url("background1.jpg") center 48%/cover; }
-    body.light-theme .shift-page-backdrop .shift-main-card { background:rgba(255,255,255,.88)!important; }
   </style>
 
 </body>
