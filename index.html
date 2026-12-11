@@ -2749,10 +2749,11 @@
         documents: raw?.documents && typeof raw.documents === "object" ? raw.documents : INITIAL_STATE.documents
       };
 
-      // Remove registros órfãos deixados por perfis que já foram excluídos anteriormente.
+      // Preserva requerimentos cujo militar envolvido ainda não está cadastrado.
+      // Isso é necessário para Contratos: o perfil do contratado pode ser criado
+      // somente quando o DRH aprovar o pedido. Só removemos pedidos sem autor válido.
       const orphanedRequirements = (state.requirements || []).filter(r =>
-        (r.author && !state.users[String(r.author).trim().toLowerCase()]) ||
-        (r.targetNick && !state.users[String(r.targetNick).trim().toLowerCase()])
+        r.author && !state.users[String(r.author).trim().toLowerCase()]
       );
       const orphanedReqIds = new Set(orphanedRequirements.map(r => r.id).filter(Boolean));
       state.requirements = (state.requirements || []).filter(r => !orphanedRequirements.includes(r));
