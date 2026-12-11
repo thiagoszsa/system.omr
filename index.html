@@ -1704,6 +1704,32 @@
     .official-announcement-card { background:linear-gradient(145deg,var(--bg-elevated),var(--bg-card));border:1px solid var(--border-subtle);border-radius:13px;padding:13px;margin-bottom:9px; }
     @media(max-width:520px){.home-metric-grid{grid-template-columns:1fr}.home-metric{padding:9px 11px}.home-command-title{align-items:flex-start;flex-direction:column;gap:3px}.home-latest-notice button{font-size:.6rem;padding:6px}}
 
+
+    /* ===== OMR / Design system institucional — edição editorial ===== */
+    :root{--bg-dark:#0b0e13;--bg-panel:#111720;--bg-card:#151d27;--bg-input:#0c121a;--bg-elevated:#1b2632;--border-subtle:rgba(184,198,213,.13);--border-red:rgba(166,65,75,.35);--red-primary:#9e3541;--red-bright:#d47a80;--red-dark:#642630;--red-glow:rgba(158,53,65,.16);--text-main:#edf1f5;--text-muted:#9aa8b6;--shadow-card:0 16px 40px rgba(0,0,0,.24)}
+    body{background:radial-gradient(ellipse at 50% -20%,rgba(58,75,94,.20),transparent 48%),var(--bg-dark);font-size:14px;letter-spacing:.005em}
+    body.light-theme{--bg-dark:#edf0f3;--bg-panel:#fff;--bg-card:#fff;--bg-input:#f5f7f9;--bg-elevated:#f0f3f6;--border-subtle:rgba(40,56,72,.13);--text-main:#202a35;--text-muted:#687786}
+    .card-box,.listing-card,.auth-card,.modal-card{border-radius:13px!important;border-color:var(--border-subtle)!important;box-shadow:var(--shadow-card)}
+    .btn{border-radius:8px!important;font-weight:750;letter-spacing:.01em}
+    .btn-red{background:linear-gradient(135deg,#a33d48,#7f2935)!important;border:1px solid rgba(222,135,142,.24)!important}
+    .form-control,.form-textarea,.search-input{border-radius:8px!important;background:var(--bg-input)!important;border:1px solid var(--border-subtle)!important}
+    .form-control:focus,.form-textarea:focus,.search-input:focus{border-color:rgba(212,122,128,.7)!important;box-shadow:0 0 0 3px rgba(158,53,65,.12)!important}
+    .section-title{font-size:.92rem;font-weight:850;letter-spacing:.015em}
+    .omr-home{max-width:1240px;margin:0 auto;padding:4px 0 24px}
+    .home-masthead{position:relative;overflow:hidden;border:1px solid rgba(177,194,211,.16);border-radius:16px;background:linear-gradient(112deg,#1b2632 0%,#141c26 55%,#251c23 100%);padding:27px 28px 24px;box-shadow:0 22px 48px rgba(0,0,0,.24);isolation:isolate}
+    .home-masthead:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,rgba(255,255,255,.025)),repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.018) 22px 23px);z-index:-1}
+    .home-masthead-grid{display:grid;grid-template-columns:minmax(0,1fr) 210px;align-items:center;gap:24px;position:relative;z-index:1}
+    .home-eyebrow,.home-section-index{font-size:.59rem;font-weight:900;letter-spacing:.17em;color:#d38a8e}.home-eyebrow{display:flex;align-items:center;gap:8px}.home-eyebrow i{height:3px;width:3px;border-radius:50%;background:#718092}.home-live-dot,.home-status-dot{width:7px;height:7px;border-radius:50%;background:#5bb58a;box-shadow:0 0 0 4px rgba(91,181,138,.12)}
+    .home-kicker{margin-top:22px;color:#aebac7;font-size:.66rem;font-weight:800;letter-spacing:.12em}.home-masthead h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.16;font-weight:850;letter-spacing:-.045em;margin-top:5px}.home-masthead h1 em{font-style:normal;color:#e1a0a3}.home-intro{max-width:570px;color:#b3bfcb;font-size:.83rem;line-height:1.7;margin-top:10px}.home-masthead-meta{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:20px;color:#aebac7;font-size:.68rem;font-weight:700}.home-masthead-meta span{display:flex;align-items:center;gap:7px}.home-clock{color:#e2b4b5!important;font-variant-numeric:tabular-nums}
+    .home-profile-plaque{justify-self:end;width:190px;min-height:210px;padding:13px 14px 12px;text-align:center;border:1px solid rgba(213,184,135,.25);border-radius:12px;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(5,10,16,.28));box-shadow:inset 0 1px rgba(255,255,255,.07)}.home-plaque-top{display:flex;justify-content:space-between;align-items:center;color:#c5b9a6;font-size:.49rem;font-weight:900;letter-spacing:.12em}.home-profile-plaque>img{height:112px;max-width:100%;object-fit:contain;image-rendering:pixelated;margin:5px auto -1px;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}.home-plaque-name{font-size:.9rem;font-weight:850}.home-plaque-rank{font-size:.65rem;color:#dfaaad;font-weight:800;margin-top:2px}.home-plaque-rule{height:1px;background:rgba(255,255,255,.13);margin:10px 0 7px}.home-profile-plaque>small{font-size:.48rem;letter-spacing:.13em;color:#9ca9b5;font-weight:800}.home-masthead-seal{position:absolute;right:205px;bottom:-35px;opacity:.055;pointer-events:none}.home-masthead-seal img{width:210px;height:210px;object-fit:contain;image-rendering:pixelated}
+    .home-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:14px 0}.home-stat{display:flex;align-items:center;gap:12px;padding:15px 16px;border:1px solid var(--border-subtle);border-radius:11px;background:linear-gradient(145deg,var(--bg-card),var(--bg-panel));min-width:0}.home-stat-icon{display:grid;place-items:center;width:39px;height:39px;flex:0 0 39px;border-radius:10px;background:rgba(158,53,65,.14);color:#d47a80}.home-stat-icon.gold{background:rgba(185,153,91,.13);color:#c9ad73}.home-stat small,.home-stat span:last-child{display:block;color:var(--text-muted);font-size:.57rem;font-weight:800;letter-spacing:.09em}.home-stat strong{display:block;font-size:1.35rem;line-height:1.2;margin:2px 0;font-weight:850;font-variant-numeric:tabular-nums}.home-stat span:last-child{font-size:.65rem;letter-spacing:0;font-weight:550}
+    .home-search-panel,.home-section-card,.home-social-card,.home-quick-links{border:1px solid var(--border-subtle);border-radius:12px;background:linear-gradient(150deg,var(--bg-card),var(--bg-panel));padding:18px;box-shadow:0 10px 28px rgba(0,0,0,.12)}.home-search-panel{margin-bottom:13px}.home-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}.home-panel-heading h2{font-size:1.02rem;font-weight:850;letter-spacing:-.02em;margin-top:4px}.home-panel-heading p{font-size:.7rem;color:var(--text-muted);margin-top:3px}.home-heading-symbol{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:rgba(158,53,65,.12);color:var(--red-bright);flex:0 0 auto}.home-search-field{position:relative;display:flex;align-items:center;gap:10px;padding:0 13px;border:1px solid var(--border-subtle);border-radius:9px;background:var(--bg-input);color:var(--text-muted)}.home-search-field>span{display:grid;place-items:center;color:#d47a80}.home-search-field .search-input{flex:1;min-width:0;border:0!important;box-shadow:none!important;background:transparent!important;padding:13px 0!important}.home-featured-notice{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid rgba(190,158,83,.23);border-radius:10px;background:linear-gradient(100deg,rgba(190,158,83,.08),var(--bg-card));margin:0 0 14px}.home-featured-icon{display:grid;place-items:center;width:37px;height:37px;flex:0 0 37px;border-radius:10px;background:rgba(190,158,83,.13);color:#c7ab70}.home-featured-copy{flex:1;min-width:0}.home-featured-copy span{display:block;font-size:.53rem;letter-spacing:.13em;color:#c7ab70;font-weight:900}.home-featured-copy strong{display:block;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 0}.home-featured-copy small{font-size:.63rem;color:var(--text-muted)}.home-featured-notice button{border:1px solid rgba(190,158,83,.26);border-radius:7px;background:transparent;color:var(--text-main);padding:8px 10px;font-size:.65rem;font-weight:800;white-space:nowrap}
+    .home-content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:13px;align-items:start}.home-side-column{display:grid;gap:13px}.home-panel-heading.compact{margin-bottom:10px}.home-compose-card{padding:14px;margin-bottom:13px;border:1px solid var(--border-subtle);border-radius:10px;background:rgba(7,12,18,.22)}.home-compose-title{display:flex;align-items:center;gap:9px;margin-bottom:12px}.home-compose-title>span{display:grid;place-items:center;width:31px;height:31px;border-radius:8px;background:rgba(158,53,65,.14);color:var(--red-bright)}.home-compose-title strong,.home-compose-title small{display:block}.home-compose-title strong{font-size:.78rem}.home-compose-title small{font-size:.62rem;color:var(--text-muted);margin-top:2px}.home-compose-card>.form-control{margin-bottom:8px}.home-compose-card .official-editor-textarea{margin:8px 0}.home-compose-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.home-compose-footer>span{font-size:.61rem;color:var(--text-muted)}.official-preview-wrap{border:1px solid var(--border-subtle)!important;border-radius:8px!important;background:var(--bg-input)!important;padding:11px!important}.official-preview-label{font-size:.55rem!important;letter-spacing:.12em!important;color:var(--red-bright)!important;font-weight:900!important;margin-bottom:7px!important}.official-preview-content{font-size:.76rem;line-height:1.7;color:var(--text-main)}.home-announcement-list{display:grid;gap:9px}.official-announcement-card{padding:14px;border:1px solid var(--border-subtle);border-radius:10px;background:linear-gradient(145deg,rgba(255,255,255,.025),transparent)}.home-ann-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}.home-ann-label{font-size:.52rem;color:var(--red-bright);font-weight:900;letter-spacing:.13em}.home-ann-top time{font-size:.61rem;color:var(--text-muted)}.official-announcement-card h3{font-size:.88rem;font-weight:850;line-height:1.4}.home-ann-body{font-size:.76rem;line-height:1.75;color:var(--text-muted);margin-top:8px}.home-ann-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border-subtle)}.home-ann-author{display:flex;align-items:center;gap:8px}.home-ann-author img{width:31px;height:31px;border-radius:8px;object-fit:cover;background:var(--bg-input);border:1px solid var(--border-subtle)}.home-ann-author strong,.home-ann-author small{display:block}.home-ann-author strong{font-size:.68rem}.home-ann-author small{font-size:.58rem;color:var(--text-muted)}.home-ann-actions{display:flex;gap:6px}.home-activity-list{display:grid}.home-activity-row{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--border-subtle)}.home-activity-row:last-child{border-bottom:0}.home-activity-row>img{width:35px;height:35px;border-radius:9px;object-fit:cover;background:var(--bg-input);border:1px solid var(--border-subtle)}.home-activity-copy{flex:1;min-width:0}.home-activity-copy strong,.home-activity-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.home-activity-copy strong{font-size:.69rem}.home-activity-copy small{font-size:.59rem;color:var(--text-muted);margin-top:3px}.home-activity-mark{font-size:1rem;font-weight:900}.home-activity-mark.positive{color:#69b28d}.home-activity-mark.negative{color:#d47a80}.home-text-link,.home-social-link{border:0;background:transparent;color:var(--red-bright);font-size:.65rem;font-weight:850;padding:10px 0 0;cursor:pointer}.home-social-card{padding:15px}.home-social-head{display:flex;justify-content:space-between;color:var(--red-bright)}.home-social-head>span:first-child{font-size:.55rem;letter-spacing:.14em;font-weight:900}.home-social-brand{margin:10px 0}.home-social-brand strong,.home-social-brand small{display:block}.home-social-brand strong{font-size:.85rem}.home-social-brand small{font-size:.62rem;color:var(--text-muted)}.home-social-image{position:relative;display:block;border-radius:8px;overflow:hidden;background:var(--bg-input);border:1px solid var(--border-subtle)}.home-social-image img{width:100%;height:145px;object-fit:cover;display:block}.home-social-image span{position:absolute;right:8px;bottom:8px;padding:5px 7px;border-radius:5px;background:rgba(9,13,18,.86);font-size:.52rem;font-weight:900;color:#fff;letter-spacing:.08em}.home-social-caption{font-size:.66rem;color:var(--text-muted);line-height:1.6;margin-top:9px}.home-quick-links{padding:14px}.home-quick-links>button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--border-subtle);background:transparent;padding:11px 0 2px;margin-top:9px;text-align:left;color:var(--text-main);cursor:pointer}.home-quick-links>button>span:first-child{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:rgba(158,53,65,.12);color:var(--red-bright)}.home-quick-links>button>span:nth-child(2){flex:1}.home-quick-links strong,.home-quick-links small{display:block}.home-quick-links strong{font-size:.68rem}.home-quick-links small{font-size:.58rem;color:var(--text-muted);margin-top:2px}.home-quick-links b{color:var(--text-muted)}.home-empty-state{padding:18px 10px;text-align:center;color:var(--text-muted);font-size:.7rem;border:1px dashed var(--border-subtle);border-radius:8px}.home-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:22px 0 5px;color:var(--text-muted)}.home-footer img{width:22px;height:22px;object-fit:contain;image-rendering:pixelated}.home-footer span{font-size:.6rem;font-weight:900;letter-spacing:.13em}.home-footer i{height:3px;width:3px;border-radius:50%;background:var(--red-bright)}.home-footer small{font-size:.53rem;letter-spacing:.08em}
+    /* Cartão de histórico inspirado em fichas funcionais institucionais */
+    .pab-history-card{padding:0!important;overflow:hidden;border:1px solid var(--border-subtle)!important;border-radius:11px!important;background:linear-gradient(155deg,var(--bg-card),var(--bg-panel))!important;margin:0 0 12px!important;box-shadow:0 9px 24px rgba(0,0,0,.13)!important}.pab-history-topline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:rgba(255,255,255,.025);border-bottom:1px solid var(--border-subtle)}.pab-history-category{font-size:.53rem;font-weight:900;letter-spacing:.14em;color:var(--text-muted)}.pab-history-date{font-size:.62rem;color:var(--text-muted);font-variant-numeric:tabular-nums}.pab-history-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 11px}.pab-history-title-wrap{display:flex;align-items:center;gap:10px;min-width:0}.pab-history-symbol{display:grid;place-items:center;width:37px;height:37px;flex:0 0 37px;border-radius:9px;font-weight:900;background:rgba(105,178,141,.13);color:#75bd98}.pab-history-symbol.negative{background:rgba(212,122,128,.13);color:#d47a80}.pab-history-title-wrap h3{font-size:.88rem;font-weight:850;line-height:1.3}.pab-history-subtitle{font-size:.62rem;color:var(--text-muted);display:block;margin-top:3px}.pab-history-actions{display:flex;align-items:center;gap:7px}.pab-history-status{padding:5px 8px;border-radius:5px;background:rgba(255,255,255,.06);color:var(--text-muted);font-size:.56rem;font-weight:850;white-space:nowrap}.pab-history-status.approved{background:rgba(74,151,111,.13);color:#75bd98}.pab-history-status.rejected{background:rgba(190,74,82,.13);color:#e08b91}.pab-history-delete{width:30px;height:30px;border-radius:7px!important;background:rgba(190,74,82,.09)!important;border:1px solid rgba(190,74,82,.2)!important;color:#dc858b!important}.pab-history-participants{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:8px;margin:0 14px 12px;padding:11px;border:1px solid var(--border-subtle);border-radius:8px;background:rgba(5,10,16,.16)}.pab-participant{display:flex;align-items:center;gap:9px;min-width:0}.pab-participant img{width:42px;height:42px;flex:0 0 42px;object-fit:cover;border-radius:8px;background:var(--bg-input);border:1px solid var(--border-subtle);image-rendering:pixelated}.pab-participant>div{min-width:0}.pab-participant small,.pab-participant strong,.pab-participant span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pab-participant small{font-size:.49rem;letter-spacing:.1em;color:var(--text-muted);font-weight:900}.pab-participant strong{font-size:.7rem;margin-top:3px}.pab-participant span{font-size:.57rem;color:var(--text-muted);margin-top:2px}.pab-participant-divider{text-align:center;color:var(--red-bright);font-size:1rem}.pab-history-details{display:grid;gap:0;padding:0 14px 10px}.history-detail-row{display:flex;gap:6px;align-items:flex-start;padding:7px 9px;border-top:1px solid var(--border-subtle);font-size:.68rem;line-height:1.5}.history-detail-row strong{color:var(--text-main);font-weight:800;flex:0 0 auto}.history-detail-row span{color:var(--text-muted);overflow-wrap:anywhere}.history-detail-row.plain{color:var(--text-muted)}.pab-history-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:rgba(255,255,255,.025);border-top:1px solid var(--border-subtle)}.pab-history-foot>span{font-size:.49rem;letter-spacing:.1em;color:var(--text-muted);font-weight:900}.pab-history-foot>div{display:flex;align-items:center;gap:7px}.pab-history-foot img{width:23px;height:23px;border-radius:6px;object-fit:cover;border:1px solid var(--border-subtle)}.pab-history-foot strong{font-size:.62rem}
+    @media(max-width:760px){.home-content-grid{grid-template-columns:1fr}.home-side-column{grid-template-columns:repeat(2,minmax(0,1fr))}.home-activity-section{grid-column:1/-1}.home-profile-plaque{width:155px;min-height:190px}.home-masthead-grid{grid-template-columns:minmax(0,1fr) 165px}.home-profile-plaque>img{height:95px}}
+    @media(max-width:540px){.omr-home{padding:0 0 18px}.home-masthead{padding:19px 15px;border-radius:12px}.home-masthead-grid{grid-template-columns:minmax(0,1fr) 105px;gap:8px}.home-profile-plaque{width:105px;min-height:145px;padding:9px 7px}.home-plaque-top{font-size:.39rem}.home-profile-plaque>img{height:76px;margin:7px auto 0}.home-plaque-name{font-size:.68rem;overflow-wrap:anywhere}.home-plaque-rank{font-size:.56rem}.home-profile-plaque>small{font-size:.38rem}.home-masthead h1{font-size:1.43rem}.home-intro{font-size:.72rem}.home-kicker{font-size:.52rem;margin-top:16px}.home-eyebrow{font-size:.47rem;letter-spacing:.1em}.home-masthead-meta{gap:10px;font-size:.58rem;margin-top:14px}.home-stats{gap:6px;margin:9px 0}.home-stat{padding:10px 8px;gap:7px;align-items:flex-start}.home-stat-icon{width:27px;height:27px;flex-basis:27px}.home-stat small{font-size:.43rem;letter-spacing:.04em}.home-stat strong{font-size:1rem}.home-stat span:last-child{font-size:.52rem}.home-search-panel,.home-section-card,.home-social-card,.home-quick-links{padding:13px}.home-panel-heading h2{font-size:.9rem}.home-panel-heading p{font-size:.63rem}.home-featured-notice{padding:10px;gap:8px}.home-featured-notice button{font-size:.55rem;padding:7px}.home-featured-copy span{font-size:.45rem}.home-featured-copy strong{font-size:.69rem}.home-side-column{grid-template-columns:1fr}.home-activity-section{grid-column:auto}.home-social-image img{height:165px}.pab-history-participants{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);gap:4px;margin:0 9px 10px;padding:8px}.pab-participant{gap:6px}.pab-participant img{width:34px;height:34px;flex-basis:34px}.pab-participant strong{font-size:.62rem}.pab-participant span{font-size:.5rem}.pab-history-heading{padding:11px 10px 9px}.pab-history-topline,.pab-history-foot{padding-left:10px;padding-right:10px}.pab-history-details{padding:0 10px 8px}.pab-history-title-wrap h3{font-size:.78rem}.pab-history-status{font-size:.49rem;padding:4px 6px}}
+
 </style>
 </head>
 <body>
@@ -4449,145 +4475,80 @@
       const now = new Date();
       const days = ["DOMINGO", "SEGUNDA-FEIRA", "TERÇA-FEIRA", "QUARTA-FEIRA", "QUINTA-FEIRA", "SEXTA-FEIRA", "SÁBADO"];
       const timeStr = formatTimeOnly(now);
-      const activeMilitaryCount = Object.values(state.users || {}).filter(u => u && u.status === "Ativo").length;
+      const users = Object.values(state.users || {});
+      const activeMilitaryCount = users.filter(u => u && u.status === "Ativo").length;
       const pendingReqCount = (state.requirements || []).filter(r => r.status === "Pendente").length;
       const permanentMedalistCount = (state.permanentMedalists || []).length;
       const latestAnnouncement = (state.announcements || [])[0];
       const canPostAnn = isHighAuthority(user.nick)
-        || isOrgAdmin(user.nick, "SI")
-        || isOrgAdmin(user.nick, "BAEP")
-        || isOrgAdmin(user.nick, "CITE")
-        || isOrgMember(user.nick, "COR")
-        || isOrgMember(user.nick, "SCP");
-
+        || isOrgAdmin(user.nick, "SI") || isOrgAdmin(user.nick, "BAEP") || isOrgAdmin(user.nick, "CITE")
+        || isOrgMember(user.nick, "COR") || isOrgMember(user.nick, "SCP");
       const latestPost = state.instaLatestPost || INITIAL_STATE.instaLatestPost;
       const latestPostImg = sanitizeUrl(latestPost.imageUrl) || state.instaPhotos[0] || OMR_LOGO_PATH;
       const latestPostLink = sanitizeUrl(latestPost.postUrl) || "https://www.instagram.com/policiaomr/";
-
-      const annHtml = state.announcements.map(a => {
-        if (editingAnnId === a.id && canPostAnn) {
-          return `
-            <div style="background:var(--bg-elevated);border:1px solid var(--border-red);border-radius:10px;padding:10px;margin-bottom:8px;">
-              <input id="edit-ann-title-${a.id}" class="form-control" value="${escapeHtml(a.title)}" style="margin-bottom:6px;" />
-              ${buildBBCodeToolbar(`edit-ann-body-${a.id}`, true)}
-              <textarea id="edit-ann-body-${a.id}" class="form-textarea" rows="3" style="margin-bottom:7px;">${escapeHtml(a.body)}</textarea>
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="btn btn-green btn-sm" onclick="saveEditedAnnouncement('${a.id}')">${ICONS.check} Guardar</button>
-                <button type="button" class="btn btn-dark btn-sm" onclick="setEditingAnnouncement('')">Cancelar</button>
-              </div>
-            </div>
-          `;
-        }
+      const recentActivity = users.flatMap(u => (u.history || []).slice(0, 2).map(h => ({...h, targetNick:u.nick})))
+        .sort((a,b) => parseRequirementDate(b.date) - parseRequirementDate(a.date)).slice(0,4);
+      const annHtml = (state.announcements || []).slice(0,4).map(a => {
+        if (editingAnnId === a.id && canPostAnn) return `
+          <article class="official-announcement-card is-editing">
+            <input id="edit-ann-title-${a.id}" class="form-control" value="${escapeHtml(a.title)}" placeholder="Título do comunicado" />
+            ${buildBBCodeToolbar(`edit-ann-body-${a.id}`, true)}
+            <textarea id="edit-ann-body-${a.id}" class="form-textarea" rows="5">${escapeHtml(a.body)}</textarea>
+            <div class="home-ann-actions"><button type="button" class="btn btn-green btn-sm" onclick="saveEditedAnnouncement('${a.id}')">${ICONS.check} Guardar</button><button type="button" class="btn btn-dark btn-sm" onclick="setEditingAnnouncement('')">Cancelar</button></div>
+          </article>`;
         return `
-          <div class="official-announcement-card">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:4px;">
-              <div style="font-weight:800;font-size:0.84rem;">${escapeHtml(a.title)}</div>
-              ${canPostAnn ? `
-                <div style="display:flex;gap:4px;flex-shrink:0;">
-                  <button type="button" class="btn btn-dark btn-sm" onclick="setEditingAnnouncement('${a.id}')">${ICONS.edit}</button>
-                  <button type="button" class="btn btn-red btn-sm" onclick="deleteAnnouncement('${a.id}')">${ICONS.trash}</button>
-                </div>
-              ` : ""}
+          <article class="official-announcement-card">
+            <div class="home-ann-top"><span class="home-ann-label">COMUNICADO OFICIAL</span><time>${escapeHtml(a.date || "")}</time></div>
+            <h3>${escapeHtml(a.title)}</h3>
+            <div class="bb-content-rendered home-ann-body">${renderBBCode(a.body)}</div>
+            <div class="home-ann-footer"><div class="home-ann-author"><img src="${habboHeadUrl(a.author)}" alt=""/><span><strong>${escapeHtml(a.author)}</strong><small>${escapeHtml(a.authorRank || "")}</small></span></div>
+              ${canPostAnn ? `<div class="home-ann-actions"><button type="button" class="btn btn-dark btn-sm" onclick="setEditingAnnouncement('${a.id}')" aria-label="Editar">${ICONS.edit}</button><button type="button" class="btn btn-red btn-sm" onclick="deleteAnnouncement('${a.id}')" aria-label="Excluir">${ICONS.trash}</button></div>` : ""}
             </div>
-            <div class="bb-content-rendered" style="font-size:0.78rem;color:var(--text-muted);margin-bottom:7px;">${renderBBCode(a.body)}</div>
-            <div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;">
-              <div style="text-align:right;">
-                <div style="font-weight:800;font-size:0.76rem;">${escapeHtml(a.author)}</div>
-                <div style="font-size:0.68rem;color:var(--text-muted);">${escapeHtml(a.authorRank)} • ${escapeHtml(a.date)}</div>
-              </div>
-              <img src="${habboHeadUrl(a.author)}" style="width:26px;height:26px;border-radius:50%;background:var(--bg-input);border:1px solid var(--border-subtle);" />
-            </div>
-          </div>
-        `;
+          </article>`;
       }).join("");
+      const activityHtml = recentActivity.length ? recentActivity.map(h => `
+        <div class="home-activity-row"><img src="${habboHeadUrl(h.targetNick)}" alt=""/><div class="home-activity-copy"><strong>${escapeHtml(h.modalityText || "Atualização militar")}</strong><small>${escapeHtml(h.targetNick)} · ${escapeHtml(h.date || "")}</small></div><span class="home-activity-mark ${h.isPositive ? "positive" : "negative"}">${h.isPositive ? "＋" : "−"}</span></div>`).join("") : `<div class="home-empty-state">Nenhuma movimentação recente registrada.</div>`;
 
       return `
-        <section class="hero-card">
-          <div class="hero-watermark"><img class="omr-logo-img pixel-logo" src="habbo_avatar.png" alt="Símbolo oficial da OMR" style="width:148px;height:148px;" /></div>
-          <div class="hero-grid">
-            <div>
-              <div class="hero-greeting">
-                Olá, ${escapeHtml(user.nick)}! Bem-vindo de volta ao system da
-                <span>Polícia OMR.</span>
+        <main class="omr-home view-animate">
+          <section class="home-masthead">
+            <div class="home-masthead-grid">
+              <div class="home-masthead-copy">
+                <div class="home-eyebrow"><span class="home-live-dot"></span> CENTRAL INSTITUCIONAL <i></i> AMBIENTE OPERACIONAL</div>
+                <p class="home-kicker">ORGANIZAÇÃO MILITAR RENASCENTE</p>
+                <h1>Bem-vindo, <em>${escapeHtml(user.nick)}</em>.</h1>
+                <p class="home-intro">Este é o seu centro de comando. Consulte informações, acompanhe movimentações e acesse os serviços da Polícia OMR.</p>
+                <div class="home-masthead-meta"><span>${ICONS.calendar} ${formatShortDate(now)} · ${days[now.getDay()]}</span><span class="home-clock" id="home-live-clock">${timeStr}</span></div>
               </div>
-              <div class="calendar-widget">
-                <div>
-                  <div class="cal-date">${formatShortDate(now)}</div>
-                  <div class="cal-day">${days[now.getDay()]}</div>
-                  <div id="home-live-clock" class="cal-time">${timeStr}</div>
-                </div>
-                <div style="color:var(--red-bright);display:flex;align-items:center;">${ICONS.calendar}</div>
-              </div>
+              <div class="home-profile-plaque"><div class="home-plaque-top"><span>IDENTIFICAÇÃO FUNCIONAL</span><span class="home-status-dot"></span></div><img src="${habboFullUrl(user.nick)}" alt="Avatar de ${escapeHtml(user.nick)}"/><div class="home-plaque-name">${escapeHtml(user.nick)}</div><div class="home-plaque-rank">${escapeHtml(user.rank)}</div><div class="home-plaque-rule"></div><small>POLÍCIA OMR · REGISTRO ATIVO</small></div>
             </div>
-            <div class="hero-avatar-col">
-              <img class="hero-full-avatar" src="${habboFullUrl(user.nick)}" alt="${escapeHtml(user.nick)}" />
-              <div class="rank-badge-red">${escapeHtml(user.rank)}</div>
-            </div>
+            <div class="home-masthead-seal"><img src="habbo_avatar.png" alt="Emblema OMR"/></div>
+          </section>
+
+          <section class="home-stats" aria-label="Indicadores institucionais">
+            <div class="home-stat"><span class="home-stat-icon">${ICONS.users || "◉"}</span><div><small>EFETIVO ATIVO</small><strong>${activeMilitaryCount.toLocaleString("pt-BR")}</strong><span>Militares ativos</span></div></div>
+            <div class="home-stat"><span class="home-stat-icon">${ICONS.clipboard}</span><div><small>EM TRAMITAÇÃO</small><strong>${pendingReqCount.toLocaleString("pt-BR")}</strong><span>Requerimentos pendentes</span></div></div>
+            <div class="home-stat"><span class="home-stat-icon gold">✦</span><div><small>GALERIA DE HONRA</small><strong>${permanentMedalistCount.toLocaleString("pt-BR")}</strong><span>Medalhistas permanentes</span></div></div>
+          </section>
+
+          <section class="home-search-panel"><div class="home-panel-heading"><div><span class="home-section-index">01 / CONSULTA</span><h2>Localizar militar</h2><p>Pesquise pelo nick para consultar o perfil e os registros funcionais.</p></div><span class="home-heading-symbol">${ICONS.search || "⌕"}</span></div><div class="home-search-field nick-match-wrap"><span>${ICONS.search || "⌕"}</span><input id="home-search-input" class="search-input" placeholder="Digite o nick do militar..." oninput="filterHomeSearch(this.value)" onblur="setTimeout(() => hideNickSuggestions('home-search-results'), 150)"/><div id="home-search-results" class="nick-suggestions-box"></div></div></section>
+
+          ${latestAnnouncement ? `<section class="home-featured-notice"><div class="home-featured-icon">${ICONS.megaphone}</div><div class="home-featured-copy"><span>DESTAQUE INSTITUCIONAL · ÚLTIMO COMUNICADO</span><strong>${escapeHtml(latestAnnouncement.title)}</strong><small>${escapeHtml(latestAnnouncement.date || "")}</small></div><button type="button" onclick="document.getElementById('home-announcements')?.scrollIntoView({behavior:'smooth',block:'start'})">Consultar <span>↗</span></button></section>` : ""}
+
+          <div class="home-content-grid">
+            <section class="home-section-card home-announcements-section" id="home-announcements"><div class="home-panel-heading"><div><span class="home-section-index">02 / INSTITUCIONAL</span><h2>Comunicados oficiais</h2><p>Publicações e orientações da administração.</p></div><span class="home-heading-symbol">${ICONS.megaphone}</span></div>
+              ${canPostAnn ? `<div class="home-compose-card"><div class="home-compose-title"><span>${ICONS.edit}</span><div><strong>Nova publicação</strong><small>Redação institucional · Pré-visualização disponível</small></div></div><input id="new-ann-title" class="form-control" placeholder="Título do comunicado"/>${buildBBCodeToolbar("new-ann-body", true)}<textarea id="new-ann-body" class="form-textarea official-editor-textarea" rows="5" placeholder="Redija o comunicado oficial..." oninput="previewAnnouncementDraft()"></textarea><div class="official-preview-wrap"><div class="official-preview-label">PRÉ-VISUALIZAÇÃO</div><div id="new-ann-preview" class="official-preview-content">O conteúdo será exibido aqui antes da publicação.</div></div><div class="home-compose-footer"><span>Confira o conteúdo antes de publicar.</span><button type="button" class="btn btn-red btn-sm" onclick="publishAnnouncement()">${ICONS.megaphone} Publicar</button></div></div>` : ""}
+              <div class="home-announcement-list">${annHtml || '<div class="home-empty-state">Nenhum comunicado oficial publicado até o momento.</div>'}</div>
+            </section>
+            <aside class="home-side-column">
+              <section class="home-section-card home-activity-section"><div class="home-panel-heading compact"><div><span class="home-section-index">03 / ACOMPANHAMENTO</span><h2>Movimentações recentes</h2></div><span class="home-heading-symbol">${ICONS.history || "◷"}</span></div><div class="home-activity-list">${activityHtml}</div><button type="button" class="home-text-link" onclick="navigate('listings')">Consultar efetivo completo <span>→</span></button></section>
+              <section class="home-social-card"><div class="home-social-head"><span class="home-section-index">CANAIS OFICIAIS</span><span>${ICONS.camera}</span></div><div class="home-social-brand"><strong>@policiaomr</strong><small>Comunicação e presença institucional</small></div><a href="${escapeHtml(latestPostLink)}" target="_blank" rel="noopener noreferrer" class="home-social-image"><img src="${escapeHtml(latestPostImg)}" alt="Última publicação oficial" class="${latestPostImg === OMR_LOGO_PATH ? "pixel-logo" : ""}"/><span>VER PUBLICAÇÃO ↗</span></a><div class="bb-content-rendered home-social-caption">${renderBBCode(latestPost.caption || "")}</div><a href="https://www.instagram.com/policiaomr/" target="_blank" rel="noopener noreferrer" class="home-social-link">Instagram oficial ↗</a></section>
+              <section class="home-quick-links"><span class="home-section-index">ACESSO RÁPIDO</span><button type="button" onclick="navigate('medalists')"><span>✦</span><span><strong>Galeria de honra</strong><small>Medalhistas permanentes</small></span><b>→</b></button><button type="button" onclick="navigate('listings')"><span>${ICONS.users || "◉"}</span><span><strong>Listagem militar</strong><small>Efetivo e situação funcional</small></span><b>→</b></button></section>
+            </aside>
           </div>
-        </section>
-
-        <section class="home-command-strip">
-          <div class="home-command-title"><span>PAINEL INSTITUCIONAL</span><small>Visão geral da organização</small></div>
-          <div class="home-metric-grid">
-            <div class="home-metric"><span class="home-metric-icon">${ICONS.users || "◉"}</span><div><strong>${activeMilitaryCount}</strong><small>Militares ativos</small></div></div>
-            <div class="home-metric"><span class="home-metric-icon">${ICONS.clipboard}</span><div><strong>${pendingReqCount}</strong><small>Requerimentos pendentes</small></div></div>
-            <div class="home-metric"><span class="home-metric-icon">✦</span><div><strong>${permanentMedalistCount}</strong><small>Medalhistas permanentes</small></div></div>
-          </div>
-          <div class="home-shortcuts"><button type="button" onclick="navigate('medalists')">Galeria de honra ${ICONS.chevronRight}</button><button type="button" onclick="navigate('listings')">Consultar listagem ${ICONS.chevronRight}</button></div>
-        </section>
-
-        ${latestAnnouncement ? `<section class="home-latest-notice"><div class="home-notice-symbol">${ICONS.megaphone}</div><div class="home-notice-copy"><span>ÚLTIMO COMUNICADO OFICIAL</span><strong>${escapeHtml(latestAnnouncement.title)}</strong><small>${escapeHtml(latestAnnouncement.date || "")}</small></div><button type="button" onclick="document.querySelector('.home-feed-grid')?.scrollIntoView({behavior:'smooth',block:'start'})">Ver comunicados ${ICONS.chevronRight}</button></section>` : ""}
-
-        <div class="search-box-card nick-match-wrap">
-          <span class="search-label">PESQUISAR MILITAR:</span>
-          <input
-            id="home-search-input"
-            class="search-input"
-            placeholder="Digite o nick..."
-            oninput="filterHomeSearch(this.value)"
-            onblur="setTimeout(() => hideNickSuggestions('home-search-results'), 150)"
-          />
-          <div id="home-search-results" class="nick-suggestions-box"></div>
-        </div>
-
-        <div class="home-feed-grid">
-          <div class="card-box" style="margin-bottom:0;">
-            <div class="insta-frame">
-              <div style="width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-                <span style="font-size:0.66rem;font-weight:800;text-transform:uppercase;color:var(--red-bright);">Última Publicação</span>
-                <span style="font-size:0.66rem;color:var(--text-muted);">${escapeHtml(latestPost.dateLabel || "")}</span>
-              </div>
-              <a href="${escapeHtml(latestPostLink)}" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;text-align:center;">
-                <img src="${escapeHtml(latestPostImg)}" alt="Última publicação @policiaomr" class="${latestPostImg === OMR_LOGO_PATH ? "pixel-logo" : ""}" style="width:100%;max-width:210px;max-height:175px;border-radius:10px;border:1px solid var(--border-subtle);object-fit:cover;margin:0 auto;" />
-              </a>
-              <div class="bb-content-rendered" style="font-size:0.76rem;color:var(--text-main);margin-top:8px;text-align:center;">
-                ${renderBBCode(latestPost.caption || "")}
-              </div>
-              <a href="${escapeHtml(latestPostLink)}" target="_blank" rel="noopener noreferrer" class="insta-handle" style="color:var(--red-bright);text-decoration:none;">
-                <span style="background:var(--red-primary);color:#fff;padding:2px 6px;border-radius:5px;display:inline-flex;align-items:center;">${ICONS.camera}</span>
-                <span>@policiaomr</span>
-              </a>
-            </div>
-            ${canPostAnn ? `
-              <div style="margin-top:11px;border-top:1px solid var(--border-subtle);padding-top:9px;">
-                <div class="official-editor-heading"><span class="official-editor-mark">${ICONS.megaphone}</span><div><strong>Redigir comunicado</strong><small>Publicação institucional • Pré-visualização em tempo real</small></div></div>
-                <input id="new-ann-title" class="form-control" placeholder="Título do comunicado" style="margin-bottom:6px;" />
-                ${buildBBCodeToolbar("new-ann-body", true)}
-                <textarea id="new-ann-body" class="form-textarea official-editor-textarea" rows="5" placeholder="Escreva o comunicado oficial..." style="margin-bottom:7px;" oninput="previewAnnouncementDraft()"></textarea>
-                <div class="official-preview-wrap"><div class="official-preview-label">PRÉVIA DO COMUNICADO</div><div id="new-ann-preview" class="official-preview-content">O conteúdo do comunicado aparecerá aqui.</div></div>
-                <button type="button" class="btn btn-red btn-sm" onclick="publishAnnouncement()">${ICONS.megaphone} Publicar comunicado</button>
-              </div>
-            ` : ""}
-          </div>
-
-          <div class="card-box" style="margin-bottom:0;">
-            <div class="section-title"><span class="section-title-left">${ICONS.megaphone} Comunicados Oficiais</span></div>
-            ${annHtml || '<p style="color:var(--text-muted);font-size:0.8rem;">Nenhum comunicado publicado.</p>'}
-          </div>
-        </div>
-
-        ${buildPresenceCardHtml()}
-      `;
+          ${buildPresenceCardHtml()}
+          <footer class="home-footer"><img src="habbo_avatar.png" alt=""/><span>POLÍCIA OMR</span><i></i><small>ORGANIZAÇÃO MILITAR RENASCENTE</small></footer>
+        </main>`;
     }
 
     window.filterHomeSearch = function(val) {
@@ -4650,58 +4611,30 @@
 
     // ==================== PERFIL & HISTÓRICO DEDICADO ====================
     function formatHistoryItemHtml(h, target = null, canDelete = false, historyIndex = -1) {
-      if (typeof h === "string") return `<div class="history-item"><div class="history-card-top"><div class="history-subject"><img src="${habboHeadUrl(target?.nick || selectedProfileNick || "")}" class="history-subject-avatar" alt=""/><div><div class="history-subject-name">${escapeHtml(target?.nick || selectedProfileNick || "Militar")}</div><div class="history-subject-caption">Registro do histórico militar</div></div></div>${canDelete && historyIndex >= 0 ? `<button type="button" class="history-delete-btn" title="Excluir registro" onclick="deleteMilitaryHistoryEntry('${String(target.nick).replace(/'/g, "\'")}', ${historyIndex})">${ICONS.trash}</button>` : ""}</div><div class="hist-dedicated-body">${escapeHtml(h)}</div></div>`;
-      const modalityText = h.modalityText || h.actionLabel || "Requisição";
-      const modClass = h.isPositive ? "hist-modality-pos" : "hist-modality-neg";
-      const rawLines = (h.obs || "")
-        .split("\n")
-        .map(l => l.trim())
-        .filter(l => l && !l.startsWith("Observação do DRH:") && !l.startsWith("Provas:") && !l.startsWith("Permissor:") && !l.startsWith("Valor:"));
-
-      const regularLines = [];
-      const obsLines = [];
-      rawLines.forEach(line => {
-        if (/^(Observações|Motivo):/i.test(line)) {
-          obsLines.push(line);
-        } else {
-          regularLines.push(line);
-        }
-      });
-
-      const renderFormattedLine = (line) => {
-        const colonIdx = line.indexOf(":");
-        if (colonIdx > 0 && colonIdx < 28) {
-          const label = line.slice(0, colonIdx + 1);
-          const rest = line.slice(colonIdx + 1);
-          return `<div><strong>${escapeHtml(label)}</strong>${escapeHtml(rest)}</div>`;
-        }
-        return `<div>${escapeHtml(line)}</div>`;
+      const historyAvatar = target?.nick || selectedProfileNick || "Militar";
+      const safeNick = String(target?.nick || historyAvatar).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const linkedReq = h && typeof h === "object" ? (state.requirements || []).find(r => String(r.id) === String(h.reqId)) : null;
+      const actor = h?.author || h?.actor || linkedReq?.author || "Não informado";
+      const reqTarget = linkedReq?.targetNick || historyAvatar;
+      const reqAuthor = linkedReq?.author || actor;
+      const modalityText = typeof h === "string" ? "Registro militar" : (h.modalityText || h.actionLabel || "Requisição");
+      const isPositive = typeof h === "string" ? true : !!h.isPositive;
+      const status = linkedReq?.status || h?.status || "Registrado";
+      const rawText = typeof h === "string" ? h : (h.obs || "");
+      const lines = rawText.split("\\n").map(l => l.trim()).filter(l => l && !l.startsWith("Observação do DRH:") && !l.startsWith("Provas:") && !l.startsWith("Permissor:"));
+      const renderLine = line => {
+        const idx = line.indexOf(":");
+        if (idx > 0 && idx < 32) return `<div class="history-detail-row"><strong>${escapeHtml(line.slice(0,idx+1))}</strong><span>${escapeHtml(line.slice(idx+1).trim())}</span></div>`;
+        return `<div class="history-detail-row plain">${escapeHtml(line)}</div>`;
       };
-
-      const actor = h.author || h.actor || "Não informado";
-      const historyAvatar = target?.nick || selectedProfileNick || "";
       return `
-        <div class="history-item">
-          <div class="history-card-top">
-            <div class="history-subject">
-              <img src="${habboHeadUrl(historyAvatar)}" alt="Avatar de ${escapeHtml(historyAvatar)}" class="history-subject-avatar" />
-              <div><div class="history-subject-name">${escapeHtml(historyAvatar)}</div><div class="history-subject-caption">Registro do histórico militar</div></div>
-            </div>
-            ${canDelete && historyIndex >= 0 ? `<button type="button" class="history-delete-btn" title="Excluir registro do histórico" aria-label="Excluir registro do histórico" onclick="deleteMilitaryHistoryEntry('${String(target.nick).replace(/'/g, "\'")}', ${historyIndex})">${ICONS.trash}</button>` : ""}
-          </div>
-          <div class="hist-header-title">
-            <span class="${modClass}">${escapeHtml(modalityText)}</span>
-            <span style="font-size:0.74rem;font-weight:400;color:var(--text-muted);">${escapeHtml(h.date || "")}</span>
-          </div>
-          <div class="hist-dedicated-body">
-            <div class="hist-meta-line history-actor-line"><img src="${habboHeadUrl(actor)}" alt="" class="history-actor-avatar" /><span><strong>Responsável:</strong> ${escapeHtml(actor)}</span></div>
-            <div class="hist-meta-line"><strong>Requerente:</strong> ${escapeHtml(actor)}</div>
-            <div class="hist-meta-line"><strong>Requerido:</strong> ${escapeHtml(historyAvatar || "—")}</div>
-            ${regularLines.map(renderFormattedLine).join("")}
-            ${obsLines.map(renderFormattedLine).join("")}
-          </div>
-        </div>
-      `;
+        <article class="history-item pab-history-card">
+          <div class="pab-history-topline"><span class="pab-history-category">${escapeHtml(h?.category === "gratification" ? "RECONHECIMENTO" : "REGISTRO FUNCIONAL")}</span><span class="pab-history-date">${escapeHtml(h?.date || "")}</span></div>
+          <div class="pab-history-heading"><div class="pab-history-title-wrap"><span class="pab-history-symbol ${isPositive ? "positive" : "negative"}">${isPositive ? "✦" : "!"}</span><div><h3>${escapeHtml(modalityText)}</h3><span class="pab-history-subtitle">Movimentação do histórico militar</span></div></div><div class="pab-history-actions"><span class="pab-history-status ${status === "Aprovado" ? "approved" : status === "Reprovado" ? "rejected" : ""}">${escapeHtml(status)}</span>${canDelete && historyIndex >= 0 ? `<button type="button" class="history-delete-btn pab-history-delete" title="Excluir registro do histórico" aria-label="Excluir registro do histórico" onclick="deleteMilitaryHistoryEntry('${safeNick}', ${historyIndex})">${ICONS.trash}</button>` : ""}</div></div>
+          <div class="pab-history-participants"><div class="pab-participant"><img src="${habboHeadUrl(reqAuthor)}" alt="Avatar de ${escapeHtml(reqAuthor)}"/><div><small>REQUERENTE</small><strong>${escapeHtml(reqAuthor)}</strong><span>${escapeHtml(linkedReq?.tagUsed ? `[${linkedReq.tagUsed}]` : "Responsável pela solicitação")}</span></div></div><div class="pab-participant-divider">→</div><div class="pab-participant"><img src="${habboHeadUrl(reqTarget)}" alt="Avatar de ${escapeHtml(reqTarget)}"/><div><small>REQUERIDO</small><strong>${escapeHtml(reqTarget)}</strong><span>${escapeHtml(getUser(reqTarget)?.rank || "Militar")}</span></div></div></div>
+          <div class="pab-history-details">${linkedReq?.newRank ? `<div class="history-detail-row"><strong>Patente:</strong><span>${escapeHtml(linkedReq.newRank)}</span></div>` : ""}${linkedReq?.type ? `<div class="history-detail-row"><strong>Modalidade:</strong><span>${escapeHtml(linkedReq.type)}</span></div>` : ""}${lines.map(renderLine).join("")}</div>
+          <div class="pab-history-foot"><span>RESPONSÁVEL PELO REGISTRO</span><div><img src="${habboHeadUrl(actor)}" alt=""/><strong>${escapeHtml(actor)}</strong></div></div>
+        </article>`;
     }
 
     window.deleteMilitaryHistoryEntry = async function(nick, index) {
