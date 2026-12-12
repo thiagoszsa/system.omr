@@ -1744,25 +1744,68 @@
 </style>
 
   <style id="omr-desktop-wide-layout">
-    /* Desktop: use the available workspace instead of a narrow mobile-like column. */
-    @media (min-width: 1100px) {
+    /* Desktop dashboard: persistent icon rail + full-width workspace. Mobile stays unchanged. */
+    @media (min-width: 900px) {
       #app-shell { width:100%; min-height:100vh; }
-      #main-content.main-wrap {
-        width:100%; max-width:none; margin:0;
-        padding:clamp(24px,2.2vw,38px) clamp(28px,3.2vw,68px) 76px;
+      .topbar { min-height:56px; padding:8px 22px 8px 76px; }
+      .topbar .hamburger-btn { display:none; }
+      .topbar-left { flex:1; }
+      .topbar-right { gap:9px; }
+      .drawer-backdrop { display:none !important; }
+      .sidebar-drawer {
+        top:56px; left:0 !important; bottom:0; width:58px; height:auto;
+        padding:10px 6px 18px; overflow-x:hidden; overflow-y:auto;
+        border-right:1px solid var(--border-subtle); border-top:0;
+        box-shadow:5px 0 22px rgba(0,0,0,.18); z-index:38;
+        transition:width .2s ease; scrollbar-width:thin;
       }
-      .omr-home { width:100%; max-width:1720px; margin-left:auto; margin-right:auto; padding-left:0; padding-right:0; }
-      .home-feed-grid { grid-template-columns:minmax(0,1.55fr) minmax(320px,.85fr); gap:20px; }
-      .req-workspace, .req-recent-workspace { width:100%; max-width:1280px; margin-left:auto; margin-right:auto; }
-      .req-workspace-form .card-box { max-width:1280px; }
-      .role-directory { width:100%; max-width:1720px; margin-left:auto; margin-right:auto; }
-      .official-document-view { width:100%; max-width:1360px; margin-left:auto; margin-right:auto; }
+      .sidebar-drawer:hover, .sidebar-drawer:focus-within { width:252px; }
+      .sidebar-drawer > div:first-child {
+        justify-content:center !important; padding:4px 2px 11px !important;
+        min-height:44px; overflow:hidden;
+      }
+      .sidebar-drawer > div:first-child .brand-text-wrap,
+      .sidebar-drawer > div:first-child .btn { display:none !important; }
+      .sidebar-drawer:hover > div:first-child,
+      .sidebar-drawer:focus-within > div:first-child { justify-content:space-between !important; padding:4px 6px 11px !important; }
+      .sidebar-drawer:hover > div:first-child .brand-text-wrap,
+      .sidebar-drawer:focus-within > div:first-child .brand-text-wrap { display:flex !important; }
+      .sidebar-drawer:hover > div:first-child .btn,
+      .sidebar-drawer:focus-within > div:first-child .btn { display:inline-flex !important; }
+      .sidebar-drawer .nav-item { min-height:40px; justify-content:center; padding:9px 8px; white-space:nowrap; }
+      .sidebar-drawer .nav-item-left { justify-content:center; gap:10px; font-size:0; }
+      .sidebar-drawer .nav-item-left .ui-icon { flex:0 0 20px; }
+      .sidebar-drawer .nav-item > .ui-icon { display:none; }
+      .sidebar-drawer:hover .nav-item,
+      .sidebar-drawer:focus-within .nav-item { justify-content:space-between; padding:9px 11px; }
+      .sidebar-drawer:hover .nav-item-left,
+      .sidebar-drawer:focus-within .nav-item-left { justify-content:flex-start; font-size:.84rem; }
+      .sidebar-drawer .nav-sublist { display:none !important; }
+      .sidebar-drawer:hover .nav-sublist.open,
+      .sidebar-drawer:focus-within .nav-sublist.open { display:block !important; }
+      .sidebar-drawer > div:last-child { overflow:hidden; }
+      .sidebar-drawer > div:last-child .btn { font-size:0; justify-content:center; padding:10px 8px; }
+      .sidebar-drawer > div:last-child .btn .ui-icon { flex:0 0 18px; }
+      .sidebar-drawer:hover > div:last-child .btn,
+      .sidebar-drawer:focus-within > div:last-child .btn { font-size:.82rem; justify-content:center; }
+      #main-content.main-wrap {
+        width:calc(100% - 58px); max-width:none; margin:0 0 0 58px;
+        padding:clamp(22px,2vw,36px) clamp(24px,2.5vw,52px) 54px;
+      }
+      .mobile-bottom-nav { display:none !important; }
+      .omr-home { width:100%; max-width:1840px; margin-left:auto; margin-right:auto; padding-left:0; padding-right:0; }
+      .home-feed-grid { grid-template-columns:minmax(0,1.65fr) minmax(320px,.85fr); gap:22px; }
+      .home-content-grid { grid-template-columns:minmax(0,1.6fr) minmax(300px,.8fr); gap:18px; }
+      .req-workspace, .req-recent-workspace { width:100%; max-width:1500px; margin-left:auto; margin-right:auto; }
+      .req-workspace-form .card-box { max-width:1500px; }
+      .role-directory { width:100%; max-width:1840px; margin-left:auto; margin-right:auto; }
+      .official-document-view { width:100%; max-width:1500px; margin-left:auto; margin-right:auto; }
       .pab-history-participants { max-width:1120px; }
       .card-box, .listing-card { min-width:0; }
     }
     @media (min-width: 1600px) {
-      #main-content.main-wrap { padding-left:clamp(64px,4.2vw,100px); padding-right:clamp(64px,4.2vw,100px); }
-      .omr-home, .role-directory { max-width:1840px; }
+      #main-content.main-wrap { padding-left:clamp(42px,3.2vw,82px); padding-right:clamp(42px,3.2vw,82px); }
+      .home-feed-grid { gap:26px; }
     }
   </style>
 </head>
