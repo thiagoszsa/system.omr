@@ -1744,68 +1744,35 @@
 </style>
 
   <style id="omr-desktop-wide-layout">
-    /* Desktop dashboard: persistent icon rail + full-width workspace. Mobile stays unchanged. */
+    /* Desktop: keep the original hamburger/drawer navigation and give the workspace room to breathe. */
     @media (min-width: 900px) {
       #app-shell { width:100%; min-height:100vh; }
-      .topbar { min-height:56px; padding:8px 22px 8px 76px; }
-      .topbar .hamburger-btn { display:none; }
-      .topbar-left { flex:1; }
-      .topbar-right { gap:9px; }
-      .drawer-backdrop { display:none !important; }
+      .topbar { min-height:56px; padding:8px 22px; }
+      .topbar .hamburger-btn { display:inline-flex; }
+      .drawer-backdrop { display:block; }
       .sidebar-drawer {
-        top:56px; left:0 !important; bottom:0; width:58px; height:auto;
-        padding:10px 6px 18px; overflow-x:hidden; overflow-y:auto;
+        top:0; left:-300px; bottom:0; width:280px; height:100vh;
+        padding:22px 18px; overflow-x:hidden; overflow-y:auto;
         border-right:1px solid var(--border-subtle); border-top:0;
-        box-shadow:5px 0 22px rgba(0,0,0,.18); z-index:38;
-        transition:width .2s ease; scrollbar-width:thin;
+        box-shadow:18px 0 50px rgba(0,0,0,.28); z-index:50;
+        transition:left .25s ease;
       }
-      .sidebar-drawer:hover, .sidebar-drawer:focus-within { width:252px; }
-      .sidebar-drawer > div:first-child {
-        justify-content:center !important; padding:4px 2px 11px !important;
-        min-height:44px; overflow:hidden;
-      }
-      .sidebar-drawer > div:first-child .brand-text-wrap,
-      .sidebar-drawer > div:first-child .btn { display:none !important; }
-      .sidebar-drawer:hover > div:first-child,
-      .sidebar-drawer:focus-within > div:first-child { justify-content:space-between !important; padding:4px 6px 11px !important; }
-      .sidebar-drawer:hover > div:first-child .brand-text-wrap,
-      .sidebar-drawer:focus-within > div:first-child .brand-text-wrap { display:flex !important; }
-      .sidebar-drawer:hover > div:first-child .btn,
-      .sidebar-drawer:focus-within > div:first-child .btn { display:inline-flex !important; }
-      .sidebar-drawer .nav-item { min-height:40px; justify-content:center; padding:9px 8px; white-space:nowrap; }
-      .sidebar-drawer .nav-item-left { justify-content:center; gap:10px; font-size:0; }
-      .sidebar-drawer .nav-item-left .ui-icon { flex:0 0 20px; }
-      .sidebar-drawer .nav-item > .ui-icon { display:none; }
-      .sidebar-drawer:hover .nav-item,
-      .sidebar-drawer:focus-within .nav-item { justify-content:space-between; padding:9px 11px; }
-      .sidebar-drawer:hover .nav-item-left,
-      .sidebar-drawer:focus-within .nav-item-left { justify-content:flex-start; font-size:.84rem; }
-      .sidebar-drawer .nav-sublist { display:none !important; }
-      .sidebar-drawer:hover .nav-sublist.open,
-      .sidebar-drawer:focus-within .nav-sublist.open { display:block !important; }
-      .sidebar-drawer > div:last-child { overflow:hidden; }
-      .sidebar-drawer > div:last-child .btn { font-size:0; justify-content:center; padding:10px 8px; }
-      .sidebar-drawer > div:last-child .btn .ui-icon { flex:0 0 18px; }
-      .sidebar-drawer:hover > div:last-child .btn,
-      .sidebar-drawer:focus-within > div:last-child .btn { font-size:.82rem; justify-content:center; }
+      .sidebar-drawer.open { left:0; }
       #main-content.main-wrap {
-        width:calc(100% - 58px); max-width:none; margin:0 0 0 58px;
-        padding:clamp(22px,2vw,36px) clamp(24px,2.5vw,52px) 54px;
+        width:100%; max-width:min(1600px, calc(100vw - 80px));
+        margin:0 auto; padding:clamp(22px,2vw,36px) clamp(24px,2.5vw,48px) 70px;
       }
       .mobile-bottom-nav { display:none !important; }
-      .omr-home { width:100%; max-width:1840px; margin-left:auto; margin-right:auto; padding-left:0; padding-right:0; }
-      .home-feed-grid { grid-template-columns:minmax(0,1.65fr) minmax(320px,.85fr); gap:22px; }
-      .home-content-grid { grid-template-columns:minmax(0,1.6fr) minmax(300px,.8fr); gap:18px; }
-      .req-workspace, .req-recent-workspace { width:100%; max-width:1500px; margin-left:auto; margin-right:auto; }
-      .req-workspace-form .card-box { max-width:1500px; }
-      .role-directory { width:100%; max-width:1840px; margin-left:auto; margin-right:auto; }
-      .official-document-view { width:100%; max-width:1500px; margin-left:auto; margin-right:auto; }
-      .pab-history-participants { max-width:1120px; }
+      .omr-home { width:100%; max-width:1600px; margin-left:auto; margin-right:auto; padding-left:0; padding-right:0; }
+      .req-workspace, .req-recent-workspace { width:100%; max-width:1400px; margin-left:auto; margin-right:auto; }
+      .req-workspace-form .card-box { max-width:1400px; }
+      .role-directory { width:100%; max-width:1600px; margin-left:auto; margin-right:auto; }
+      .official-document-view { width:100%; max-width:1400px; margin-left:auto; margin-right:auto; }
       .card-box, .listing-card { min-width:0; }
     }
     @media (min-width: 1600px) {
-      #main-content.main-wrap { padding-left:clamp(42px,3.2vw,82px); padding-right:clamp(42px,3.2vw,82px); }
-      .home-feed-grid { gap:26px; }
+      #main-content.main-wrap { max-width:1680px; padding-left:56px; padding-right:56px; }
+      .omr-home, .role-directory { max-width:1680px; }
     }
   </style>
 </head>
