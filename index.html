@@ -1775,6 +1775,29 @@
       .omr-home, .role-directory { max-width:1680px; }
     }
   </style>
+
+  <style id="omr-desktop-final-fix">
+    /* Desktop drawer: keep the drawer above its own blurred backdrop. */
+    @media (min-width: 900px) {
+      #drawer-backdrop { z-index: 60; }
+      #sidebar-drawer { z-index: 80 !important; }
+      #sidebar-drawer.open { left: 0 !important; }
+      /* Use nearly the full desktop viewport; keep a modest, consistent gutter. */
+      #main-content.main-wrap {
+        width: calc(100% - 48px) !important;
+        max-width: 1840px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: clamp(22px, 2.2vw, 42px) !important;
+        padding-right: clamp(22px, 2.2vw, 42px) !important;
+      }
+      .omr-home, .role-directory { max-width: 100% !important; }
+      .req-workspace, .req-recent-workspace, .official-document-view { max-width: 100% !important; }
+    }
+    @media (min-width: 1600px) {
+      #main-content.main-wrap { width: calc(100% - 64px) !important; }
+    }
+  </style>
 </head>
 <body>
 
