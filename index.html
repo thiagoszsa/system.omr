@@ -4085,55 +4085,45 @@
       `;
     }
 
-    let omrHomeBannerIndex = 1;
-    let omrHomeBannerTimer = null;
-    function applyHomeBannerIndex(animate = true) {
-      const track = document.getElementById("home-banner-track");
-      if (!track) return;
-      track.style.transition = animate ? "transform 1.15s cubic-bezier(.22,.75,.25,1)" : "none";
-      track.style.transform = `translate3d(-${omrHomeBannerIndex * 16.6666667}%,0,0)`;
-    }
+    let omrHomeBannerAnimation = null;
+    let omrHomeBannerResizeHandler = null;
     function stopHomeBannerRotation() {
-      if (omrHomeBannerTimer) { clearInterval(omrHomeBannerTimer); omrHomeBannerTimer = null; }
+      if (omrHomeBannerAnimation) { omrHomeBannerAnimation.cancel(); omrHomeBannerAnimation = null; }
+      if (omrHomeBannerResizeHandler) { window.removeEventListener("resize", omrHomeBannerResizeHandler); omrHomeBannerResizeHandler = null; }
+      const track = document.getElementById("home-banner-track");
+      if (track) track.style.transform = "";
     }
     function startHomeBannerRotation() {
       stopHomeBannerRotation();
       const track = document.getElementById("home-banner-track");
-      if (!track) return;
-      applyHomeBannerIndex(false);
-      omrHomeBannerTimer = setInterval(() => {
-        if (!document.getElementById("home-banner-track")) { stopHomeBannerRotation(); return; }
-        omrHomeBannerIndex += 1;
-        if (omrHomeBannerIndex >= 3) {
-          applyHomeBannerIndex(true);
-          setTimeout(() => {
-            if (omrHomeBannerIndex >= 3) { omrHomeBannerIndex = 0; applyHomeBannerIndex(false); }
-          }, 1200);
-        } else applyHomeBannerIndex(true);
-      }, 7600);
+      const windowEl = track?.parentElement;
+      if (!track || !windowEl) return;
+      const slides = Array.from(track.querySelectorAll(".home-banner-slide"));
+      if (slides.length < 6) return;
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const launch = () => {
+        if (!document.getElementById("home-banner-track")) return;
+        if (omrHomeBannerAnimation) omrHomeBannerAnimation.cancel();
+        const first = slides[0].getBoundingClientRect();
+        const second = slides[1].getBoundingClientRect();
+        const viewport = windowEl.getBoundingClientRect();
+        const slideWidth = first.width;
+        const gap = Math.max(0, second.left - first.right);
+        const step = slideWidth + gap;
+        const initial = -step + (viewport.width - slideWidth) / 2;
+        const distance = step * 3;
+        track.style.transform = `translate3d(${initial}px,0,0)`;
+        if (reducedMotion || typeof track.animate !== "function") return;
+        omrHomeBannerAnimation = track.animate(
+          [{ transform: `translate3d(${initial}px,0,0)` }, { transform: `translate3d(${initial-distance}px,0,0)` }],
+          { duration: 48000, iterations: Infinity, easing: "linear" }
+        );
+      };
+      requestAnimationFrame(launch);
+      omrHomeBannerResizeHandler = () => requestAnimationFrame(launch);
+      window.addEventListener("resize", omrHomeBannerResizeHandler, { passive: true });
     }
-    window.omrHomeBannerNext = function() {
-      const track = document.getElementById("home-banner-track");
-      if (!track) return;
-      stopHomeBannerRotation();
-      omrHomeBannerIndex += 1;
-      if (omrHomeBannerIndex >= 3) {
-        applyHomeBannerIndex(true);
-        setTimeout(() => {
-          if (omrHomeBannerIndex >= 3) { omrHomeBannerIndex = 0; applyHomeBannerIndex(false); }
-        }, 1200);
-      } else applyHomeBannerIndex(true);
-      omrHomeBannerTimer = setInterval(() => {
-        if (!document.getElementById("home-banner-track")) { stopHomeBannerRotation(); return; }
-        omrHomeBannerIndex += 1;
-        if (omrHomeBannerIndex >= 3) {
-          applyHomeBannerIndex(true);
-          setTimeout(() => {
-            if (omrHomeBannerIndex >= 3) { omrHomeBannerIndex = 0; applyHomeBannerIndex(false); }
-          }, 1200);
-        } else applyHomeBannerIndex(true);
-      }, 7600);
-    };
+    window.omrHomeBannerNext = function() {};
 
     function renderCurrentView() {
       checkExpiredMilitaryLicenses();
@@ -4892,7 +4882,6 @@
                 <a class="home-banner-slide" href="bannerdever.jpg" target="_blank" rel="noopener noreferrer" aria-label="Deveres institucionais"><img src="bannerdever.jpg" alt="Deveres institucionais" loading="lazy"></a>
               </div>
             </div>
-            <button type="button" class="home-banner-next" onclick="omrHomeBannerNext()" aria-label="Avançar imagens" title="Próxima imagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
           </section>
 
           <section class="home-stats" aria-label="Indicadores institucionais">
@@ -8430,4 +8419,15 @@ body.light-theme .topbar{background:rgba(255,255,255,.93)!important;border-botto
   .home-banner-slide img{object-fit:contain!important}
   @media(min-width:701px){.home-banner-slide{aspect-ratio:3.35/1!important}.home-banner-next{width:42px!important;height:56px!important}.home-banner-next svg{width:23px!important;height:23px!important}}
   @media(max-width:700px){.home-banner-carousel{margin:15px 0 20px!important;padding-right:38px!important}.home-banner-slide{aspect-ratio:2.9/1!important}.home-banner-window{border-radius:14px!important}.home-banner-next{width:34px!important;height:48px!important}}
+</style>
+
+<style id="omr-carousel-infinite-belt-final">
+  .home-banner-carousel{position:relative;width:100%;min-width:0;margin:22px 0 26px!important;padding:0!important;overflow:hidden;}
+  .home-banner-window{width:100%;overflow:hidden;box-sizing:border-box;padding:13px 0;border:1px solid var(--border-subtle);border-radius:24px!important;background:linear-gradient(135deg,rgba(35,76,86,.24),rgba(18,35,48,.35));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow-card);}
+  .home-banner-track{display:flex;align-items:center;gap:14px;width:max-content;max-width:none;will-change:transform;transform:translate3d(0,0,0);}
+  .home-banner-slide{display:block;flex:0 0 clamp(330px,52vw,650px);width:clamp(330px,52vw,650px);min-width:0;aspect-ratio:2.25/1;overflow:hidden;border:1px solid rgba(170,218,219,.24);border-radius:19px;background:rgba(8,19,28,.65);box-shadow:0 8px 22px rgba(0,0,0,.2);}
+  .home-banner-slide img{display:block;width:100%;height:100%;object-fit:contain!important;object-position:center;}
+  .home-banner-slide:hover img{transform:none!important;}
+  @media(max-width:700px){.home-banner-carousel{margin:16px 0 21px!important}.home-banner-window{padding:9px 0;border-radius:21px!important}.home-banner-track{gap:11px}.home-banner-slide{flex-basis:76vw;width:76vw;aspect-ratio:2.05/1;border-radius:16px}}
+  @media(prefers-reduced-motion:reduce){.home-banner-track{transform:none!important}.home-banner-slide img{transition:none!important}}
 </style>
