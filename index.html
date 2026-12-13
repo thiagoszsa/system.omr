@@ -2262,19 +2262,17 @@
         "Demissão": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V4a2 2 0 0 1 2-2h8v19"/><path d="M13 12h8m-3-3 3 3-3 3M7 7h2"/></svg>`,
         "Venda": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.7-1.8-1-3.1-1-1.7 0-2.9.8-2.9 2s1.2 1.8 3 2.2 3 1 3 2.3-1.2 2.3-3.1 2.3c-1.3 0-2.5-.4-3.4-1.2M12 5.5v13"/></svg>`,
         "Contrato": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/></svg>`,
-        "Notificação": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2l13 4V7L3 11zM16 9a4 4 0 0 1 0 6M5 14l2 6h3l-1-5M19 8l2-2m-2 12 2 2"/></svg>`
+        "Notificação": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2l13 4V7L3 11zM16 9a4 4 0 0 1 0 6M5 14l2 6h3l-1-5M19 8l2-2m-2 12 2 2"/></svg>`,
+        "Promoção": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg>`,
+        "Rebaixamento": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>`,
+        "Advertência": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.8 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/><path d="M12 9v5m0 3h.01"/></svg>`,
+        "Licença": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 14 18-5-7 7-3-1-3 4-2-1 2-4-5 0Z"/><path d="m10 12 3-7 2 1-1 6"/></svg>`,
+        "Gratificação": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8M12 6.5l.8 1.6 1.8.3-1.3 1.3.3 1.8-1.6-.8-1.6.8.3-1.8-1.3-1.3 1.8-.3Z"/></svg>`
       };
       return icons[type] || ICONS.clipboard;
     }
 
-    const DEFAULT_CLASS_COURSES = [
-      "Curso de Instrução Militar (CIM)",
-      "Curso de Especialização de Prática",
-      "Curso de Especialização de Ensino",
-      "Curso de Formação de Instrutores (BAEP)",
-      "Curso de Operações Táticas (CITE)",
-      "Curso de Formação de Oficiais (CDO)"
-    ];
+    const DEFAULT_CLASS_COURSES = ["Curso Introdutório Militar (CIM)"];
 
     const SHIFT_SECTORS = ["Oficial da Guarda", "Batalhão", "Corredor"];
 
@@ -2498,14 +2496,7 @@
     }
 
     function makeDefaultCourseCatalog() {
-      return [
-        { id: "crs-cim", name: "Curso de Instrução Militar (CIM)", orgId: "ATT" },
-        { id: "crs-pratica", name: "Curso de Especialização de Prática", orgId: "ATT" },
-        { id: "crs-ensino", name: "Curso de Especialização de Ensino", orgId: "ATT" },
-        { id: "crs-baep", name: "Curso de Formação de Instrutores (BAEP)", orgId: "BAEP" },
-        { id: "crs-cite", name: "Curso de Operações Táticas (CITE)", orgId: "CITE" },
-        { id: "crs-cdo", name: "Curso de Formação de Oficiais (CDO)", orgId: "CDO" }
-      ];
+      return [{ id: "crs-cim", name: "Curso Introdutório Militar (CIM)", orgId: "ATT" }];
     }
 
     const INITIAL_STATE = {
@@ -2563,13 +2554,12 @@
         RDM: "",
         IDI: ""
       },
-      systemCustomization: { customPanels: [], customFunctions: [], customRequirementModalities: [], modalityLabels: {}, roleOverrides: {} }
+      systemCustomization: { customPanels: [], customFunctions: [], customRequirementModalities: [], modalityLabels: {}, roleOverrides: {} },
+      deletedRequirementIds: []
     };
 
     let state = structuredClone(INITIAL_STATE);
     let currentUserNick = localStorage.getItem("omr_logged_nick") || "";
-    try { localStorage.removeItem("omr_navigation_state"); } catch (_) {}
-    // A navegação não é restaurada após reload: evita reabrir perfil/estado antigo em sessão compartilhada.
     let currentRoute = "home";
     let navStack = [];
     let selectedProfileNick = "";
@@ -2594,6 +2584,25 @@
     let siSearchQuery = "";
     let lastHeartbeatAt = Date.now();
     let isSavingToDb = false;
+
+    // Restaura a rota e os parâmetros da tela atual ao atualizar a página.
+    // Só aceita rotas conhecidas e dados simples para não abrir estados inválidos.
+    try {
+      const savedNav = JSON.parse(localStorage.getItem("omr_navigation_state") || "null");
+      const allowedRoutes = new Set(["home","profile","shift","chat","req-form","drh-panel","classes","docs","roles","medalists","listings","si-panel","admin-panel"]);
+      if (savedNav && allowedRoutes.has(savedNav.route)) {
+        currentRoute = savedNav.route;
+        selectedProfileNick = typeof savedNav.profileNick === "string" ? savedNav.profileNick : "";
+        selectedProfileTab = typeof savedNav.profileTab === "string" ? savedNav.profileTab : "historico";
+        currentReqType = typeof savedNav.reqType === "string" ? savedNav.reqType : currentReqType;
+        currentDocKey = typeof savedNav.docKey === "string" ? savedNav.docKey : currentDocKey;
+        selectedListingCategory = typeof savedNav.listingCat === "string" ? savedNav.listingCat : "";
+        selectedRoleId = typeof savedNav.roleId === "string" ? savedNav.roleId : "";
+        orgSubPage = typeof savedNav.orgSub === "string" ? savedNav.orgSub : "overview";
+        activeOrgDocTarget = typeof savedNav.orgDocTarget === "string" ? savedNav.orgDocTarget : "";
+        activeOrgForumTopicId = typeof savedNav.orgForumTopicId === "string" ? savedNav.orgForumTopicId : "";
+      }
+    } catch (navRestoreError) { console.warn("Estado de navegação inválido; abrindo início.", navRestoreError); }
 
     let myHabboOnline = false;
     let shiftTestMode = false;
@@ -2845,8 +2854,9 @@
         }
       }
 
+      const obsoleteDefaultCourseIds = new Set(["crs-pratica", "crs-ensino", "crs-baep", "crs-cite", "crs-cdo"]);
       const rawCatalog = Array.isArray(raw?.courseCatalog) && raw.courseCatalog.length
-        ? raw.courseCatalog
+        ? raw.courseCatalog.filter(c => !obsoleteDefaultCourseIds.has(String(c.id))).map(c => String(c.id) === "crs-cim" ? { ...c, name: "Curso Introdutório Militar (CIM)" } : c)
         : makeDefaultCourseCatalog();
 
       const rawInstaPost = raw?.instaLatestPost && typeof raw.instaLatestPost === "object"
@@ -2863,6 +2873,7 @@
         chats: raw?.chats && typeof raw.chats === "object" ? raw.chats : {},
         chatTyping: raw?.chatTyping && typeof raw.chatTyping === "object" ? raw.chatTyping : {},
         requirements: Array.isArray(raw?.requirements) ? raw.requirements : [],
+        deletedRequirementIds: Array.isArray(raw?.deletedRequirementIds) ? raw.deletedRequirementIds.map(String) : [],
         announcements: Array.isArray(raw?.announcements) ? raw.announcements : [],
         permanentMedalists: Array.isArray(raw?.permanentMedalists) ? raw.permanentMedalists : [],
         instaPhotos: Array.isArray(raw?.instaPhotos) && raw.instaPhotos.length ? raw.instaPhotos : [OMR_LOGO_PATH, OMR_LOGO_PATH],
@@ -2898,7 +2909,7 @@
         r.author && !state.users[String(r.author).trim().toLowerCase()]
       );
       const orphanedReqIds = new Set(orphanedRequirements.map(r => r.id).filter(Boolean));
-      state.requirements = (state.requirements || []).filter(r => !orphanedRequirements.includes(r));
+      state.requirements = (state.requirements || []).filter(r => !orphanedRequirements.includes(r) && !state.deletedRequirementIds.includes(String(r.id)));
       if (orphanedReqIds.size) {
         Object.values(state.users).forEach(profile => {
           profile.history = (profile.history || []).filter(h => !h?.reqId || !orphanedReqIds.has(h.reqId));
@@ -2922,7 +2933,8 @@
           const snap = await transaction.get(STATE_DOC);
           const latest = snap.exists() ? snap.data() : structuredClone(INITIAL_STATE);
           const reqs = Array.isArray(latest.requirements) ? latest.requirements : [];
-          if (!reqs.some(item => item && item.id === reqObj.id)) reqs.unshift(reqObj);
+          const deletedIds = new Set((Array.isArray(latest.deletedRequirementIds) ? latest.deletedRequirementIds : []).map(String));
+          if (!deletedIds.has(String(reqObj.id)) && !reqs.some(item => item && String(item.id) === String(reqObj.id))) reqs.unshift(reqObj);
           latest.requirements = reqs;
           const target=latest.users?.[String(reqObj.targetNick||'').trim().toLowerCase()];
           if(target){target.history=Array.isArray(target.history)?target.history:[];if(!target.history.some(h=>String(h?.reqId||'')===String(reqObj.id)))target.history.unshift({reqId:reqObj.id,author:reqObj.author,category:'military',modalityText:reqObj.type+(reqObj.newRank?` — ${reqObj.newRank}`:''),isPositive:POSITIVE_REQ_TYPES.has(reqObj.type),obs:`${reqObj.newRank?`Patente: ${reqObj.newRank}\n`:''}${reqObj.obs?`Observações: ${reqObj.obs}`:''}`,date:reqObj.date,status:'Em análise'});}
@@ -2951,14 +2963,20 @@
         const committedState = await runTransaction(db, async (transaction) => {
           const snap = await transaction.get(STATE_DOC);
           const latest = snap.exists() ? snap.data() : structuredClone(INITIAL_STATE);
+          // Exclusões são tombstones persistentes: impedem que um requerimento
+          // apagado reapareça quando outro cliente salvar uma cópia antiga do estado.
+          const deletedIds = new Set([
+            ...(Array.isArray(latest.deletedRequirementIds) ? latest.deletedRequirementIds : []),
+            ...(Array.isArray(state.deletedRequirementIds) ? state.deletedRequirementIds : [])
+          ].map(String));
           const mergedRequirements = new Map();
           (Array.isArray(latest.requirements) ? latest.requirements : []).forEach(req => {
-            if (req && req.id) mergedRequirements.set(String(req.id), req);
+            if (req && req.id && !deletedIds.has(String(req.id))) mergedRequirements.set(String(req.id), req);
           });
           (Array.isArray(state.requirements) ? state.requirements : []).forEach(req => {
-            if (req && req.id) mergedRequirements.set(String(req.id), req);
+            if (req && req.id && !deletedIds.has(String(req.id))) mergedRequirements.set(String(req.id), req);
           });
-          const nextState = { ...state, requirements: [...mergedRequirements.values()] };
+          const nextState = { ...state, deletedRequirementIds: [...deletedIds], requirements: [...mergedRequirements.values()] };
           transaction.set(STATE_DOC, nextState);
           return nextState;
         });
@@ -5047,7 +5065,12 @@
           ? classItems.map(h => formatHistoryItemHtml(h, target, false, -1)).join("")
           : '<p style="color:var(--text-muted);font-size:0.8rem;">Nenhuma aula ou diploma registado.</p>';
       } else if (selectedProfileTab === "funcoes") {
-        const customFunctionCards = (target.customFunctions || []).map(id => (state.systemCustomization?.customFunctions || []).find(fn => fn.id === id)).filter(Boolean).map(fn => `<div class="listing-card" style="display:flex;align-items:center;gap:10px">${fn.iconUrl ? `<img src="${escapeHtml(fn.iconUrl)}" alt="Emblema ${escapeHtml(fn.name)}" class="emblem-img"/>` : ICONS.shield}<div style="flex:1"><strong>${escapeHtml(fn.name)}</strong><div style="font-size:.7rem;color:var(--text-muted)">${escapeHtml(fn.rank || "Função personalizada")}</div></div>${(viewer.isAdmin || isFounderNick(viewer.nick)) ? `<button class="btn btn-red btn-sm" onclick="adminRemoveCustomFunction(${JSON.stringify(target.nick)},${JSON.stringify(fn.id)})">${ICONS.trash}</button>` : ""}</div>`).join("");
+        const customFunctionCards = (target.customFunctions || []).map(value => {
+          const fn = (state.systemCustomization?.customFunctions || []).find(item => item.id === value || item.name === value);
+          const name = fn?.name || String(value);
+          const role = target.customFunctionRoles?.[name] || fn?.rank || "Função personalizada";
+          return `<div class="listing-card" style="display:flex;align-items:center;gap:10px">${fn?.iconUrl ? `<img src="${escapeHtml(fn.iconUrl)}" alt="Emblema ${escapeHtml(name)}" class="emblem-img"/>` : ICONS.shield}<div style="flex:1"><strong>${escapeHtml(name)}</strong><div style="font-size:.7rem;color:var(--text-muted)">${escapeHtml(role)}</div></div></div>`;
+        }).join("");
         const orgFunctionCards = userOrgs.map(o => {
           const m = o.members.find(x => x.nick.toLowerCase() === target.nick.toLowerCase());
           return `<div class="listing-card"><img src="${o.emblem || OMR_LOGO_PATH}" alt="${o.id}" class="emblem-img" /><div style="font-size:0.85rem;">${escapeHtml(o.name)} (${o.id}) — ${escapeHtml(m?.role || "Membro")}</div></div>`;
@@ -5398,11 +5421,29 @@
         else if (req.type === "Licença") restoreLicenseStatus(req, getUser(req.targetNick));
       }
       state.requirements = (state.requirements || []).filter(r => String(r.id) !== String(reqId));
+      state.deletedRequirementIds = [...new Set([...(state.deletedRequirementIds || []).map(String), String(reqId)])];
       removeRequirementHistory(reqId);
-      if (await saveState()) {
+      // Exclusão atômica: remove também do documento mais recente no Firestore.
+      try {
+        const committed = await runTransaction(db, async transaction => {
+          const snap = await transaction.get(STATE_DOC);
+          const latest = snap.exists() ? snap.data() : structuredClone(INITIAL_STATE);
+          const deleted = new Set([...(latest.deletedRequirementIds || []).map(String), String(reqId)]);
+          latest.deletedRequirementIds = [...deleted];
+          latest.requirements = (latest.requirements || []).filter(r => !deleted.has(String(r.id)));
+          Object.values(latest.users || {}).forEach(u => {
+            u.history = (u.history || []).filter(h => String(h?.reqId || "") !== String(reqId));
+          });
+          transaction.set(STATE_DOC, latest);
+          return latest;
+        });
+        normalizeState(committed);
         editingFinalizedReqId = "";
-        showToast("Requerimento apagado dos registros e históricos.");
+        showToast("Requerimento apagado dos registros, listagens e históricos.");
         renderCurrentView();
+      } catch (err) {
+        console.error("Erro ao apagar requerimento:", err);
+        showToast("Não foi possível confirmar a exclusão no Firebase. Tente novamente.", true);
       }
     };
 
@@ -6047,7 +6088,7 @@
     }
 
     function buildClassCourseExtraFields(course) {
-      if (course === "Curso de Instrução Militar (CIM)") {
+      if (course === "Curso Introdutório Militar (CIM)") {
         return `
           <div class="form-group">
             <label class="form-label">Status do Aluno no CIM</label>
@@ -6100,7 +6141,7 @@
 
       let extraLine = "";
       let isPositive = true;
-      if (course === "Curso de Instrução Militar (CIM)") {
+      if (course === "Curso Introdutório Militar (CIM)") {
         const st = document.getElementById("class-cim-status")?.value || "Aprovado";
         isPositive = st === "Aprovado";
         extraLine = `Resultado CIM: ${st}`;
@@ -7503,53 +7544,29 @@
             ${soldierPreviewMode ? '<span style="margin-left:8px;font-size:0.72rem;color:var(--green);font-weight:800;">PRÉ-VISUALIZAÇÃO ATIVA</span>' : ""}
           </div>
 
-          <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:13px;">
-            <div style="font-size:0.84rem;font-weight:900;color:var(--red-bright);margin-bottom:8px;">Conceder / Revogar Admin e Alterar Patente</div>
-            <div class="form-group nick-match-wrap">
-              <label class="form-label">Selecionar ou Digitar Nick do Militar</label>
-              <input
-                id="admin-target-nick"
-                class="form-control"
-                placeholder="Digite o nick do militar..."
-                oninput="onAdminTargetNickInput(this.value)"
-                onblur="setTimeout(() => hideNickSuggestions('admin-target-suggestions'), 150)"
-              />
-              <div id="admin-target-suggestions" class="nick-suggestions-box"></div>
+          <div class="admin-users-manager" style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:13px;">
+            <div style="font-size:0.9rem;font-weight:900;color:var(--red-bright);margin-bottom:8px;">Administrar usuários</div>
+            <p style="font-size:.75rem;color:var(--text-muted);margin:0 0 10px;">Pesquise militares e ajuste patente, administração global e funções personalizadas. As alterações são gravadas no Firebase.</p>
+            <div style="position:relative;margin-bottom:10px;">
+              <span style="position:absolute;left:11px;top:9px;color:var(--text-muted);">${ICONS.search}</span>
+              <input id="admin-users-search" class="form-control" style="padding-left:38px;" placeholder="Buscar militar pelo nick..." oninput="filterAdminUsersTable(this.value)" />
             </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-              <div>
-                <label class="form-label">Nova Patente</label>
-                <select id="admin-target-rank" class="form-select">
-                  ${HIERARCHY_ORDER.map(r => `<option value="${r}">${r}</option>`).join("")}
-                </select>
-              </div>
-              <div>
-                <label class="form-label">Permissão Admin Global</label>
-                <select id="admin-target-grant" class="form-select">
-                  <option value="grant">Conceder Admin (Acesso Total)</option>
-                  <option value="revoke">Remover Admin Global</option>
-                </select>
-              </div>
+            <div style="overflow-x:auto;max-width:100%;">
+              <table class="admin-users-table" style="width:100%;min-width:760px;border-collapse:collapse;font-size:.75rem;">
+                <thead><tr><th style="text-align:left;padding:8px;">Militar</th><th style="text-align:left;padding:8px;">Patente</th><th style="text-align:left;padding:8px;">Órgãos / cargos (Órgão:Cargo)</th><th style="text-align:left;padding:8px;">Funções personalizadas</th><th style="text-align:center;padding:8px;">Admin</th><th style="padding:8px;">Ação</th></tr></thead>
+                <tbody id="admin-users-table-body">
+                  ${allUsersList.map((u,i)=>`<tr data-admin-user-row="${escapeHtml(u.nick.toLowerCase())}" style="border-top:1px solid var(--border-subtle);">
+                    <td style="padding:7px 8px;white-space:nowrap;"><span style="display:flex;align-items:center;gap:7px;"><img src="${habboHeadUrl(u.nick)}" style="width:27px;height:27px;border-radius:50%;"/><strong>${escapeHtml(u.nick)}</strong></span></td>
+                    <td style="padding:7px 8px;"><select id="admin-user-rank-${i}" class="form-select" style="min-width:125px;padding:6px;">${HIERARCHY_ORDER.map(r=>`<option value="${escapeHtml(r)}" ${u.rank===r?'selected':''}>${escapeHtml(r)}</option>`).join('')}</select></td>
+                    <td style="padding:7px 8px;"><input id="admin-user-org-roles-${i}" class="form-control" style="min-width:190px;padding:6px;" value="${escapeHtml(state.orgs.flatMap(o=>(o.members||[]).filter(m=>String(m.nick||'').toLowerCase()===u.nick.toLowerCase()).map(m=>`${o.id}:${m.role||''}`)).join(', '))}" placeholder="Ex.: DRH: Diretor, SI: Inspetor" /></td>
+                    <td style="padding:7px 8px;"><input id="admin-user-functions-${i}" class="form-control" style="min-width:150px;padding:6px;" value="${escapeHtml((u.customFunctions||[]).join(', '))}" placeholder="Ex.: Instrutor, Supervisor" /></td>
+                    <td style="padding:7px 8px;text-align:center;"><input type="checkbox" id="admin-user-admin-${i}" ${u.isAdmin||isFounderNick(u.nick)?'checked':''} ${isFounderNick(u.nick)?'disabled':''}/></td>
+                    <td style="padding:7px 8px;text-align:center;"><button type="button" class="btn btn-green btn-sm" onclick="adminSaveUserRow(${i},'${String(u.nick).replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">Salvar</button></td>
+                  </tr>`).join("")}
+                </tbody>
+              </table>
             </div>
-
-            <div style="display:flex;gap:7px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-green btn-sm" onclick="adminApplyRankAndRole()">${ICONS.check} Aplicar Patente e Admin</button>
-              <button type="button" class="btn btn-red btn-sm" onclick="adminChangeRankOnly()">Alterar Apenas Patente</button>
-            </div>
-
-            <div style="margin-top:11px;padding-top:9px;border-top:1px solid var(--border-subtle);">
-              <div style="font-size:0.7rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;">Admins Globais Ativos</div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                ${allUsersList.filter(u => u.isAdmin || isFounderNick(u.nick)).map(u => `
-                  <span class="weekly-user-chip">
-                    <img src="${habboHeadUrl(u.nick)}" class="presence-chip-head" />
-                    <strong>${escapeHtml(u.nick)}</strong>
-                    <span style="font-size:0.68rem;color:var(--red-bright);">(${escapeHtml(u.rank)})</span>
-                  </span>
-                `).join("")}
-              </div>
-            </div>
+            <div style="font-size:.68rem;color:var(--text-muted);margin-top:8px;">As funções personalizadas são registradas no perfil do usuário. Elas não concedem permissões de órgão ou de administrador automaticamente.</div>
           </div>
 
           <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:13px;">
@@ -7612,6 +7629,45 @@
         </div>
       `;
     }
+
+    window.filterAdminUsersTable = function(query) {
+      const q = String(query || "").trim().toLowerCase();
+      document.querySelectorAll("[data-admin-user-row]").forEach(row => {
+        row.style.display = row.dataset.adminUserRow.includes(q) ? "" : "none";
+      });
+    };
+
+    window.adminSaveUserRow = async function(index, nick) {
+      const actor = getCurrentUser();
+      if (!actor || !isHighAuthority(actor.nick)) return showToast("Sem permissão para administrar usuários.", true);
+      const key = String(nick || "").trim().toLowerCase();
+      const user = state.users[key];
+      if (!user) return showToast("Militar não encontrado.", true);
+      if (isFounderNick(nick) && !isFounderNick(actor.nick)) return showToast("A conta do Fundador é protegida.", true);
+      const rank = document.getElementById(`admin-user-rank-${index}`)?.value;
+      const funcs = (document.getElementById(`admin-user-functions-${index}`)?.value || "").split(",").map(v=>v.trim()).filter(Boolean);
+      const orgRoleEntries = (document.getElementById(`admin-user-org-roles-${index}`)?.value || "").split(",").map(v=>v.trim()).filter(Boolean);
+      const desiredOrgRoles = new Map();
+      for (const entry of orgRoleEntries) {
+        const sep = entry.indexOf(":");
+        if (sep <= 0) continue;
+        const orgId = entry.slice(0, sep).trim().toUpperCase();
+        const role = entry.slice(sep + 1).trim();
+        if (state.orgs.some(o => o.id === orgId) && role) desiredOrgRoles.set(orgId, role);
+      }
+      const adminBox = document.getElementById(`admin-user-admin-${index}`);
+      if (!rank) return showToast("Selecione uma patente válida.", true);
+      if (!(await systemConfirm(`Salvar patente, funções e permissões de ${user.nick}?`, "Administrar usuário"))) return;
+      user.rank = rank;
+      user.customFunctions = [...new Set(funcs)];
+      // Atualiza vínculos e cargos dos órgãos diretamente na lista oficial de membros.
+      state.orgs.forEach(org => {
+        org.members = (org.members || []).filter(m => String(m.nick || "").toLowerCase() !== key);
+        if (desiredOrgRoles.has(org.id)) org.members.push({ nick: user.nick, role: desiredOrgRoles.get(org.id) });
+      });
+      user.isAdmin = isFounderNick(user.nick) ? true : !!adminBox?.checked;
+      if (await saveState()) { showToast(`Dados de ${user.nick} atualizados.`); renderCurrentView(); }
+    };
 
     window.toggleSoldierPreview = function() {
       const actor = getUser(currentUserNick);
