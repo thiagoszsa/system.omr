@@ -2007,16 +2007,16 @@
         <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div id="sub-req" class="nav-sublist open">
-        <button type="button" class="nav-subitem" onclick="openReqForm('Promoção')"><span class="nav-modality-icon" data-mod="Promoção">arrow-up</span>Promoção</button>
-        <button type="button" class="nav-subitem" onclick="openReqForm('Rebaixamento')"><span class="nav-modality-icon" data-mod="Rebaixamento">arrow-down</span>Rebaixamento</button>
-        <button type="button" class="nav-subitem" onclick="openReqForm('Advertência')"><span class="nav-modality-icon" data-mod="Advertência">alert-triangle</span>Advertência</button>
+        <button type="button" class="nav-subitem" onclick="openReqForm('Promoção')"><span class="nav-modality-icon" data-mod="Promoção" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></span>Promoção</button>
+        <button type="button" class="nav-subitem" onclick="openReqForm('Rebaixamento')"><span class="nav-modality-icon" data-mod="Rebaixamento" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></span>Rebaixamento</button>
+        <button type="button" class="nav-subitem" onclick="openReqForm('Advertência')"><span class="nav-modality-icon" data-mod="Advertência" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 3.8 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/><path d="M12 9v5m0 3h.01"/></svg></span>Advertência</button>
         <button type="button" class="nav-subitem" onclick="openReqForm('Notificação')"><span class="nav-modality-icon" data-mod="Notificação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2l13 4V7L3 11zM16 9a4 4 0 0 1 0 6M5 14l2 6h3l-1-5M19 8l2-2m-2 12 2 2"/></svg></span>Notificação</button>
         <button type="button" class="nav-subitem" onclick="openReqForm('Demissão')"><span class="nav-modality-icon" data-mod="Demissão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V4a2 2 0 0 1 2-2h8v19M13 12h8m-3-3 3 3-3 3M7 7h2"/></svg></span>Demissão</button>
         <button type="button" class="nav-subitem" onclick="openReqForm('Exoneração')"><span class="nav-modality-icon" data-mod="Exoneração"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M3 21v-2a7 7 0 0 1 14 0v2M16 5l6 6m0-6-6 6"/></svg></span>Exoneração</button>
-        <button type="button" class="nav-subitem" onclick="openReqForm('Licença')"><span class="nav-modality-icon" data-mod="Licença">plane</span>Licença</button>
+        <button type="button" class="nav-subitem" onclick="openReqForm('Licença')"><span class="nav-modality-icon" data-mod="Licença" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 14 18-5-7 7-3-1-3 4-2-1 2-4-5 0Z"/><path d="m10 12 3-7 2 1-1 6"/></svg></span>Licença</button>
         <button type="button" class="nav-subitem" onclick="openReqForm('Contrato')"><span class="nav-modality-icon" data-mod="Contrato"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/></svg></span>Contrato</button>
         <button type="button" class="nav-subitem" onclick="openReqForm('Venda')"><span class="nav-modality-icon" data-mod="Venda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.7-1.8-1-3.1-1-1.7 0-2.9.8-2.9 2s1.2 1.8 3 2.2 3 1 3 2.3-1.2 2.3-3.1 2.3c-1.3 0-2.5-.4-3.4-1.2M12 5.5v13"/></svg></span>Venda</button>
-        <button type="button" class="nav-subitem" onclick="openReqForm('Gratificação')"><span class="nav-modality-icon" data-mod="Gratificação">medal</span>Gratificação</button>
+        <button type="button" class="nav-subitem" onclick="openReqForm('Gratificação')"><span class="nav-modality-icon" data-mod="Gratificação" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8M12 6.5l.8 1.6 1.8.3-1.3 1.3.3 1.8-1.6-.8-1.6.8.3-1.8-1.3-1.3 1.8-.3Z"/></svg></span>Gratificação</button>
         <button type="button" id="nav-drh-panel" class="nav-subitem" style="color:var(--red-bright);font-weight:700;" onclick="navigate('drh-panel')">
           <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-3 7 3M5 8l-2 5h4l-2-5zm14 0l-2 5h4l-2-5zM8 21h8"/></svg>Painel do DRH
         </button>
@@ -4085,6 +4085,49 @@
       `;
     }
 
+    let omrHomeBannerIndex = 0;
+    let omrHomeBannerTimer = null;
+    function applyHomeBannerIndex(animate = true) {
+      const track = document.getElementById("home-banner-track");
+      if (!track) return;
+      track.style.transition = animate ? "transform 1.15s cubic-bezier(.22,.75,.25,1)" : "none";
+      track.style.transform = `translate3d(-${omrHomeBannerIndex * 16.6666667}%,0,0)`;
+    }
+    function stopHomeBannerRotation() {
+      if (omrHomeBannerTimer) { clearInterval(omrHomeBannerTimer); omrHomeBannerTimer = null; }
+    }
+    function startHomeBannerRotation() {
+      stopHomeBannerRotation();
+      const track = document.getElementById("home-banner-track");
+      if (!track) return;
+      applyHomeBannerIndex(false);
+      omrHomeBannerTimer = setInterval(() => {
+        if (!document.getElementById("home-banner-track")) { stopHomeBannerRotation(); return; }
+        omrHomeBannerIndex += 1;
+        if (omrHomeBannerIndex >= 3) {
+          omrHomeBannerIndex = 0;
+          applyHomeBannerIndex(true);
+          setTimeout(() => applyHomeBannerIndex(false), 1200);
+        } else applyHomeBannerIndex(true);
+      }, 7600);
+    }
+    window.omrHomeBannerNext = function() {
+      const track = document.getElementById("home-banner-track");
+      if (!track) return;
+      stopHomeBannerRotation();
+      omrHomeBannerIndex = (omrHomeBannerIndex + 1) % 3;
+      applyHomeBannerIndex(true);
+      omrHomeBannerTimer = setInterval(() => {
+        if (!document.getElementById("home-banner-track")) { stopHomeBannerRotation(); return; }
+        omrHomeBannerIndex += 1;
+        if (omrHomeBannerIndex >= 3) {
+          omrHomeBannerIndex = 0;
+          applyHomeBannerIndex(true);
+          setTimeout(() => applyHomeBannerIndex(false), 1200);
+        } else applyHomeBannerIndex(true);
+      }, 7600);
+    };
+
     function renderCurrentView() {
       checkExpiredMilitaryLicenses();
       const main = document.getElementById("main-content");
@@ -4131,6 +4174,8 @@
 
       const presenceHtml = (currentRoute === "home" || currentRoute === "chat") ? "" : buildPresenceCardHtml();
       main.innerHTML = `${buildBackBarHtml()}${innerHtml}${presenceHtml}`;
+      if (currentRoute === "home") startHomeBannerRotation();
+      else stopHomeBannerRotation();
       const reqSub = document.getElementById("sub-req");
       if (reqSub) {
         reqSub.querySelectorAll(".nav-modality-icon[data-mod]").forEach(iconNode => {
@@ -4827,6 +4872,20 @@
               <div class="home-profile-plaque"><div class="home-plaque-top"><span>IDENTIFICAÇÃO FUNCIONAL</span><span class="home-status-dot"></span></div><img src="${habboFullUrl(user.nick)}" alt="Avatar de ${escapeHtml(user.nick)}"/><div class="home-plaque-name">${escapeHtml(user.nick)}</div><div class="home-plaque-rank">${escapeHtml(user.rank)}</div><div class="home-plaque-rule"></div><small>POLÍCIA OMR · REGISTRO ATIVO</small></div>
             </div>
             <div class="home-masthead-seal"><img src="habbo_avatar.png" alt="Emblema OMR"/></div>
+          </section>
+
+          <section class="home-banner-carousel" aria-label="Destaques institucionais">
+            <div class="home-banner-window">
+              <div class="home-banner-track" id="home-banner-track">
+                <a class="home-banner-slide" href="bannerdocumentos.jpg" target="_blank" rel="noopener noreferrer" aria-label="Documentos institucionais"><img src="bannerdocumentos.jpg" alt="Documentos institucionais" loading="eager"></a>
+                <a class="home-banner-slide" href="igomr.jpg" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Polícia OMR"><img src="igomr.jpg" alt="Instagram da Polícia OMR" loading="eager"></a>
+                <a class="home-banner-slide" href="bannerdever.jpg" target="_blank" rel="noopener noreferrer" aria-label="Deveres institucionais"><img src="bannerdever.jpg" alt="Deveres institucionais" loading="eager"></a>
+                <a class="home-banner-slide" href="bannerdocumentos.jpg" target="_blank" rel="noopener noreferrer" aria-label="Documentos institucionais"><img src="bannerdocumentos.jpg" alt="Documentos institucionais" loading="lazy"></a>
+                <a class="home-banner-slide" href="igomr.jpg" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Polícia OMR"><img src="igomr.jpg" alt="Instagram da Polícia OMR" loading="lazy"></a>
+                <a class="home-banner-slide" href="bannerdever.jpg" target="_blank" rel="noopener noreferrer" aria-label="Deveres institucionais"><img src="bannerdever.jpg" alt="Deveres institucionais" loading="lazy"></a>
+              </div>
+            </div>
+            <button type="button" class="home-banner-next" onclick="omrHomeBannerNext()" aria-label="Avançar imagens" title="Próxima imagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
           </section>
 
           <section class="home-stats" aria-label="Indicadores institucionais">
@@ -8309,6 +8368,25 @@ body.light-theme .topbar{background:rgba(255,255,255,.93)!important;border-botto
  .org-subnav-tabs{top:56px}
 }
 @media(max-width:370px){.home-masthead-grid{grid-template-columns:minmax(0,1fr)!important}.home-profile-plaque{display:none!important}.home-stats{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+
+
+<style id="omr-dec13-menu-icons-and-home-carousel">
+  .nav-modality-icon{display:grid!important;place-items:center!important;width:22px!important;height:24px!important;flex:0 0 22px!important;color:var(--text-main)!important;opacity:.94!important}
+  .nav-modality-icon:before{display:none!important;content:none!important}
+  .nav-modality-icon svg{display:block!important;width:20px!important;height:20px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.75!important;stroke-linecap:round!important;stroke-linejoin:round!important;overflow:visible}
+  .nav-subitem:hover .nav-modality-icon{color:var(--red-bright)!important;transform:translateY(-1px)}
+  .home-banner-carousel{position:relative;width:100%;min-width:0;margin:17px 0 20px;padding:0 38px 0 0;box-sizing:border-box}
+  .home-banner-window{width:100%;overflow:hidden;border-radius:17px;border:1px solid var(--border-subtle);background:var(--bg-card);box-shadow:var(--shadow-card)}
+  .home-banner-track{display:flex;width:200%;transform:translate3d(0,0,0);will-change:transform}
+  .home-banner-slide{display:block;flex:0 0 16.6666667%;min-width:0;aspect-ratio:3.15/1;overflow:hidden;background:var(--bg-elevated)}
+  .home-banner-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s ease}
+  .home-banner-slide:hover img{transform:scale(1.025)}
+  .home-banner-next{position:absolute;right:0;top:50%;transform:translateY(-50%);width:34px;height:44px;display:grid;place-items:center;border:1px solid var(--border-subtle);border-radius:11px;background:var(--bg-card);color:var(--text-main);box-shadow:0 5px 16px rgba(0,0,0,.12);cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+  .home-banner-next:hover{background:var(--red-bright);border-color:var(--red-bright);color:#fff}
+  .home-banner-next svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  @media(max-width:700px){.home-banner-carousel{margin:12px 0 16px;padding-right:32px}.home-banner-window{border-radius:12px}.home-banner-slide{aspect-ratio:2.4/1}.home-banner-next{width:29px;height:38px;border-radius:9px}}
+  @media(prefers-reduced-motion:reduce){.home-banner-track{transition:none!important}.home-banner-slide img{transition:none!important}}
 </style>
 
 </body>
