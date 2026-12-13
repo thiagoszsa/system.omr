@@ -8433,6 +8433,18 @@ body.light-theme .topbar{background:rgba(255,255,255,.93)!important;border-botto
   @media(prefers-reduced-motion:reduce){.home-banner-track{will-change:auto!important}}
 </style>
 
+
+<style id="omr-carousel-instagram-handle-visibility">
+  /* Pequeno ajuste vertical para revelar a identificação do Instagram no banner central. */
+  .home-banner-slide{aspect-ratio:2.12/1!important}
+  .home-banner-slide img{object-fit:cover!important;object-position:center 58%!important}
+  .home-banner-slide:nth-child(2) img,.home-banner-slide:nth-child(5) img{object-position:center 68%!important}
+  @media(max-width:700px){
+    .home-banner-slide{aspect-ratio:1.96/1!important}
+    .home-banner-slide img{object-position:center 58%!important}
+    .home-banner-slide:nth-child(2) img,.home-banner-slide:nth-child(5) img{object-position:center 70%!important}
+  }
+</style>
 </body>
 </html>
 
