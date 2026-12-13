@@ -2010,12 +2010,12 @@
         <button type="button" class="nav-subitem" onclick="openReqForm('Promoção')"><span class="nav-modality-icon" data-mod="Promoção">arrow-up</span>Promoção</button>
         <button type="button" class="nav-subitem" onclick="openReqForm('Rebaixamento')"><span class="nav-modality-icon" data-mod="Rebaixamento">arrow-down</span>Rebaixamento</button>
         <button type="button" class="nav-subitem" onclick="openReqForm('Advertência')"><span class="nav-modality-icon" data-mod="Advertência">alert-triangle</span>Advertência</button>
-        <button type="button" class="nav-subitem" onclick="openReqForm('Notificação')"><span class="nav-modality-icon" data-mod="Notificação">megaphone</span>Notificação</button>
-        <button type="button" class="nav-subitem" onclick="openReqForm('Demissão')"><span class="nav-modality-icon" data-mod="Demissão">user-round-x</span>Demissão</button>
-        <button type="button" class="nav-subitem" onclick="openReqForm('Exoneração')"><span class="nav-modality-icon" data-mod="Exoneração">user-minus</span>Exoneração</button>
+        <button type="button" class="nav-subitem" onclick="openReqForm('Notificação')"><span class="nav-modality-icon" data-mod="Notificação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2l13 4V7L3 11zM16 9a4 4 0 0 1 0 6M5 14l2 6h3l-1-5M19 8l2-2m-2 12 2 2"/></svg></span>Notificação</button>
+        <button type="button" class="nav-subitem" onclick="openReqForm('Demissão')"><span class="nav-modality-icon" data-mod="Demissão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V4a2 2 0 0 1 2-2h8v19M13 12h8m-3-3 3 3-3 3M7 7h2"/></svg></span>Demissão</button>
+        <button type="button" class="nav-subitem" onclick="openReqForm('Exoneração')"><span class="nav-modality-icon" data-mod="Exoneração"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M3 21v-2a7 7 0 0 1 14 0v2M16 5l6 6m0-6-6 6"/></svg></span>Exoneração</button>
         <button type="button" class="nav-subitem" onclick="openReqForm('Licença')"><span class="nav-modality-icon" data-mod="Licença">plane</span>Licença</button>
-        <button type="button" class="nav-subitem" onclick="openReqForm('Contrato')"><span class="nav-modality-icon" data-mod="Contrato">briefcase-business</span>Contrato</button>
-        <button type="button" class="nav-subitem" onclick="openReqForm('Venda')"><span class="nav-modality-icon" data-mod="Venda">handshake</span>Venda</button>
+        <button type="button" class="nav-subitem" onclick="openReqForm('Contrato')"><span class="nav-modality-icon" data-mod="Contrato"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/></svg></span>Contrato</button>
+        <button type="button" class="nav-subitem" onclick="openReqForm('Venda')"><span class="nav-modality-icon" data-mod="Venda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.7-1.8-1-3.1-1-1.7 0-2.9.8-2.9 2s1.2 1.8 3 2.2 3 1 3 2.3-1.2 2.3-3.1 2.3c-1.3 0-2.5-.4-3.4-1.2M12 5.5v13"/></svg></span>Venda</button>
         <button type="button" class="nav-subitem" onclick="openReqForm('Gratificação')"><span class="nav-modality-icon" data-mod="Gratificação">medal</span>Gratificação</button>
         <button type="button" id="nav-drh-panel" class="nav-subitem" style="color:var(--red-bright);font-weight:700;" onclick="navigate('drh-panel')">
           <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-3 7 3M5 8l-2 5h4l-2-5zm14 0l-2 5h4l-2-5zM8 21h8"/></svg>Painel do DRH
@@ -2109,7 +2109,7 @@
       const nick = input.value.trim();
       const img = document.getElementById(mode === "login" ? "login-avatar-head" : "reg-avatar-head");
       const lbl = document.getElementById(mode === "login" ? "login-nick-preview" : "reg-nick-preview");
-      if (img) img.src = `https://www.habbo.com.br/habbo-imaging/avatarimage?user=${encodeURIComponent(nick || "Hereseu")}&headonly=1&direction=3&head_direction=3&size=l`;
+      if (img) img.src = `https://www.habbo.com.br/habbo-imaging/avatarimage?user=${encodeURIComponent(nick || "Hereseu")}&headonly=1&direction=3&head_direction=3&size=l&omr_refresh=${HABBO_AVATAR_CACHE_BUSTER}`;
       if (lbl) lbl.textContent = nick || (mode === "login" ? "Digite seu nick abaixo" : "Aguardando nick...");
     };
 
@@ -2192,6 +2192,9 @@
     const OMR_LOGO_PATH = window.OMR_LOGO_PATH;
     let FOUNDER_NICK = "Hereseu";
     let FOUNDER_KEY = FOUNDER_NICK.toLowerCase();
+    // Token renovado a cada carregamento para evitar que o navegador reutilize
+    // imagens antigas de avatares após a troca de visual no Habbo.
+    const HABBO_AVATAR_CACHE_BUSTER = `${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
 
     const ICONS = {
       sun: `<svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
@@ -2237,6 +2240,32 @@
       "Venda",
       "Gratificação"
     ];
+
+    function getRequirementModalities() {
+      const cfg = state?.systemCustomization || {};
+      const renamed = REQ_MODALITIES.map(name => cfg.modalityLabels?.[name] || name);
+      const custom = (cfg.customRequirementModalities || []).map(item => item.name).filter(Boolean);
+      return [...renamed, ...custom.filter(name => !renamed.includes(name))];
+    }
+    function getRequirementTypeKey(displayName) {
+      const cfg = state?.systemCustomization || {};
+      const original = REQ_MODALITIES.find(name => (cfg.modalityLabels?.[name] || name) === displayName);
+      return original || displayName;
+    }
+    function getRequirementDisplayName(type) { return state?.systemCustomization?.modalityLabels?.[type] || type; }
+
+    function requirementTypeIcon(type) {
+      const customModality = (state?.systemCustomization?.customRequirementModalities || []).find(item => item.name === type);
+      if (customModality?.iconUrl) return `<img src="${escapeHtml(customModality.iconUrl)}" alt="" style="width:19px;height:19px;object-fit:contain;vertical-align:middle"/>`;
+      const icons = {
+        "Exoneração": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M3 21v-2a7 7 0 0 1 14 0v2M16 5l6 6m0-6-6 6"/></svg>`,
+        "Demissão": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V4a2 2 0 0 1 2-2h8v19"/><path d="M13 12h8m-3-3 3 3-3 3M7 7h2"/></svg>`,
+        "Venda": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.7-1.8-1-3.1-1-1.7 0-2.9.8-2.9 2s1.2 1.8 3 2.2 3 1 3 2.3-1.2 2.3-3.1 2.3c-1.3 0-2.5-.4-3.4-1.2M12 5.5v13"/></svg>`,
+        "Contrato": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/></svg>`,
+        "Notificação": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2l13 4V7L3 11zM16 9a4 4 0 0 1 0 6M5 14l2 6h3l-1-5M19 8l2-2m-2 12 2 2"/></svg>`
+      };
+      return icons[type] || ICONS.clipboard;
+    }
 
     const DEFAULT_CLASS_COURSES = [
       "Curso de Instrução Militar (CIM)",
@@ -2533,7 +2562,8 @@
         RGM: "",
         RDM: "",
         IDI: ""
-      }
+      },
+      systemCustomization: { customPanels: [], customFunctions: [], customRequirementModalities: [], modalityLabels: {}, roleOverrides: {} }
     };
 
     let state = structuredClone(INITIAL_STATE);
@@ -2838,8 +2868,28 @@
         instaPhotos: Array.isArray(raw?.instaPhotos) && raw.instaPhotos.length ? raw.instaPhotos : [OMR_LOGO_PATH, OMR_LOGO_PATH],
         instaLatestPost: rawInstaPost,
         onlineSessions: raw?.onlineSessions && typeof raw.onlineSessions === "object" ? raw.onlineSessions : {},
-        documents: raw?.documents && typeof raw.documents === "object" ? raw.documents : INITIAL_STATE.documents
+        documents: raw?.documents && typeof raw.documents === "object" ? raw.documents : INITIAL_STATE.documents,
+        systemCustomization: {
+          customPanels: Array.isArray(raw?.systemCustomization?.customPanels) ? raw.systemCustomization.customPanels : [],
+          customFunctions: Array.isArray(raw?.systemCustomization?.customFunctions) ? raw.systemCustomization.customFunctions : [],
+          customRequirementModalities: Array.isArray(raw?.systemCustomization?.customRequirementModalities) ? raw.systemCustomization.customRequirementModalities : [],
+          modalityLabels: raw?.systemCustomization?.modalityLabels && typeof raw.systemCustomization.modalityLabels === "object" ? raw.systemCustomization.modalityLabels : {},
+          roleOverrides: raw?.systemCustomization?.roleOverrides && typeof raw.systemCustomization.roleOverrides === "object" ? raw.systemCustomization.roleOverrides : {}
+        }
       };
+
+      // Reaplica nomes personalizados das funções dos órgãos sem alterar suas permissões.
+      Object.entries(state.systemCustomization?.roleOverrides || {}).forEach(([orgId, mapping]) => {
+        const cfg = ORG_ROLES_CONFIG[orgId];
+        if (!cfg || !mapping || typeof mapping !== "object") return;
+        Object.entries(mapping).forEach(([originalName, newName]) => {
+          const role = (cfg.roles || []).find(item => item.name === originalName || item.originalName === originalName);
+          if (!role || !newName) return;
+          const previous = role.name; role.originalName = originalName; role.name = newName;
+          const org = state.orgs.find(item => item.id === orgId);
+          if (org) (org.members || []).forEach(member => { if (member.role === previous || member.role === originalName) member.role = newName; });
+        });
+      });
 
       // Preserva requerimentos cujo militar envolvido ainda não está cadastrado.
       // Isso é necessário para Contratos: o perfil do contratado pode ser criado
@@ -3620,14 +3670,15 @@
       await saveState();
     }
 
-    function habboHeadUrl(nick) {
-      return `https://www.habbo.com.br/habbo-imaging/avatarimage?user=${encodeURIComponent(nick || FOUNDER_NICK)}&headonly=1&direction=3&head_direction=3&size=l`;
+    function habboAvatarBaseUrl(nick) {
+      return `https://www.habbo.com.br/habbo-imaging/avatarimage?user=${encodeURIComponent(nick || FOUNDER_NICK)}`;
     }
-
+    function habboHeadUrl(nick) {
+      return `${habboAvatarBaseUrl(nick)}&headonly=1&direction=3&head_direction=3&size=l&omr_refresh=${HABBO_AVATAR_CACHE_BUSTER}`;
+    }
     function habboFullUrl(nick, opts = {}) {
-      if (opts.listingActive) return `https://www.habbo.com.br/habbo-imaging/avatarimage?user=${encodeURIComponent(nick || FOUNDER_NICK)}&direction=4&head_direction=3&action=wav&gesture=sml&size=l`;
-      if (opts.exonerated) return `https://www.habbo.com.br/habbo-imaging/avatarimage?user=${encodeURIComponent(nick || FOUNDER_NICK)}&direction=4&head_direction=3&size=l`;
-      return `https://www.habbo.com.br/habbo-imaging/avatarimage?user=${encodeURIComponent(nick || FOUNDER_NICK)}&direction=4&head_direction=3&gesture=sml&size=l`;
+      const pose = opts.listingActive ? "&action=wav&gesture=sml" : (opts.exonerated ? "" : "&gesture=sml");
+      return `${habboAvatarBaseUrl(nick)}&direction=4&head_direction=3${pose}&size=l&omr_refresh=${HABBO_AVATAR_CACHE_BUSTER}`;
     }
 
     window.toggleTheme = function() {
@@ -4045,7 +4096,7 @@
             </div>
             <div class="req-workspace-applicant"><img src="${habboHeadUrl(user.nick)}" alt=""/><span><small>REQUERENTE</small><strong>${escapeHtml(user.nick)}</strong><em>${escapeHtml(user.rank || "")}</em></span></div>
           </header>
-          <div class="req-workspace-type"><span>MODALIDADE SELECIONADA</span><strong>${escapeHtml(currentReqType || "Requerimento")}</strong><small>Os campos e autorizações variam conforme a modalidade.</small></div>
+          <div class="req-workspace-type"><span>MODALIDADE SELECIONADA</span><strong>${escapeHtml(getRequirementDisplayName(currentReqType || "Requerimento"))}</strong><small>Os campos e autorizações variam conforme a modalidade.</small></div>
           <div class="req-workspace-form">${buildReqFormHtml(user)}</div>
         </section>
         <section class="req-recent-workspace">${buildRecentRequirementsHtml(currentReqType)}</section>
@@ -4058,9 +4109,38 @@
       else if (currentRoute === "listings") innerHtml = buildListingsHtml();
       else if (currentRoute === "si-panel") innerHtml = buildSIPanelHtml();
       else if (currentRoute === "admin-panel") innerHtml = buildAdminPanelHtml();
+      else if (String(currentRoute).startsWith("custom-panel:")) innerHtml = buildCustomPanelHtml(String(currentRoute).slice(13));
 
       const presenceHtml = (currentRoute === "home" || currentRoute === "chat") ? "" : buildPresenceCardHtml();
       main.innerHTML = `${buildBackBarHtml()}${innerHtml}${presenceHtml}`;
+      const reqSub = document.getElementById("sub-req");
+      if (reqSub) {
+        reqSub.querySelectorAll(".nav-modality-icon[data-mod]").forEach(iconNode => {
+          const original = iconNode.getAttribute("data-mod");
+          const label = getRequirementDisplayName(original);
+          const button = iconNode.parentElement;
+          if (button) { const textNode = [...button.childNodes].find(node => node.nodeType === Node.TEXT_NODE); if (textNode) textNode.textContent = label; }
+        });
+        let customNav = document.getElementById("omr-custom-req-nav");
+        if (customNav) customNav.remove();
+        const customs = state.systemCustomization?.customRequirementModalities || [];
+        if (customs.length) {
+          customNav = document.createElement("div"); customNav.id = "omr-custom-req-nav";
+          customNav.innerHTML = customs.map((item, index) => `<button type="button" class="nav-subitem" onclick="openReqForm(${JSON.stringify(item.name).replace(/</g,"\\u003c")})"><span class="nav-modality-icon">${item.iconUrl ? `<img src="${escapeHtml(item.iconUrl)}" alt="" style="width:19px;height:19px;object-fit:contain;"/>` : ICONS.clipboard}</span>${escapeHtml(item.name)}</button>`).join("");
+          reqSub.insertBefore(customNav, document.getElementById("nav-drh-panel"));
+        }
+      }
+      const drawer = document.getElementById("sidebar-drawer");
+      if (drawer) {
+        let customPanelsNav = document.getElementById("omr-custom-panels-nav");
+        if (customPanelsNav) customPanelsNav.remove();
+        const customPanels = state.systemCustomization?.customPanels || [];
+        if (customPanels.length) {
+          customPanelsNav = document.createElement("div"); customPanelsNav.id = "omr-custom-panels-nav";
+          customPanelsNav.innerHTML = `<div style="padding:10px 12px 4px;font-size:.58rem;font-weight:900;letter-spacing:.12em;color:var(--text-muted)">PAINÉIS PERSONALIZADOS</div>` + customPanels.map(x=>`<button type="button" class="nav-item" onclick="navigate(${JSON.stringify(`custom-panel:${x.id}`)})"><span class="nav-item-left">${x.iconUrl?`<img src="${escapeHtml(x.iconUrl)}" alt="" style="width:20px;height:20px;object-fit:contain"/>`:ICONS.clipboard}${escapeHtml(x.name)}</span></button>`).join("");
+          const adminNav = document.getElementById("nav-admin-panel"); if(adminNav) adminNav.before(customPanelsNav); else drawer.appendChild(customPanelsNav);
+        }
+      }
       applyLogos();
       if (currentRoute === "chat") {
         const scrollBox = document.getElementById("chat-messages-scroll");
@@ -4967,17 +5047,12 @@
           ? classItems.map(h => formatHistoryItemHtml(h, target, false, -1)).join("")
           : '<p style="color:var(--text-muted);font-size:0.8rem;">Nenhuma aula ou diploma registado.</p>';
       } else if (selectedProfileTab === "funcoes") {
-        tabBodyHtml = userOrgs.length
-          ? userOrgs.map(o => {
-              const m = o.members.find(x => x.nick.toLowerCase() === target.nick.toLowerCase());
-              return `
-                <div class="listing-card">
-                  <img src="${o.emblem || OMR_LOGO_PATH}" alt="${o.id}" class="emblem-img" />
-                  <div style="font-size:0.85rem;">${escapeHtml(o.name)} (${o.id}) — ${escapeHtml(m?.role || "Membro")}</div>
-                </div>
-              `;
-            }).join("")
-          : '<p style="color:var(--text-muted);font-size:0.8rem;">Este militar não possui funções ativas de momento.</p>';
+        const customFunctionCards = (target.customFunctions || []).map(id => (state.systemCustomization?.customFunctions || []).find(fn => fn.id === id)).filter(Boolean).map(fn => `<div class="listing-card" style="display:flex;align-items:center;gap:10px">${fn.iconUrl ? `<img src="${escapeHtml(fn.iconUrl)}" alt="Emblema ${escapeHtml(fn.name)}" class="emblem-img"/>` : ICONS.shield}<div style="flex:1"><strong>${escapeHtml(fn.name)}</strong><div style="font-size:.7rem;color:var(--text-muted)">${escapeHtml(fn.rank || "Função personalizada")}</div></div>${(viewer.isAdmin || isFounderNick(viewer.nick)) ? `<button class="btn btn-red btn-sm" onclick="adminRemoveCustomFunction(${JSON.stringify(target.nick)},${JSON.stringify(fn.id)})">${ICONS.trash}</button>` : ""}</div>`).join("");
+        const orgFunctionCards = userOrgs.map(o => {
+          const m = o.members.find(x => x.nick.toLowerCase() === target.nick.toLowerCase());
+          return `<div class="listing-card"><img src="${o.emblem || OMR_LOGO_PATH}" alt="${o.id}" class="emblem-img" /><div style="font-size:0.85rem;">${escapeHtml(o.name)} (${o.id}) — ${escapeHtml(m?.role || "Membro")}</div></div>`;
+        }).join("");
+        tabBodyHtml = orgFunctionCards + customFunctionCards || '<p style="color:var(--text-muted);font-size:0.8rem;">Este militar não possui funções ativas de momento.</p>';
       } else if (selectedProfileTab === "turnos") {
         tabBodyHtml = shiftLogs.length
           ? shiftLogs.map(log => `
@@ -5599,7 +5674,7 @@
               <img src="${habboHeadUrl(r.author)}" alt="Avatar do requerente ${escapeHtml(r.author || "")}" style="width:38px;height:38px;border-radius:12px;object-fit:cover;background:var(--bg-card);border:1px solid var(--border-red);" />
               <img src="${habboHeadUrl(r.targetNick || r.author)}" alt="Avatar do militar requerido" style="width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--bg-card);border:1px solid var(--border-subtle);" />
               <div>
-                <strong style="font-size:0.9rem;color:${modColor};">${escapeHtml(r.type)}</strong>
+                <span style="display:inline-flex;align-items:center;gap:6px;font-size:0.9rem;font-weight:900;color:${modColor};">${requirementTypeIcon(r.type)}${escapeHtml(getRequirementDisplayName(r.type))}</span>
                 <span style="font-size:0.78rem;color:var(--text-muted);"> • Envolvido: <strong>${escapeHtml(r.targetNick)}</strong>${targetUser ? ` (${escapeHtml(targetUser.rank)})` : ""}</span>
               </div>
             </div>
@@ -5631,27 +5706,39 @@
               </div>
             </div>
           ` : `
-            <div class="drh-card-actions">
-              <button type="button" class="btn btn-dark btn-sm" title="Editar status do requerimento" aria-label="Editar status do requerimento" onclick="editFinalizedRequirement('${r.id}')">${ICONS.edit} Editar status</button>
+            <div class="drh-card-actions" style="margin-top:12px;display:flex;gap:7px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-dark btn-sm" title="Editar status do requerimento" aria-label="Editar status do requerimento" onclick="editFinalizedRequirement('${r.id}')">${ICONS.edit} ${String(editingFinalizedReqId)===String(r.id)?"Fechar edição":"Editar status"}</button>
             </div>
-            <div class="req-status-note">Este requerimento já foi decidido. Você pode atualizar a decisão e registrar observações.</div>
+            ${String(editingFinalizedReqId)===String(r.id) ? `
+              <div class="drh-inline-editor" style="margin-top:12px;padding:14px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-elevated);">
+                <div style="font-size:.72rem;font-weight:900;letter-spacing:.08em;color:var(--red-bright);margin-bottom:8px;">ATUALIZAR DECISÃO · DRH</div>
+                <label class="form-label" for="drh-edit-observations-${String(r.id).replace(/[^a-zA-Z0-9_-]/g,"_")}">Observações da edição</label>
+                <textarea id="drh-edit-observations-${String(r.id).replace(/[^a-zA-Z0-9_-]/g,"_")}" class="form-textarea" rows="3" placeholder="Registre o motivo ou detalhe desta alteração...">${escapeHtml(r.editObs||"")}</textarea>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;">
+                  <button type="button" class="btn btn-green btn-sm" onclick="manageFinalizedRequirement('${r.id}','Aprovado')">${ICONS.check} Aprovar</button>
+                  <button type="button" class="btn btn-red btn-sm" onclick="manageFinalizedRequirement('${r.id}','Reprovado')">${ICONS.x} Reprovar</button>
+                  <button type="button" class="btn btn-dark btn-sm" onclick="deleteAnyRequirement('${r.id}')">${ICONS.trash} Apagar</button>
+                  <button type="button" class="btn btn-dark btn-sm" onclick="closeFinalizedRequirementEditor()">Cancelar</button>
+                </div>
+              </div>
+            ` : `<div class="req-status-note">Este requerimento já foi decidido. Expanda para alterar a decisão, registrar observações ou apagar.</div>`}
           `}
         </div>
       `;
     }
 
     function buildDRHPanelHtml() {
-      const modalityOptions = ["Todos", ...REQ_MODALITIES];
+      const modalityOptions = ["Todos", ...getRequirementModalities()];
       const filteredList = drhSelectedModality === "Todos"
         ? (state.requirements || [])
-        : (state.requirements || []).filter(r => r.type === drhSelectedModality);
+        : (state.requirements || []).filter(r => r.type === getRequirementTypeKey(drhSelectedModality));
 
       let bodyListHtml = "";
       if (!filteredList.length) {
         bodyListHtml = `<p style="color:var(--text-muted);font-size:0.8rem;">Nenhum requerimento encontrado para "${escapeHtml(drhSelectedModality)}".</p>`;
       } else if (drhSelectedModality === "Todos") {
-        const groupedByModality = REQ_MODALITIES
-          .map(mod => ({ mod, items: filteredList.filter(r => r.type === mod) }))
+        const groupedByModality = getRequirementModalities()
+          .map(mod => ({ mod, sourceType: getRequirementTypeKey(mod), items: filteredList.filter(r => r.type === getRequirementTypeKey(mod)) }))
           .filter(grp => grp.items.length > 0);
 
         bodyListHtml = groupedByModality.map(grp => `
@@ -5684,32 +5771,13 @@
       `;
     }
 
-    function buildFinalizedRequirementModalHtml() {
-      if (!editingFinalizedReqId) return "";
-      const req=(state.requirements||[]).find(r=>String(r.id)===String(editingFinalizedReqId));
-      if(!req||req.status==="Pendente")return "";
-      const id=JSON.stringify(String(req.id));
-      return `<div class="drh-edit-backdrop" role="presentation" onclick="if(event.target===this)closeFinalizedRequirementEditor()"><section class="drh-edit-modal" role="dialog" aria-modal="true" aria-labelledby="drh-edit-title">
-        <div class="drh-edit-modal-head"><span class="drh-edit-symbol">${ICONS.edit}</span><button type="button" class="drh-edit-close" onclick="closeFinalizedRequirementEditor()" aria-label="Fechar">×</button><div><small>GESTÃO DE REQUERIMENTOS · DRH</small><h2 id="drh-edit-title">Editar requerimento</h2><p>Atualize a decisão e registre uma observação, se necessário.</p></div></div>
-        <div class="drh-edit-summary"><div><span>MODALIDADE</span><strong>${escapeHtml(req.type)}</strong></div><div><span>ENVOLVIDO</span><strong>${escapeHtml(req.targetNick||req.author)}</strong></div><div><span>SITUAÇÃO ATUAL</span><strong>${escapeHtml(req.status)}</strong></div></div>
-        <div class="drh-edit-form"><label for="drh-edit-observations">Observações da edição <small>(opcional)</small></label><textarea id="drh-edit-observations" class="form-textarea" rows="3" placeholder="Registre o motivo ou detalhe desta edição...">${escapeHtml(req.editObs||'')}</textarea>
-          <div class="drh-edit-choice-label">Nova decisão</div><div class="drh-edit-actions compact"><button type="button" class="drh-edit-action approve ${editingFinalizedDecision==='Aprovado'?'selected':''}" onclick="selectFinalizedDecision('Aprovado')"><span>${ICONS.check}</span><strong>Aprovar</strong><small>Confirmar aprovação</small></button><button type="button" class="drh-edit-action reject ${editingFinalizedDecision==='Reprovado'?'selected':''}" onclick="selectFinalizedDecision('Reprovado')"><span>${ICONS.x}</span><strong>Reprovar</strong><small>Confirmar reprovação</small></button></div>
-          <div class="drh-edit-footer"><button type="button" class="btn btn-dark" onclick="closeFinalizedRequirementEditor()">Cancelar</button><button type="button" class="btn btn-red" ${editingFinalizedDecision?'':'disabled'} onclick="confirmFinalizedRequirement(${id})">${ICONS.check} Confirmar edição</button></div>
-          <button type="button" class="drh-edit-delete" onclick="deleteAnyRequirement(${id})">${ICONS.trash} Apagar requerimento</button>
-        </div></section></div>`;
-    }
+    function buildFinalizedRequirementModalHtml() { return ""; }
     window.selectFinalizedDecision=function(decision){editingFinalizedDecision=decision;renderCurrentView();};
     window.confirmFinalizedRequirement = async function(reqId) {
-      try {
-        if (!editingFinalizedDecision) return showToast("Selecione Aprovar ou Reprovar antes de confirmar.", true);
-        const decision = editingFinalizedDecision;
-        await window.manageFinalizedRequirement(reqId, decision);
-      } catch (err) {
-        console.error("Falha ao confirmar edição do requerimento:", err);
-        showToast("Não foi possível concluir a alteração. Verifique a conexão e tente novamente.", true);
-      }
+      const decision = editingFinalizedDecision;
+      if (!decision) return showToast("Selecione Aprovar ou Reprovar antes de salvar.", true);
+      await window.manageFinalizedRequirement(reqId, decision);
     };
-
     window.closeFinalizedRequirementEditor = function() {
       editingFinalizedReqId = ""; editingFinalizedDecision="";
       renderCurrentView();
@@ -5734,41 +5802,45 @@
 
     window.manageFinalizedRequirement = async function(reqId, decision) {
       try {
-      const actor=getCurrentUser();
-      if(!actor||!(isOrgMember(actor.nick,"DRH")||isSI(actor.nick)||isHighAuthority(actor.nick)||isFounderNick(actor.nick)))return showToast("Você não tem permissão para alterar requerimentos finalizados.",true);
-      const req=(state.requirements||[]).find(r=>String(r.id)===String(reqId)); if(!req)return showToast("Requerimento não encontrado.",true);
-      if(req.status==="Pendente")return showToast("Utilize os botões de análise do requerimento pendente.",true);
-      if(!["Aprovado","Reprovado"].includes(decision))return;
-      if(isFounderNick(req.targetNick)&&!isFounderNick(actor.nick))return showToast("Não é permitido alterar requerimentos relacionados à conta blindada Hereseu.",true);
-      const oldStatus=req.status; const newObs=(document.getElementById('drh-edit-observations')?.value||'').trim();
-      if(!(await systemConfirm(`Confirmar a alteração deste requerimento para ${decision}?`,"Confirmar edição","Confirmar",decision==="Reprovado")))return;
-      if(oldStatus==="Aprovado"&&decision==="Reprovado"){
-        if(req.appliedBefore)rollbackRequirementEffects(req);
-        else if(req.type==="Licença")restoreLicenseStatus(req,getUser(req.targetNick));
-        removeRequirementHistory(req.id);
-      } else if(oldStatus!=="Aprovado"&&decision==="Aprovado") {
-        req.status="Pendente"; req.drhObs=req.drhObs||"";
-        const inputId='drh-edit-observations';
-        // Reuse the established approval pipeline, retaining the edit audit fields.
+        const actor=getCurrentUser();
+        if(!actor||!(isOrgMember(actor.nick,"DRH")||isSI(actor.nick)||isHighAuthority(actor.nick)||isFounderNick(actor.nick))) return showToast("Você não tem permissão para alterar requerimentos finalizados.",true);
+        const req=(state.requirements||[]).find(r=>String(r.id)===String(reqId));
+        if(!req) return showToast("Requerimento não encontrado.",true);
+        if(req.status==="Pendente") return showToast("Utilize os botões de análise do requerimento pendente.",true);
+        if(!["Aprovado","Reprovado"].includes(decision)) return;
+        if(isFounderNick(req.targetNick)&&!isFounderNick(actor.nick)) return showToast("Não é permitido alterar requerimentos relacionados à conta blindada Hereseu.",true);
+        const oldStatus=req.status;
+        const inputId=`drh-edit-observations-${String(req.id).replace(/[^a-zA-Z0-9_-]/g,"_")}`;
+        const newObs=(document.getElementById(inputId)?.value||"").trim();
+        if(oldStatus==="Aprovado"&&decision==="Reprovado") {
+          if(req.appliedBefore) rollbackRequirementEffects(req);
+          else if(req.type==="Licença") restoreLicenseStatus(req,getUser(req.targetNick));
+          removeRequirementHistory(req.id);
+        }
+        if(oldStatus!=="Aprovado"&&decision==="Aprovado") {
+          req.status="Pendente";
+          req.editedBy=actor.nick; req.editedAt=formatDateTime();
+          if(newObs) req.editObs=[req.editObs,newObs].filter(Boolean).join("\n");
+          if(newObs) req.drhObs=[req.drhObs,newObs].filter(Boolean).join("\n");
+          editingFinalizedReqId=""; editingFinalizedDecision="";
+          return window.decideRequirement(req.id,"Aprovado",inputId,true);
+        }
+        req.status=decision;
         req.editedBy=actor.nick; req.editedAt=formatDateTime();
-        if(newObs)req.editObs=[req.editObs,newObs].filter(Boolean).join("\n");
-        if(newObs)req.drhObs=[req.drhObs,newObs].filter(Boolean).join("\n");
-        editingFinalizedReqId=""; editingFinalizedDecision="";
-        return window.decideRequirement(req.id,"Aprovado",inputId);
-      }
-      req.status=decision;
-      req.editedBy=actor.nick; req.editedAt=formatDateTime();
-      if(newObs)req.editObs=[req.editObs,newObs].filter(Boolean).join("\n");
-      if(newObs)req.drhObs=[req.drhObs,newObs].filter(Boolean).join("\n");
-      if(await saveState()){editingFinalizedReqId="";editingFinalizedDecision="";showToast(`Requerimento atualizado para ${decision.toLowerCase()}.`);renderCurrentView();}
-      else { showToast("A alteração não foi salva. O requerimento continua com a situação anterior no banco.", true); }
+        if(newObs) req.editObs=[req.editObs,newObs].filter(Boolean).join("\n");
+        if(newObs) req.drhObs=[req.drhObs,newObs].filter(Boolean).join("\n");
+        if(await saveState()) {
+          editingFinalizedReqId=""; editingFinalizedDecision="";
+          showToast(`Requerimento atualizado para ${decision.toLowerCase()}.`);
+          renderCurrentView();
+        } else showToast("A alteração não foi salva. O requerimento continua com a situação anterior no banco.", true);
       } catch (err) {
         console.error("Erro ao atualizar requerimento finalizado:", err);
         showToast("Ocorreu um erro ao atualizar o requerimento. Consulte o console para detalhes.", true);
       }
     };
 
-    window.decideRequirement = async function(reqId, decision, inputId) {
+    window.decideRequirement = async function(reqId, decision, inputId, skipConfirm = false) {
       const actor = getCurrentUser();
       const req = state.requirements.find(r => String(r.id) === String(reqId));
       if (!req) return;
@@ -5778,7 +5850,7 @@
       }
 
       const confirmLabel = decision === "Aprovado" ? "Aprovar" : decision === "Reprovado" ? "Reprovar" : "Cancelar";
-      if (!(await systemConfirm(`Confirmar "${confirmLabel}" para o requerimento de ${req.type} (${req.targetNick})?`, "Confirmar decisão"))) return;
+      if (!skipConfirm && !(await systemConfirm(`Confirmar "${confirmLabel}" para o requerimento de ${req.type} (${req.targetNick})?`, "Confirmar decisão"))) return;
 
       const drhObs = (document.getElementById(inputId)?.value || "").trim();
       req.status = decision;
@@ -7367,6 +7439,54 @@
       }
     };
 
+    // ==================== PERSONALIZAÇÃO DO SISTEMA ====================
+    function getSystemCustomization() {
+      if (!state.systemCustomization || typeof state.systemCustomization !== "object") state.systemCustomization = { customPanels: [], customFunctions: [], customRequirementModalities: [], modalityLabels: {}, roleOverrides: {} };
+      return state.systemCustomization;
+    }
+    function buildCustomPanelHtml(id) {
+      const panel = (getSystemCustomization().customPanels || []).find(item => String(item.id) === String(id));
+      if (!panel) return `<div class="card-box"><h2>Painel não encontrado</h2><button class="btn btn-dark" onclick="navigate('home')">Voltar</button></div>`;
+      return `<section class="card-box"><div class="section-title"><span class="section-title-left">${panel.iconUrl ? `<img src="${escapeHtml(panel.iconUrl)}" style="width:27px;height:27px;object-fit:contain"/>` : ICONS.clipboard}${escapeHtml(panel.name)}</span></div><p style="color:var(--text-muted);line-height:1.7">${escapeHtml(panel.description || "Painel personalizado da organização.")}</p><div class="req-status-note">Este painel foi criado pelo administrador. A estrutura visual e a descrição são editáveis no Painel do Administrador.</div></section>`;
+    }
+    function buildSystemCustomizationHtml() {
+      const cfg = getSystemCustomization();
+      const esc = escapeHtml;
+      return `<section class="card-box" style="margin-top:14px"><div class="section-title"><span class="section-title-left">${ICONS.gear} Personalização do sistema</span></div>
+        <p style="font-size:.76rem;color:var(--text-muted);line-height:1.6">Cadastros salvos no Firebase. Use links HTTPS diretos para imagens de emblemas e ícones. Estas opções ampliam o catálogo e a navegação sem editar o HTML.</p>
+        <div class="admin-custom-block"><h3>Painéis personalizados</h3><div class="admin-custom-form"><input id="sys-panel-name" class="form-control" placeholder="Nome do painel"/><input id="sys-panel-icon" class="form-control" placeholder="URL do ícone / emblema (opcional)"/><textarea id="sys-panel-desc" class="form-textarea" rows="2" placeholder="Descrição do painel"></textarea><button class="btn btn-green btn-sm" onclick="adminAddCustomPanel()">${ICONS.plus} Criar painel</button></div>
+          ${(cfg.customPanels||[]).map((x,i)=>`<div class="admin-custom-row"><div><strong>${esc(x.name)}</strong><small>${esc(x.description||"Sem descrição")}</small></div><button class="btn btn-dark btn-sm" onclick="adminEditCustomPanel('${x.id}')">${ICONS.edit} Editar</button><button class="btn btn-red btn-sm" onclick="adminDeleteCustomItem('customPanels','${x.id}')">${ICONS.trash}</button></div>`).join("") || `<small class="admin-custom-empty">Nenhum painel personalizado.</small>`}
+        </div>
+        <div class="admin-custom-block"><h3>Funções já existentes nos órgãos</h3>
+          ${Object.entries(ORG_ROLES_CONFIG).map(([orgId,orgCfg])=>`<div style="padding:8px 0;border-top:1px solid var(--border-subtle)"><strong style="font-size:.72rem;color:var(--red-bright)">${esc(orgId)} · ${esc(orgCfg.name)}</strong>${(orgCfg.roles||[]).map(role=>`<div class="admin-custom-row"><div><strong>${esc(role.name)}</strong><small>${role.isAdmin?"Função com permissão administrativa do órgão":"Função operacional"}</small></div><button class="btn btn-dark btn-sm" onclick="adminRenameOrgRole(${JSON.stringify(orgId)},${JSON.stringify(role.originalName||role.name)})">${ICONS.edit} Renomear</button></div>`).join("")}</div>`).join("")}
+          <small class="admin-custom-hint">A renomeação atualiza os vínculos dos membros e mantém o nível de permissão que a função já possuía.</small>
+        </div>
+        <div class="admin-custom-block"><h3>Funções personalizadas e emblemas</h3><div class="admin-custom-form admin-custom-grid"><input id="sys-function-name" class="form-control" placeholder="Nome da função"/><input id="sys-function-rank" class="form-control" placeholder="Cargo / patente vinculada"/><input id="sys-function-icon" class="form-control" placeholder="URL do emblema"/><button class="btn btn-green btn-sm" onclick="adminAddCustomFunction()">${ICONS.plus} Cadastrar função</button></div>
+          ${(cfg.customFunctions||[]).length ? `<div class="admin-custom-form admin-custom-grid" style="padding:10px;border-radius:10px;background:var(--bg-elevated)"><select id="sys-function-user" class="form-select"><option value="">Selecionar militar</option>${Object.values(state.users||{}).sort((a,b)=>a.nick.localeCompare(b.nick)).map(u=>`<option value="${esc(u.nick)}">${esc(u.nick)}</option>`).join("")}</select><select id="sys-function-choice" class="form-select"><option value="">Selecionar função</option>${cfg.customFunctions.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join("")}</select><button class="btn btn-green btn-sm" onclick="adminAssignCustomFunction()">${ICONS.check} Atribuir função</button></div>` : ""}
+          ${(cfg.customFunctions||[]).map(x=>`<div class="admin-custom-row">${x.iconUrl?`<img src="${esc(x.iconUrl)}" alt=""/>`:ICONS.shield}<div><strong>${esc(x.name)}</strong><small>${esc(x.rank||"Cargo não definido")}</small></div><button class="btn btn-dark btn-sm" onclick="adminEditCustomFunction('${x.id}')">${ICONS.edit}</button><button class="btn btn-red btn-sm" onclick="adminDeleteCustomItem('customFunctions','${x.id}')">${ICONS.trash}</button></div>`).join("") || `<small class="admin-custom-empty">Nenhuma função personalizada.</small>`}
+          <small class="admin-custom-hint">Este catálogo permite definir nomes, cargos e emblemas. A concessão de permissões operacionais continua protegida pelo sistema atual; cadastrar uma função não concede acesso administrativo automaticamente.</small>
+        </div>
+        <div class="admin-custom-block"><h3>Editar nomes das modalidades existentes</h3>
+          ${REQ_MODALITIES.map(type=>`<div class="admin-custom-row"><div><strong>${esc(getRequirementDisplayName(type))}</strong><small>Nome interno: ${esc(type)}</small></div><button class="btn btn-dark btn-sm" onclick="adminRenameBuiltInModality(${JSON.stringify(type)})">${ICONS.edit} Renomear</button></div>`).join("")}
+        </div>
+        <div class="admin-custom-block"><h3>Modalidades de requerimento</h3><div class="admin-custom-form admin-custom-grid"><input id="sys-modality-name" class="form-control" placeholder="Nome da nova modalidade"/><input id="sys-modality-icon" class="form-control" placeholder="URL do ícone (opcional)"/><button class="btn btn-green btn-sm" onclick="adminAddCustomModality()">${ICONS.plus} Criar modalidade</button></div>
+          ${(cfg.customRequirementModalities||[]).map(x=>`<div class="admin-custom-row">${x.iconUrl?`<img src="${esc(x.iconUrl)}" alt=""/>`:ICONS.clipboard}<div><strong>${esc(x.name)}</strong><small>Modalidade personalizada</small></div><button class="btn btn-dark btn-sm" onclick="adminEditCustomModality('${x.id}')">${ICONS.edit}</button><button class="btn btn-red btn-sm" onclick="adminDeleteCustomItem('customRequirementModalities','${x.id}')">${ICONS.trash}</button></div>`).join("") || `<small class="admin-custom-empty">Nenhuma modalidade personalizada.</small>`}
+        </div>
+      </section>`;
+    }
+    async function persistSystemCustomization() { const ok=await saveState(); if(ok) renderCurrentView(); return ok; }
+    window.adminAddCustomPanel = async function(){const cfg=getSystemCustomization(),name=(document.getElementById("sys-panel-name")?.value||"").trim();if(!name)return showToast("Informe o nome do painel.",true);cfg.customPanels.push({id:`panel-${Date.now()}`,name,iconUrl:(document.getElementById("sys-panel-icon")?.value||"").trim(),description:(document.getElementById("sys-panel-desc")?.value||"").trim()});if(await persistSystemCustomization())showToast("Painel personalizado criado.");};
+    window.adminRenameOrgRole = async function(orgId,originalName){const cfg=ORG_ROLES_CONFIG[orgId];if(!cfg)return;const role=(cfg.roles||[]).find(item=>item.name===originalName||item.originalName===originalName);if(!role)return;const next=prompt(`Novo nome para a função ${role.name} (${orgId}):`,role.name);if(next===null)return;const value=next.trim();if(!value)return showToast("O nome não pode ficar vazio.",true);if((cfg.roles||[]).some(item=>item!==role&&item.name.toLowerCase()===value.toLowerCase()))return showToast("Já existe uma função com esse nome neste órgão.",true);const previous=role.name;role.originalName=role.originalName||originalName;role.name=value;const org=(state.orgs||[]).find(item=>item.id===orgId);if(org)(org.members||[]).forEach(member=>{if(member.role===previous)member.role=value;});const custom=getSystemCustomization();if(!custom.roleOverrides)custom.roleOverrides={};if(!custom.roleOverrides[orgId])custom.roleOverrides[orgId]={};custom.roleOverrides[orgId][role.originalName]=value;if(await persistSystemCustomization())showToast("Função renomeada; os vínculos e permissões foram preservados.");};
+    window.adminAddCustomFunction = async function(){const cfg=getSystemCustomization(),name=(document.getElementById("sys-function-name")?.value||"").trim();if(!name)return showToast("Informe o nome da função.",true);cfg.customFunctions.push({id:`fn-${Date.now()}`,name,rank:(document.getElementById("sys-function-rank")?.value||"").trim(),iconUrl:(document.getElementById("sys-function-icon")?.value||"").trim()});if(await persistSystemCustomization())showToast("Função cadastrada no catálogo.");};
+    window.adminAssignCustomFunction = async function(){const actor=getCurrentUser();if(!actor||(!actor.isAdmin&&!isFounderNick(actor.nick)))return showToast("Somente o administrador global pode atribuir funções personalizadas.",true);const nick=(document.getElementById("sys-function-user")?.value||"").trim();const functionId=(document.getElementById("sys-function-choice")?.value||"").trim();const target=getUser(nick);const fn=getSystemCustomization().customFunctions.find(x=>x.id===functionId);if(!target||!fn)return showToast("Selecione um militar e uma função.",true);target.customFunctions=Array.isArray(target.customFunctions)?target.customFunctions:[];if(!target.customFunctions.includes(functionId))target.customFunctions.push(functionId);if(await saveState()){showToast(`Função ${fn.name} atribuída a ${target.nick}.`);renderCurrentView();}};
+    window.adminRemoveCustomFunction = async function(nick,functionId){const actor=getCurrentUser();if(!actor||(!actor.isAdmin&&!isFounderNick(actor.nick)))return showToast("Sem permissão.",true);const target=getUser(nick);if(!target)return;target.customFunctions=(target.customFunctions||[]).filter(id=>id!==functionId);if(await saveState()){showToast("Função removida do perfil.");renderCurrentView();}};
+    window.adminAddCustomModality = async function(){const cfg=getSystemCustomization(),name=(document.getElementById("sys-modality-name")?.value||"").trim();if(!name)return showToast("Informe o nome da modalidade.",true);if(getRequirementModalities().some(x=>x.toLowerCase()===name.toLowerCase()))return showToast("Já existe uma modalidade com esse nome.",true);cfg.customRequirementModalities.push({id:`mod-${Date.now()}`,name,iconUrl:(document.getElementById("sys-modality-icon")?.value||"").trim()});if(await persistSystemCustomization())showToast("Modalidade criada. Ela já aparece no menu de requerimentos.");};
+    window.adminRenameBuiltInModality = async function(type){const cfg=getSystemCustomization();const current=cfg.modalityLabels?.[type]||type;const next=prompt("Novo nome exibido para esta modalidade:",current);if(next===null)return;const value=next.trim();if(!value)return showToast("O nome não pode ficar vazio.",true);if(!cfg.modalityLabels)cfg.modalityLabels={};if(value===type)delete cfg.modalityLabels[type];else cfg.modalityLabels[type]=value;if(await persistSystemCustomization())showToast("Nome da modalidade atualizado. A lógica original foi preservada.");};
+    window.adminDeleteCustomItem = async function(collection,id){const cfg=getSystemCustomization();if(!["customPanels","customFunctions","customRequirementModalities"].includes(collection))return;cfg[collection]=(cfg[collection]||[]).filter(x=>String(x.id)!==String(id));if(await persistSystemCustomization())showToast("Item removido.");};
+    window.adminEditCustomPanel = async function(id){const cfg=getSystemCustomization(),x=cfg.customPanels.find(y=>y.id===id);if(!x)return;const name=prompt("Novo nome do painel:",x.name);if(name===null)return;const desc=prompt("Descrição:",x.description||"");if(desc===null)return;const icon=prompt("URL do ícone:",x.iconUrl||"");if(icon===null)return;Object.assign(x,{name:name.trim()||x.name,description:desc.trim(),iconUrl:icon.trim()});if(await persistSystemCustomization())showToast("Painel atualizado.");};
+    window.adminEditCustomFunction = async function(id){const cfg=getSystemCustomization(),x=cfg.customFunctions.find(y=>y.id===id);if(!x)return;const name=prompt("Nome da função:",x.name);if(name===null)return;const rank=prompt("Cargo / patente vinculada:",x.rank||"");if(rank===null)return;const icon=prompt("URL do emblema:",x.iconUrl||"");if(icon===null)return;Object.assign(x,{name:name.trim()||x.name,rank:rank.trim(),iconUrl:icon.trim()});if(await persistSystemCustomization())showToast("Função atualizada.");};
+    window.adminEditCustomModality = async function(id){const cfg=getSystemCustomization(),x=cfg.customRequirementModalities.find(y=>y.id===id);if(!x)return;const name=prompt("Nome da modalidade:",x.name);if(name===null)return;const icon=prompt("URL do ícone:",x.iconUrl||"");if(icon===null)return;Object.assign(x,{name:name.trim()||x.name,iconUrl:icon.trim()});if(await persistSystemCustomization())showToast("Modalidade atualizada.");};
+
     // ==================== PAINEL DO ADMIN ====================
     function buildAdminPanelHtml() {
       const courseCatalog = getCourseCatalogList();
@@ -7480,6 +7600,8 @@
             </div>
             <button type="button" class="btn btn-red btn-sm" onclick="adminSaveInstaLatestPost()">${ICONS.check} Atualizar Publicação na Home</button>
           </div>
+
+          ${buildSystemCustomizationHtml()}
 
           <div style="font-size:0.74rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;">Hierarquia Oficial</div>
           ${state.ranks.map((r, i) => `
@@ -8135,3 +8257,27 @@ body.light-theme .topbar{background:rgba(255,255,255,.93)!important;border-botto
 
 </body>
 </html>
+
+<style id="omr-latest-layout-tune">
+  #main-content{padding-left:clamp(10px,1.15vw,19px)!important;padding-right:clamp(10px,1.15vw,19px)!important}
+  .omr-home{padding-left:clamp(9px,1.15vw,18px)!important;padding-right:clamp(9px,1.15vw,18px)!important}
+  .card-box,.listing-card{max-width:100%;min-width:0}
+  .drh-inline-editor textarea{width:100%;min-height:76px;resize:vertical}
+  .drh-inline-editor .form-label{display:block;margin-bottom:6px}
+  @media(max-width:600px){#main-content{padding-left:8px!important;padding-right:8px!important}.drh-inline-editor{padding:10px!important}}
+</style>
+
+<style id="omr-admin-custom-styles">
+  .admin-custom-block{margin-top:14px;padding:14px;border:1px solid var(--border-subtle);border-radius:13px;background:var(--bg-card)}
+  .admin-custom-block h3{font-size:.86rem;font-weight:900;margin:0 0 10px;color:var(--text-main)}
+  .admin-custom-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .admin-custom-form textarea{grid-column:1/-1}
+  .admin-custom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-custom-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--border-subtle);min-width:0}
+  .admin-custom-row>div{flex:1;min-width:0}.admin-custom-row strong,.admin-custom-row small{display:block;overflow-wrap:anywhere}.admin-custom-row strong{font-size:.75rem}.admin-custom-row small,.admin-custom-hint,.admin-custom-empty{font-size:.64rem;color:var(--text-muted)}
+  .admin-custom-row img{width:26px;height:26px;object-fit:contain;flex:0 0 26px}
+  .nav-modality-icon:before{display:none!important}.nav-modality-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  @media(max-width:600px){.admin-custom-form,.admin-custom-grid{grid-template-columns:1fr}.admin-custom-row{flex-wrap:wrap}.admin-custom-row>div{flex-basis:calc(100% - 44px)}}
+</style>
+
+<style id="omr-nav-drawn-icons">.nav-modality-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}</style>
