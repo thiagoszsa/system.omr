@@ -1798,6 +1798,8 @@
       #main-content.main-wrap { width: calc(100% - 64px) !important; }
     }
   </style>
+
+
 </head>
 <body>
 
@@ -2514,6 +2516,7 @@
     let showProfileSettings = false;
     let soldierPreviewMode = false;
     let drhSelectedModality = "Todos";
+    let editingFinalizedReqId = "";
     let currentDocKey = "RGM";
     let selectedListingCategory = "";
     let selectedRoleId = "";
@@ -2889,6 +2892,7 @@
 
     onSnapshot(STATE_DOC, async (snap) => {
       if (isSavingToDb) return;
+      const firstDatabaseSync = !dbSyncedOnce;
       const footer = document.getElementById("sync-status-footer");
       if (!snap.exists()) {
         if (!dbSyncedOnce) {
@@ -2917,7 +2921,10 @@
         return;
       }
       if (!document.getElementById("app-shell")?.classList.contains("hidden")) {
-        if (currentRoute === "drh-panel") {
+        if (firstDatabaseSync) {
+          // Re-renderiza a tela após o Firestore substituir o estado inicial temporário.
+          refreshSessionUI();
+        } else if (currentRoute === "drh-panel") {
           renderCurrentView();
         } else {
           refreshLiveWidgetsOnly();
@@ -3982,8 +3989,10 @@
       persistNavigationState();
 
       main.classList.remove("view-animate");
-      void main.offsetWidth;
-      main.classList.add("view-animate");
+      if (currentRoute !== "drh-panel") {
+        void main.offsetWidth;
+        main.classList.add("view-animate");
+      }
 
       let innerHtml = "";
       if (currentRoute === "home") innerHtml = buildHomeHtml(user);
@@ -5245,6 +5254,7 @@
         u.history = (u.history || []).filter(h => !h || String(h.reqId || "") !== String(reqId));
       });
       if (await saveState()) {
+        editingFinalizedReqId = "";
         showToast("Requerimento apagado dos registros e históricos.");
         renderCurrentView();
       }
@@ -5597,15 +5607,50 @@
 
           ${bodyListHtml}
         </div>
+        ${buildFinalizedRequirementModalHtml()}
       `;
     }
+
+    function buildFinalizedRequirementModalHtml() {
+      if (!editingFinalizedReqId) return "";
+      const req = (state.requirements || []).find(r => String(r.id) === String(editingFinalizedReqId));
+      if (!req || req.status === "Pendente") return "";
+      const reqIdJs = JSON.stringify(String(req.id));
+      return `
+        <div class="drh-edit-backdrop" role="presentation" onclick="if(event.target===this)closeFinalizedRequirementEditor()">
+          <section class="drh-edit-modal" role="dialog" aria-modal="true" aria-labelledby="drh-edit-title">
+            <div class="drh-edit-modal-head">
+              <span class="drh-edit-symbol">${ICONS.edit}</span>
+              <button type="button" class="drh-edit-close" aria-label="Fechar" onclick="closeFinalizedRequirementEditor()">×</button>
+              <div><small>GESTÃO DE REQUERIMENTOS · DRH</small><h2 id="drh-edit-title">Editar decisão</h2><p>Escolha como deseja atualizar este registro.</p></div>
+            </div>
+            <div class="drh-edit-summary">
+              <div><span>MODALIDADE</span><strong>${escapeHtml(req.type)}</strong></div>
+              <div><span>ENVOLVIDO</span><strong>${escapeHtml(req.targetNick || req.author)}</strong></div>
+              <div><span>SITUAÇÃO ATUAL</span><strong>${escapeHtml(req.status)}</strong></div>
+            </div>
+            <div class="drh-edit-actions">
+              <button type="button" class="drh-edit-action approve" onclick="manageFinalizedRequirement(${reqIdJs}, 'Aprovado')"><span>${ICONS.check}</span><strong>Aprovar</strong><small>Atualizar decisão para aprovado</small></button>
+              <button type="button" class="drh-edit-action reject" onclick="manageFinalizedRequirement(${reqIdJs}, 'Reprovado')"><span>${ICONS.x}</span><strong>Reprovar</strong><small>Atualizar decisão para reprovado</small></button>
+              <button type="button" class="drh-edit-action delete" onclick="deleteAnyRequirement(${reqIdJs})"><span>${ICONS.trash}</span><strong>Apagar requerimento</strong><small>Remover o registro e seu histórico</small></button>
+            </div>
+            <p class="drh-edit-warning">A alteração do resultado não desfaz automaticamente mudanças já aplicadas ao militar.</p>
+          </section>
+        </div>
+      `;
+    }
+
+    window.closeFinalizedRequirementEditor = function() {
+      editingFinalizedReqId = "";
+      renderCurrentView();
+    };
 
     window.selectDRHModality = function(mod) {
       drhSelectedModality = mod;
       renderCurrentView();
     };
 
-    window.editFinalizedRequirement = async function(reqId) {
+    window.editFinalizedRequirement = function(reqId) {
       const actor = getCurrentUser();
       if (!actor || !(isOrgMember(actor.nick, "DRH") || isSI(actor.nick) || isHighAuthority(actor.nick) || isFounderNick(actor.nick))) {
         return showToast("Você não tem permissão para editar requerimentos finalizados.", true);
@@ -5613,17 +5658,13 @@
       const req = (state.requirements || []).find(r => String(r.id) === String(reqId));
       if (!req) return showToast("Requerimento não encontrado.", true);
       if (req.status === "Pendente") return showToast("Requerimentos pendentes devem ser analisados pelos botões próprios.", true);
-      const choice = window.prompt("Editar status do requerimento:\\nDigite 1 para Aprovar\\nDigite 2 para Reprovar\\nDigite 3 para Apagar", "1");
-      if (choice === null) return;
-      if (choice.trim() === "1") return manageFinalizedRequirement(reqId, "Aprovado");
-      if (choice.trim() === "2") return manageFinalizedRequirement(reqId, "Reprovado");
-      if (choice.trim() === "3") return deleteAnyRequirement(reqId);
-      return showToast("Opção inválida. Escolha 1, 2 ou 3.", true);
+      editingFinalizedReqId = String(reqId);
+      renderCurrentView();
     };
 
     window.manageFinalizedRequirement = async function(reqId, decision) {
       const actor = getCurrentUser();
-      if (!(isOrgMember(actor.nick, "DRH") || isSI(actor.nick) || isHighAuthority(actor.nick))) {
+      if (!(isOrgMember(actor.nick, "DRH") || isSI(actor.nick) || isHighAuthority(actor.nick) || isFounderNick(actor.nick))) {
         return showToast("Você não tem permissão para alterar requerimentos finalizados.", true);
       }
       const req = (state.requirements || []).find(r => String(r.id) === String(reqId));
@@ -5648,6 +5689,7 @@
       req.reviewedAt = formatDateTime();
       req.drhObs = [req.drhObs, `Situação alterada de ${oldStatus} para ${decision} por ${actor.nick}.`].filter(Boolean).join("\\n");
       if (await saveState()) {
+        editingFinalizedReqId = "";
         showToast(`Situação atualizada para ${decision.toLowerCase()}.`);
         renderCurrentView();
       }
@@ -7805,5 +7847,26 @@
     body.light-theme .home-featured-notice, body.light-theme .req-workspace-type { background:linear-gradient(110deg,#f7f2e8,#fff)!important; color:#28313b!important; }
   </style>
 
+  <style id="omr-final-polish">
+    .drh-edit-backdrop{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(5,10,16,.66);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+    .drh-edit-modal{width:min(100%,480px);overflow:hidden;border:1px solid var(--border-subtle);border-radius:17px;background:var(--bg-card);color:var(--text-main);box-shadow:0 24px 70px rgba(0,0,0,.38);animation:modalPop .18s ease}
+    .drh-edit-modal-head{position:relative;display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;padding:20px 20px 16px;border-bottom:1px solid var(--border-subtle);background:linear-gradient(120deg,var(--bg-elevated),var(--bg-card))}
+    .drh-edit-symbol{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:var(--red-bright);background:var(--red-glow)}
+    .drh-edit-modal-head small{display:block;color:var(--red-bright);font-size:.58rem;font-weight:900;letter-spacing:.12em}.drh-edit-modal-head h2{margin-top:3px;font-size:1.12rem;font-weight:900}.drh-edit-modal-head p{margin-top:3px;color:var(--text-muted);font-size:.75rem}
+    .drh-edit-close{position:absolute;top:12px;right:13px;width:30px;height:30px;border:1px solid var(--border-subtle);border-radius:9px;background:var(--bg-card);color:var(--text-muted);font-size:1.3rem;cursor:pointer}
+    .drh-edit-summary{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:15px 20px}.drh-edit-summary div{min-width:0;padding:10px 11px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-elevated)}.drh-edit-summary div:last-child{grid-column:1/-1}.drh-edit-summary span{display:block;color:var(--text-muted);font-size:.54rem;font-weight:900;letter-spacing:.1em}.drh-edit-summary strong{display:block;margin-top:4px;overflow-wrap:anywhere;font-size:.8rem}
+    .drh-edit-actions{display:grid;gap:8px;padding:0 20px 15px}.drh-edit-action{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px 12px;text-align:left;border:1px solid var(--border-subtle);border-radius:11px;background:var(--bg-card);color:var(--text-main);cursor:pointer;transition:transform .14s ease,border-color .14s ease,background .14s ease}.drh-edit-action:hover{transform:translateY(-1px);background:var(--bg-elevated)}.drh-edit-action>span{grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border-radius:9px}.drh-edit-action strong{font-size:.8rem}.drh-edit-action small{color:var(--text-muted);font-size:.64rem}.drh-edit-action.approve{border-color:rgba(34,197,94,.3)}.drh-edit-action.approve>span{color:#16a34a;background:rgba(34,197,94,.1)}.drh-edit-action.reject{border-color:rgba(220,38,38,.28)}.drh-edit-action.reject>span,.drh-edit-action.delete>span{color:#dc454d;background:rgba(220,38,38,.09)}.drh-edit-action.delete{border-color:rgba(220,38,38,.2)}.drh-edit-warning{padding:0 20px 17px;color:var(--text-muted);font-size:.64rem;line-height:1.5}
+    @media(max-width:480px){.drh-edit-modal-head{padding:17px 15px 14px}.drh-edit-summary{padding:12px 15px}.drh-edit-actions{padding:0 15px 13px}.drh-edit-warning{padding:0 15px 15px}}
+    body.light-theme .shift-page-backdrop .shift-hero{background:linear-gradient(180deg,rgba(248,250,252,.48),rgba(239,243,247,.68)),url("background1.jpg") center 43%/cover no-repeat!important;color:#263342!important}
+    body.light-theme .shift-page-backdrop .shift-hero #shift-habbo-status-pill,body.light-theme .shift-page-backdrop .shift-hero label{color:#263342!important}
+    body.light-theme .shift-page-backdrop .shift-hero #shift-habbo-status-pill,body.light-theme .shift-page-backdrop .shift-hero label{background:rgba(255,255,255,.94)!important;border-color:rgba(55,70,85,.2)!important}
+    body.light-theme .topbar{background:linear-gradient(90deg,rgba(255,255,255,.92),rgba(247,249,251,.9)),url("Background2.jpg") center 42%/cover no-repeat,var(--bg-panel)!important}
+    body.light-theme .role-directory-head,body.light-theme .role-directory-head h1,body.light-theme .role-directory-head p{color:#263342!important}
+    body.light-theme .role-directory-head{background:linear-gradient(100deg,rgba(245,248,251,.86),rgba(235,240,245,.78)),url("Background2.jpg") center 42%/cover!important;color:#263342!important}
+    body.light-theme .org-header-banner,body.light-theme .org-header-banner h1,body.light-theme .org-header-banner h2,body.light-theme .org-header-banner p{color:#263342!important}
+    body.light-theme .org-header-banner{background-image:linear-gradient(100deg,rgba(245,248,251,.9),rgba(235,240,245,.84)),url("Background2.jpg")!important;color:#263342!important}
+    body.light-theme .org-subnav-tabs{background-image:linear-gradient(100deg,rgba(245,248,251,.94),rgba(235,240,245,.9)),url("background1.jpg")!important}
+    body.light-theme .org-subnav-tabs .org-tab-btn{color:#354252!important}body.light-theme .org-subnav-tabs .org-tab-btn.active{color:#fff!important}
+  </style>
 </body>
 </html>
