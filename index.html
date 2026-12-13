@@ -4087,8 +4087,10 @@
 
     let omrHomeBannerAnimation = null;
     let omrHomeBannerResizeHandler = null;
+    let omrHomeBannerResumeTimer = null;
     function stopHomeBannerRotation() {
       if (omrHomeBannerAnimation) { omrHomeBannerAnimation.cancel(); omrHomeBannerAnimation = null; }
+      if (omrHomeBannerResumeTimer) { clearTimeout(omrHomeBannerResumeTimer); omrHomeBannerResumeTimer = null; }
       if (omrHomeBannerResizeHandler) { window.removeEventListener("resize", omrHomeBannerResizeHandler); omrHomeBannerResizeHandler = null; }
       const track = document.getElementById("home-banner-track");
       if (track) track.style.transform = "";
@@ -4123,7 +4125,18 @@
       omrHomeBannerResizeHandler = () => requestAnimationFrame(launch);
       window.addEventListener("resize", omrHomeBannerResizeHandler, { passive: true });
     }
-    window.omrHomeBannerNext = function() {};
+    window.omrHomeBannerNext = function() {
+      if (!omrHomeBannerAnimation) return;
+      if (omrHomeBannerResumeTimer) clearTimeout(omrHomeBannerResumeTimer);
+      const oneSlideMs = 16000;
+      const current = Number(omrHomeBannerAnimation.currentTime || 0);
+      omrHomeBannerAnimation.currentTime = current + oneSlideMs;
+      omrHomeBannerAnimation.pause();
+      omrHomeBannerResumeTimer = setTimeout(() => {
+        if (omrHomeBannerAnimation) omrHomeBannerAnimation.play();
+        omrHomeBannerResumeTimer = null;
+      }, 4200);
+    };
 
     function renderCurrentView() {
       checkExpiredMilitaryLicenses();
@@ -4881,6 +4894,7 @@
                 <a class="home-banner-slide" href="igomr.jpg" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Polícia OMR"><img src="igomr.jpg" alt="Instagram da Polícia OMR" loading="lazy"></a>
                 <a class="home-banner-slide" href="bannerdever.jpg" target="_blank" rel="noopener noreferrer" aria-label="Deveres institucionais"><img src="bannerdever.jpg" alt="Deveres institucionais" loading="lazy"></a>
               </div>
+              <button type="button" class="home-banner-next" aria-label="Próxima imagem" onclick="omrHomeBannerNext()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
             </div>
           </section>
 
@@ -8423,11 +8437,14 @@ body.light-theme .topbar{background:rgba(255,255,255,.93)!important;border-botto
 
 <style id="omr-carousel-infinite-belt-final">
   .home-banner-carousel{position:relative;width:100%;min-width:0;margin:22px 0 26px!important;padding:0!important;overflow:hidden;}
-  .home-banner-window{width:100%;overflow:hidden;box-sizing:border-box;padding:13px 0;border:1px solid var(--border-subtle);border-radius:24px!important;background:linear-gradient(135deg,rgba(35,76,86,.24),rgba(18,35,48,.35));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow-card);}
-  .home-banner-track{display:flex;align-items:center;gap:14px;width:max-content;max-width:none;will-change:transform;transform:translate3d(0,0,0);}
-  .home-banner-slide{display:block;flex:0 0 clamp(330px,52vw,650px);width:clamp(330px,52vw,650px);min-width:0;aspect-ratio:2.25/1;overflow:hidden;border:1px solid rgba(170,218,219,.24);border-radius:19px;background:rgba(8,19,28,.65);box-shadow:0 8px 22px rgba(0,0,0,.2);}
-  .home-banner-slide img{display:block;width:100%;height:100%;object-fit:contain!important;object-position:center;}
+  .home-banner-window{position:relative;width:100%;overflow:hidden;box-sizing:border-box;padding:0;border:1px solid var(--border-subtle);border-radius:24px!important;background:linear-gradient(135deg,rgba(35,76,86,.24),rgba(18,35,48,.35));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow-card);}
+  .home-banner-track{display:flex;align-items:stretch;gap:0!important;width:max-content;max-width:none;will-change:transform;transform:translate3d(0,0,0);}
+  .home-banner-slide{display:block;flex:0 0 clamp(330px,52vw,650px);width:clamp(330px,52vw,650px);min-width:0;aspect-ratio:2.25/1;overflow:hidden;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin:0!important;padding:0!important;}
+  .home-banner-slide img{display:block;width:100%;height:100%;object-fit:cover!important;object-position:center; border:0!important;border-radius:0!important;}
   .home-banner-slide:hover img{transform:none!important;}
-  @media(max-width:700px){.home-banner-carousel{margin:16px 0 21px!important}.home-banner-window{padding:9px 0;border-radius:21px!important}.home-banner-track{gap:11px}.home-banner-slide{flex-basis:76vw;width:76vw;aspect-ratio:2.05/1;border-radius:16px}}
+  .home-banner-next{position:absolute;z-index:4;right:12px;top:50%;transform:translateY(-50%);width:42px;height:48px;display:grid;place-items:center;border:1px solid rgba(190,225,224,.28);border-radius:14px;background:rgba(9,23,32,.76);backdrop-filter:blur(8px);color:#eaf6f5;box-shadow:0 5px 18px rgba(0,0,0,.24);cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
+  .home-banner-next:hover{background:rgba(31,105,103,.92);border-color:rgba(190,225,224,.55);transform:translateY(-50%) scale(1.04);}
+  .home-banner-next svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  @media(max-width:700px){.home-banner-carousel{margin:16px 0 21px!important}.home-banner-window{border-radius:21px!important}.home-banner-slide{flex-basis:76vw;width:76vw;aspect-ratio:2.05/1}.home-banner-next{right:9px;width:36px;height:42px;border-radius:12px}.home-banner-next svg{width:20px;height:20px}}
   @media(prefers-reduced-motion:reduce){.home-banner-track{transform:none!important}.home-banner-slide img{transition:none!important}}
 </style>
