@@ -4086,10 +4086,12 @@
     }
 
     let omrHomeBannerAnimation = null;
+    let omrHomeBannerClickAnimation = null;
     let omrHomeBannerResizeHandler = null;
     let omrHomeBannerResumeTimer = null;
     function stopHomeBannerRotation() {
       if (omrHomeBannerAnimation) { omrHomeBannerAnimation.cancel(); omrHomeBannerAnimation = null; }
+      if (omrHomeBannerClickAnimation) { omrHomeBannerClickAnimation.cancel(); omrHomeBannerClickAnimation = null; }
       if (omrHomeBannerResumeTimer) { clearTimeout(omrHomeBannerResumeTimer); omrHomeBannerResumeTimer = null; }
       if (omrHomeBannerResizeHandler) { window.removeEventListener("resize", omrHomeBannerResizeHandler); omrHomeBannerResizeHandler = null; }
       const track = document.getElementById("home-banner-track");
@@ -4125,35 +4127,30 @@
       omrHomeBannerResizeHandler = () => requestAnimationFrame(launch);
       window.addEventListener("resize", omrHomeBannerResizeHandler, { passive: true });
     }
-    let omrHomeBannerNextFrame = 0;
     window.omrHomeBannerNext = function() {
-      if (!omrHomeBannerAnimation) return;
+      const track = document.getElementById("home-banner-track");
+      if (!track || !omrHomeBannerAnimation) return;
       if (omrHomeBannerResumeTimer) clearTimeout(omrHomeBannerResumeTimer);
-      if (omrHomeBannerNextFrame) cancelAnimationFrame(omrHomeBannerNextFrame);
-      const animation = omrHomeBannerAnimation;
-      animation.pause();
-      const from = Number(animation.currentTime || 0);
-      const duration = Number(animation.effect?.getTiming?.().duration || 48000);
-      const oneSlideMs = duration / 3;
-      const to = from + oneSlideMs;
-      const started = performance.now();
-      const travelMs = 620;
-      const easeOut = t => 1 - Math.pow(1 - t, 3);
-      const move = now => {
-        if (animation !== omrHomeBannerAnimation) return;
-        const progress = Math.min(1, (now - started) / travelMs);
-        animation.currentTime = from + (to - from) * easeOut(progress);
-        if (progress < 1) {
-          omrHomeBannerNextFrame = requestAnimationFrame(move);
-        } else {
-          omrHomeBannerNextFrame = 0;
-          omrHomeBannerResumeTimer = setTimeout(() => {
-            if (animation === omrHomeBannerAnimation) animation.play();
-            omrHomeBannerResumeTimer = null;
-          }, 4200);
-        }
+      const slides = Array.from(track.querySelectorAll(".home-banner-slide"));
+      if (slides.length < 2) return;
+      const step = slides[0].getBoundingClientRect().width + Math.max(0, slides[1].getBoundingClientRect().left - slides[0].getBoundingClientRect().right);
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(track).transform);
+      const fromX = matrix.m41 || 0;
+      const current = Number(omrHomeBannerAnimation.currentTime || 0);
+      omrHomeBannerAnimation.pause();
+      omrHomeBannerAnimation.currentTime = current + 16000;
+      if (omrHomeBannerClickAnimation) omrHomeBannerClickAnimation.cancel();
+      omrHomeBannerClickAnimation = track.animate(
+        [{ transform: `translate3d(${fromX}px,0,0)` }, { transform: `translate3d(${fromX-step}px,0,0)` }],
+        { duration: 430, easing: "cubic-bezier(.2,.8,.25,1)", fill: "forwards" }
+      );
+      omrHomeBannerClickAnimation.onfinish = () => {
+        if (omrHomeBannerClickAnimation) { omrHomeBannerClickAnimation.cancel(); omrHomeBannerClickAnimation = null; }
       };
-      omrHomeBannerNextFrame = requestAnimationFrame(move);
+      omrHomeBannerResumeTimer = setTimeout(() => {
+        if (omrHomeBannerAnimation) omrHomeBannerAnimation.play();
+        omrHomeBannerResumeTimer = null;
+      }, 4700);
     };
 
     function renderCurrentView() {
@@ -8417,6 +8414,25 @@ body.light-theme .topbar{background:rgba(255,255,255,.93)!important;border-botto
   @media(prefers-reduced-motion:reduce){.home-banner-track{transition:none!important}.home-banner-slide img{transition:none!important}}
 </style>
 
+
+<style id="omr-carousel-final-compact-fix">
+  .home-banner-carousel{position:relative!important;width:100%!important;min-width:0!important;margin:18px 0 22px!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important}
+  .home-banner-window{position:relative!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;overflow:hidden!important;box-sizing:border-box!important;padding:0!important;border:1px solid var(--border-subtle)!important;border-radius:22px!important;background:linear-gradient(135deg,rgba(35,76,86,.24),rgba(18,35,48,.35))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow-card)!important}
+  .home-banner-track{display:flex!important;align-items:stretch!important;gap:0!important;width:max-content!important;max-width:none!important;height:auto!important;will-change:transform!important}
+  .home-banner-slide{display:block!important;flex:0 0 clamp(280px,38vw,480px)!important;width:clamp(280px,38vw,480px)!important;min-width:0!important;height:auto!important;aspect-ratio:16/9!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin:0!important;padding:0!important}
+  .home-banner-slide img{display:block!important;width:100%!important;height:100%!important;aspect-ratio:16/9!important;object-fit:contain!important;object-position:center!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  .home-banner-next{right:10px!important;top:50%!important;z-index:8!important;width:40px!important;height:48px!important;transform:translateY(-50%)!important}
+  .home-banner-next:hover{transform:translateY(-50%) scale(1.04)!important}
+  @media(max-width:700px){
+    .home-banner-carousel{margin:15px 0 19px!important}
+    .home-banner-window{border-radius:19px!important}
+    .home-banner-slide{flex:0 0 72vw!important;width:72vw!important;aspect-ratio:16/9!important}
+    .home-banner-slide img{aspect-ratio:16/9!important;object-fit:contain!important}
+    .home-banner-next{right:8px!important;width:35px!important;height:43px!important;border-radius:12px!important}
+  }
+  @media(prefers-reduced-motion:reduce){.home-banner-track{will-change:auto!important}}
+</style>
+
 </body>
 </html>
 
@@ -8465,18 +8481,4 @@ body.light-theme .topbar{background:rgba(255,255,255,.93)!important;border-botto
   .home-banner-next svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   @media(max-width:700px){.home-banner-carousel{margin:16px 0 21px!important}.home-banner-window{border-radius:21px!important}.home-banner-slide{flex-basis:76vw;width:76vw;aspect-ratio:2.05/1}.home-banner-next{right:9px;width:36px;height:42px;border-radius:12px}.home-banner-next svg{width:20px;height:20px}}
   @media(prefers-reduced-motion:reduce){.home-banner-track{transform:none!important}.home-banner-slide img{transition:none!important}}
-</style>
-
-<style id="omr-banner-full-image-dimensions">
-  .home-banner-carousel{padding-right:38px!important}
-  .home-banner-window{height:auto!important;aspect-ratio:16/9!important;overflow:hidden!important}
-  .home-banner-track{height:100%!important;align-items:stretch!important}
-  .home-banner-slide{height:100%!important;aspect-ratio:16/9!important;flex:0 0 100%!important;overflow:hidden!important}
-  .home-banner-slide img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
-  .home-banner-next{z-index:5}
-  @media(max-width:700px){
-    .home-banner-carousel{padding-right:36px!important}
-    .home-banner-window{aspect-ratio:16/9!important}
-    .home-banner-slide{aspect-ratio:16/9!important}
-  }
 </style>
