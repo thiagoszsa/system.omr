@@ -2036,6 +2036,14 @@
         <button type="button" class="nav-subitem" onclick="openDoc('IDI')">Instrução de Defesa Institucional (IDI)</button>
       </div>
 
+      <button type="button" class="nav-item" onclick="toggleSubmenu('sub-shop')">
+        <span class="nav-item-left"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 5 4h14l2 4.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5z"/><path d="M3 8.5h18M8 8.5a4 4 0 0 0 8 0M8 13h8M9 17h6"/><path d="m7 4 1-2h8l1 2"/></svg>Loja</span><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="sub-shop" class="nav-sublist">
+        <button type="button" class="nav-subitem" onclick="navigate('shop-emblems')"><span class="nav-modality-icon">✦</span>Emblemas</button>
+        <button type="button" class="nav-subitem" onclick="navigate('shop-rewards')"><span class="nav-modality-icon">🎁</span>Resgates</button>
+      </div>
+
       <button type="button" class="nav-item" onclick="navigate('medalists')">
         <span class="nav-item-left"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8.5 12 7 22l5-3 5 3-1.5-10"/></svg>Medalhistas permanentes</span>
       </button>
@@ -2499,8 +2507,6 @@
       return [{ id: "crs-cim", name: "Curso Introdutório Militar (CIM)", orgId: "ATT" }];
     }
 
-    const DEFAULT_RGM_DOCUMENT = "[center][size=24][b]REGIMENTO GERAL MILITAR (RGM)[/b][/size][/center]\n\n[center][size=20][b]PREÂMBULO[/b][/size][/center]\n\nCom o objetivo de instruir e tutelar os integrantes da instituição, o presente documento estabelece normas, diretrizes, fundamentos, deveres e direitos a serem respeitados e observados por todos os policiais militares, civis ou aliados.\n\nCAPÍTULO I\nDAS DISPOSIÇÕES GERAIS\n\nArt. 1º As disposições deste Regimento possuem caráter obrigatório e aplicam-se a todos os integrantes vinculados à instituição, independentemente de sua patente, função ou posição hierárquica.\n\nArt. 2º O desconhecimento das normas e regras do presente documento não isenta qualquer indivíduo de medidas disciplinares em caso de descumprimento.\n\nArt. 3º Submetem-se às disposições deste Regimento:\n\nI – os policiais militares em serviço ativo ou em período de licença;\n\nII – oficiais reformados;\n\nIII – os civis ou visitantes;\n\nIV – integrantes de instituições e organizações aliadas.\n\nCAPÍTULO II\nDA CRIAÇÃO E DOS FUNDAMENTOS\n\nArt. 4º A Organização Militar Renascente (OMR) foi fundada em 25 de novembro de 2026, por iniciativa de Hereseu, com a finalidade de inovar o ramo militar do Habbo Hotel, mediante a instituição de uma organização comprometida com a valorização da vida pessoal de seus integrantes, a promoção de um ambiente de convivência saudável e o incentivo ao entretenimento.\n\nArt. 5º O Fundador compreende que a responsabilidade pela sobrevivência e pelo desenvolvimento de um RPG policial não deve recair sobre seus integrantes, mas sobre uma gestão comprometida com o crescimento e o fortalecimento institucional.\n\nArt. 6º É expressamente vedado o estabelecimento de metas abusivas relacionadas à quantidade de horas semanais dedicadas à instituição ou ao cumprimento de funções internas, devendo ser respeitados os limites e a disponibilidade pessoal de cada integrante.\n\nArt. 7º Comportamentos ríspidos, sarcásticos ou incompatíveis com a cordialidade exigida no ambiente institucional configuram-se como crime de conduta imprópria, nos termos do Regulamento Disciplinar Militar (RDM) e acarretam sanções disciplinares cabíveis.\n\nCAPÍTULO III\nDO INGRESSO E DAS NORMAS GERAIS\n\nArt. 8º O ingresso na Organização Militar Renascente é facultado a qualquer civil, excetuados aqueles que possuam exoneração vigente, seja ela de caráter temporário ou permanente, e poderá ocorrer exclusivamente por uma das seguintes modalidades:\n\nI – mediante alistamento e aprovação no Curso Introdutório Militar (CIM);\n\nII – por intermédio de contratação realizada por um Oficial;\n\nIII - mediante aquisição de cargo junto a um vendedor devidamente autorizado.\n\nArt. 9º Para efetivar o ingresso por meio de alistamento, o interessado deverá atender, obrigatoriamente, aos seguintes requisitos:\n\nI – utilizar o balão de fala na cor branca;\n\nII – favoritar o grupo oficial da instituição;\n\nIII – manter a missão limpa de qualquer inscrição;\n\nIV – utilizar a farda regulamentar de recruta.\n\n§ 1º O interessado deverá manter a configuração de visibilidade de seu perfil definida como pública.\n\n§ 2º O interessado que possuir grupos pertencentes a outras instituições policiais em seu perfil deverá retirar-se dos respectivos grupos antes de efetivar seu ingresso na OMR.\n\nArt. 10º Para estar apto para a integração por intermédio da contratação, o interessado deverá atender, obrigatoriamente, aos seguintes requisitos:\n\nI – ter, no mínimo, 1.500 pontos de conquista;\n\nII – conta criada há, no mínimo, 2 (dois) meses;\n\nIII – não ter sofrido um desligamento honroso há, no mínimo, 1 (um) mês;\n\nIV – não ter sofrido um desligamento desonroso há, no mínimo, 3 (três) meses;\n\nV – ter experiência prévia no ramo militar.\n\n§ 1º O contrato só pode ser efetuado por um membro do Corpo de Oficiais ou por um membro do Corpo Executivo com, no mínimo, Autonomia Profissional.\n\n§ 2º O responsável pelo contrato definirá a patente apropriada após avaliação do histórico militar e conhecimento geral.\n\n§ 3º A modalidade de ingresso por contratação é restrita ao Corpo Militar, sendo expressamente vedada sua utilização para ingresso no Corpo Executivo.\n\nArt. 11º O ingresso na instituição por meio da aquisição de cargo ficará condicionado ao cumprimento dos seguintes requisitos:\n\nI – não ter sofrido desligamento honroso há menos de 1 (um) mês;\n\nII – não ter sofrido desligamento desonroso há menos de 3 (três) meses;\n\nIII – em caso de transferência do Corpo Militar para o Corpo Executivo, não possuir advertência escrita vigente.\n\n§ 1º A comercialização de cargos será permitida exclusivamente aos militares formalmente autorizados pelo Alto Comando Supremo, identificados pelo grupo \"[OMR] Vendedores\" em seus respectivos perfis, cujo proprietário é o Fundador Hereseu.\n\n§ 2º A autorização para concessão de descontos na aquisição de cargos compete exclusivamente ao Alto Comando Supremo.\n\n§ 3º A instituição não se responsabilizará por eventuais prejuízos financeiros decorrentes de negociações realizadas por vendedores não autorizados.\n\nArt. 12º Após o ingresso formal na instituição, todos os integrantes, incluindo militares da ativa, militares em período de licença e oficiais reformados, ficam sujeitos ao cumprimento das seguintes disposições institucionais:\n\nI – é obrigatória a permanência no grupo oficial da instituição, configurando-se como autodemissão o descumprimento desta disposição;\n\nII – é obrigatório manter a visibilidade do perfil e do status de conexão no modo on-line definidos como públicos, configurando-se como crime de perfil irregular o descumprimento desta disposição;\n\nIII – é expressamente vedado o ingresso em outras instituições policiais, bem como a utilização de missão, farda ou grupo pertencente a estas, enquanto o integrante permanecer na condição de militar da ativa, licenciado ou oficial reformado, configurando-se como crime de traição o descumprimento desta disposição.\n\n§ 1º Constatada a irregularidade prevista no inciso I, o responsável pela fiscalização deverá providenciar a aplicação de desligamento desonroso ao infrator, cuja formalização competirá ao Departamento de Recursos Humanos.\n\n§ 2º Constatada a irregularidade prevista no inciso II, o responsável pela fiscalização deverá notificar o infrator por meio de qualquer canal de comunicação viável, bem como publicar a respectiva notificação na seção de requerimentos. Caso a irregularidade permaneça após o prazo de 24 (vinte e quatro) horas, ou seja constatada reincidência, deverá ser aplicado um rebaixamento. Persistindo a irregularidade por mais 24 (vinte e quatro) horas após a aplicação do rebaixamento, deverá ser efetuado o desligamento desonroso do militar.\n\n§ 3º O descumprimento da disposição prevista no inciso III acarretará a aplicação de desligamento desonroso, independentemente de notificação ou advertência prévia.\n\nCAPÍTULO IV\nDOS PERÍMETROS E DEPENDÊNCIAS INSTITUCIONAIS\n\nArt. 13º Entende-se por perímetro toda dependência física, intelectual ou digital pertencente à Organização Militar Renascente ou vinculada às suas atividades institucionais.\n\nParágrafo único. São considerados perímetros e dependências institucionais:\n\nI – os quartos oficiais da Polícia OMR no ambiente virtual do Habbo Hotel;\n\nII – os grupos oficiais da Polícia OMR criados no Habbo Hotel pelo Fundador Hereseu;\n\nIII – o sistema digital (System) da instituição;\n\nIV – os grupos institucionais mantidos na plataforma WhatsApp;\n\nV – os documentos e arquivos oficiais da instituição.\n\nArt. 14º O Quartel-General (QG) da OMR é considerado seu principal perímetro físico, destinado à reunião dos militares e à realização de atividades operacionais e institucionais.\n\nArt. 15º O System é considerado o principal perímetro digital da instituição, destinado ao registro e ao gerenciamento de requerimentos, aulas e demais atividades administrativas.\n\nParágrafo único. A utilização do System é restrita às finalidades administrativas e institucionais, sendo expressamente vedada a realização de registros indevidos, desprovidos de finalidade ou incompatíveis com sua função.\n\nCAPÍTULO V\nDOS SETORES E FUNÇÕES\n\nArt. 16º Os Quartéis-Generais da instituição são compostos por setores e funções que poderão ser ocupados por militares que atendam aos requisitos exigidos para cada posto. É obrigatório que todo militar, ao adentrar o perímetro militar, assuma uma função, salvo quando lhe for atribuída outra atividade pelo Oficial da Guarda.\n\n§ 1º Todo militar deverá portar os requisitos mínimos correspondentes à sua patente, compreendendo missão, fardamento e grupo oficial favoritado, ao adentrar no Quartel-General.\n\n§ 2º O militar que adentrar no Quartel-General sem os requisitos obrigatórios ou apresentando irregularidades em algum deles estará sujeito às seguintes medidas disciplinares, conforme sua patente e posição hierárquica:\n\nI – soldados, cabos e sargentos estarão sujeitos à orientação verbal;\n\nII – subtenentes estarão sujeitos ao comando de apresentar-armas pelo período de 5 (cinco) minutos;\n\nIII – oficiais e aspirantes a oficial estarão sujeitos ao comando de apresentar-armas pelo período de 10 (dez) minutos;\n\nIV – membros do Alto Escalão estarão sujeitos ao comando de apresentar-armas pelo período de 15 (quinze) minutos.\n\nArt. 17º O Saguão é considerado uma área externa do Quartel-General, na qual militares, civis e visitantes são direcionados ao acessar o quarto por meio do navegador de quartos do Habbo Hotel.\n\n§ 1º É dispensada a obrigatoriedade do uso dos requisitos mínimos institucionais durante a permanência no Saguão.\n\n§ 2º É permitido a militares, civis e visitantes permanecerem no Saguão para interagir com os demais presentes.\n\n§ 3º É permitido o uso de efeitos no Saguão, desde que não comprometam a visibilidade dos avatares ou prejudiquem a identificação de seus ocupantes, especialmente por meio de efeitos de invisibilidade ou redução de tamanho que possam facilitar eventuais invasões.\n\n§ 4º Militares, civis e visitantes possuem liberdade para permanecer no Saguão em pé, sentados ou realizando danças, não podendo o Oficial da Guarda restringir tais condutas sem justificativa regulamentar, sob pena de configurar abuso de poder, nos termos do Regulamento Disciplinar Militar (RDM).\n\nArt. 18º A Recepção é o setor responsável pelo primeiro contato com os recrutas, cabendo aos recepcionistas conduzir o processo de alistamento e assegurar que todos os procedimentos sejam realizados corretamente, conforme os requisitos institucionais estabelecidos.\n\n§ 1º Para assumir a função de recepcionista, é necessário possuir, no mínimo, a patente de Soldado e ter concluído o Curso Introdutório Militar (CIM).\n\n§ 2º A Recepção e os militares que nela desempenham suas funções estarão sob supervisão e jurisdição do Cabo da Guarda (C.G.).\n\nArt. 19º O Cabo da Guarda é a função responsável pela supervisão, orientação e treinamento dos militares que ocupam a Recepção, cabendo-lhe garantir a organização e o bom funcionamento do setor.\n\n§ 1º Compete ao Cabo da Guarda acompanhar os procedimentos de alistamento e manter os militares em atividade durante períodos de baixo fluxo de recrutas, mediante a aplicação de comandos e orientações pertinentes.\n\n§ 2º É responsabilidade do Cabo da Guarda zelar pela segurança e pelo desempenho do setor, comunicando ao Oficial da Guarda eventuais irregularidades, tentativas de invasão ou situações que exijam sua intervenção ou auxílio.\n\n§ 3º Todo militar que necessitar de autorização para se ausentar de sua função ou solicitar qualquer outra providência relacionada à Recepção deverá dirigir-se ao Cabo da Guarda.\n\n§ 4º É vedado ao Cabo da Guarda retirar militares de outras funções para assumir a Recepção, salvo mediante autorização do Oficial da Guarda.\n\n§ 5º O Cabo da Guarda deverá possuir patente inferior, equivalente ou de mesmo nível hierárquico à do Oficial da Guarda.\n\n§ 6º Para assumir a função de Cabo da Guarda, é necessário possuir, no mínimo, a patente de Sargento e ter concluído o Curso de Formação para Sargentos (CFSg).\n\nArt. 20º A Sala de Acesso (S.A.) é o setor destinado à verificação e autorização de entrada dos militares que possuam patente igual ou inferior a Subtenente, cabendo aos controladores fiscalizar o cumprimento dos requisitos institucionais.\n\nArt. 21º A Sala de Acesso é composta por três controladores, cada qual com atribuições específicas relacionadas à verificação, fiscalização e autorização de entrada de militares e recrutas recém-alistados.\n\n§ 1º Compete ao Controlador 1 verificar o fardamento, a missão, os grupos, o balão de fala e as configurações de visibilidade do perfil do militar.\n\n§ 2º Compete ao Controlador 2 verificar o cadastro e as informações do perfil do militar no System, assegurando que estejam devidamente atualizados e de acordo com os requisitos institucionais.\n\n§ 3º Compete ao Controlador 3 verificar se o recruta foi devidamente alistado, conferindo o cumprimento dos requisitos mínimos e realizando uma busca por seu nick no System, a fim de identificar possíveis registros anteriores de militares ativos ou indivíduos com exoneração vigente.\n\n§ 4º A Sala de Acesso e seus respectivos controladores estarão sob supervisão e jurisdição do Sentinela de Controles (S.C.).\n\n§ 5º Para assumir a função de controlador, é necessário possuir, no mínimo, a patente de Cabo e ter concluído o Curso de Formação para Cabos (CFCb).\n\nArt. 22º O Sentinela de Controles é a função responsável pela supervisão, orientação e auxílio aos controladores, cabendo-lhe acompanhar os procedimentos de verificação e o desempenho das atividades operacionais de todo o setor.\n\n§ 1º O Sentinela de Controles possui autoridade para dispensar militares de suas respectivas funções e realizar alterações na organização da Sala de Acesso.\n\n§ 2º É vedado ao Sentinela de Controles retirar um militar de outra função para assumir a Sala de Acesso, salvo mediante autorização do Oficial da Guarda.\n\n§ 3º Compete ao Sentinela de Controles prevenir e combater invasões e irregularidades no setor, podendo utilizar os mecanismos de contenção disponíveis, como as alavancas de kick, bem como comunicar imediatamente qualquer ocorrência ao Oficial da Guarda.\n\n§ 4º O Sentinela de Controles deverá possuir patente superior, equivalente ou de mesmo nível hierárquico à dos controladores sob sua supervisão.\n\n§ 5º Todo militar que desempenhar funções na Sala de Acesso e necessitar de autorização para se ausentar ou solicitar qualquer outra providência relacionada ao setor deverá dirigir-se ao Sentinela de Controles.\n\n§ 6º Para assumir a função de Sentinela de Controles, é necessário possuir, no mínimo, a patente de Sargento e ter concluído o Curso de Formação para Sargentos (CFSg).";
-
     const INITIAL_STATE = {
       ranks: [...HIERARCHY_ORDER],
       orgs: makeDefaultOrgs(),
@@ -2543,6 +2549,9 @@
       requirements: [],
       announcements: [],
       permanentMedalists: [],
+      shopCatalog: { emblems: [], rewards: [] },
+      shopPurchases: [],
+      birthdayBroadcasts: [],
       instaPhotos: [OMR_LOGO_PATH, OMR_LOGO_PATH],
       instaLatestPost: {
         caption: "Última publicação oficial de @policiaomr — Organização Militar Renascente.",
@@ -2552,7 +2561,7 @@
       },
       onlineSessions: {},
       documents: {
-        RGM: DEFAULT_RGM_DOCUMENT,
+        RGM: "",
         RDM: "",
         IDI: ""
       },
@@ -2566,6 +2575,8 @@
     let navStack = [];
     let selectedProfileNick = "";
     let selectedProfileTab = "historico";
+    let showPendingRewards = false;
+    let activeProfileEmblem = "";
     let currentReqType = "Promoção";
     let showProfileSettings = false;
     let soldierPreviewMode = false;
@@ -2586,12 +2597,13 @@
     let siSearchQuery = "";
     let lastHeartbeatAt = Date.now();
     let isSavingToDb = false;
+    let deferredSnapshotData = null;
 
     // Restaura a rota e os parâmetros da tela atual ao atualizar a página.
     // Só aceita rotas conhecidas e dados simples para não abrir estados inválidos.
     try {
       const savedNav = JSON.parse(localStorage.getItem("omr_navigation_state") || "null");
-      const allowedRoutes = new Set(["home","profile","shift","chat","req-form","drh-panel","classes","docs","roles","medalists","listings","si-panel","admin-panel"]);
+      const allowedRoutes = new Set(["home","profile","shift","chat","req-form","drh-panel","classes","docs","roles","medalists","listings","si-panel","admin-panel","shop-emblems","shop-rewards","profile-settings"]);
       if (savedNav && allowedRoutes.has(savedNav.route)) {
         currentRoute = savedNav.route;
         selectedProfileNick = typeof savedNav.profileNick === "string" ? savedNav.profileNick : "";
@@ -2878,15 +2890,19 @@
         deletedRequirementIds: Array.isArray(raw?.deletedRequirementIds) ? raw.deletedRequirementIds.map(String) : [],
         announcements: Array.isArray(raw?.announcements) ? raw.announcements : [],
         permanentMedalists: Array.isArray(raw?.permanentMedalists) ? raw.permanentMedalists : [],
+        shopCatalog: {
+          emblems: Array.isArray(raw?.shopCatalog?.emblems) ? raw.shopCatalog.emblems : [],
+          rewards: Array.isArray(raw?.shopCatalog?.rewards) ? raw.shopCatalog.rewards : []
+        },
+        shopPurchases: Array.isArray(raw?.shopPurchases) ? raw.shopPurchases : [],
+        birthdayBroadcasts: Array.isArray(raw?.birthdayBroadcasts) ? raw.birthdayBroadcasts : [],
         instaPhotos: Array.isArray(raw?.instaPhotos) && raw.instaPhotos.length ? raw.instaPhotos : [OMR_LOGO_PATH, OMR_LOGO_PATH],
         instaLatestPost: rawInstaPost,
         onlineSessions: raw?.onlineSessions && typeof raw.onlineSessions === "object" ? raw.onlineSessions : {},
         documents: {
           ...INITIAL_STATE.documents,
           ...(raw?.documents && typeof raw.documents === "object" ? raw.documents : {}),
-          RGM: (raw?.documents && typeof raw.documents.RGM === "string" && raw.documents.RGM.trim())
-            ? raw.documents.RGM
-            : DEFAULT_RGM_DOCUMENT
+          RGM: (raw?.documents && typeof raw.documents.RGM === "string" && !raw.documents.RGM.startsWith("[center][size=24][b]REGIMENTO GERAL MILITAR (RGM)[/b][/size][/center]")) ? raw.documents.RGM : ""
         },
         systemCustomization: {
           customPanels: Array.isArray(raw?.systemCustomization?.customPanels) ? raw.systemCustomization.customPanels : [],
@@ -2925,6 +2941,7 @@
       }
 
       Object.values(state.users).forEach(u => {
+        if (!Number.isFinite(Number(u.medalsBalance))) u.medalsBalance = calculateMedalBalanceFromHistory(u);
         if (!isFounderNick(u.nick) && (u.status === "Demitido" || u.status === "Exonerado")) {
           purgeUserFromAllRolesAndPermissions(u.nick);
         }
@@ -2944,8 +2961,6 @@
           const deletedIds = new Set((Array.isArray(latest.deletedRequirementIds) ? latest.deletedRequirementIds : []).map(String));
           if (!deletedIds.has(String(reqObj.id)) && !reqs.some(item => item && String(item.id) === String(reqObj.id))) reqs.unshift(reqObj);
           latest.requirements = reqs;
-          const target=latest.users?.[String(reqObj.targetNick||'').trim().toLowerCase()];
-          if(target){target.history=Array.isArray(target.history)?target.history:[];if(!target.history.some(h=>String(h?.reqId||'')===String(reqObj.id)))target.history.unshift({reqId:reqObj.id,author:reqObj.author,category:'military',modalityText:reqObj.type+(reqObj.newRank?` — ${reqObj.newRank}`:''),isPositive:POSITIVE_REQ_TYPES.has(reqObj.type),obs:`${reqObj.newRank?`Patente: ${reqObj.newRank}\n`:''}${reqObj.obs?`Observações: ${reqObj.obs}`:''}`,date:reqObj.date,status:'Em análise'});}
           transaction.set(STATE_DOC, latest);
           return latest;
         });
@@ -2997,12 +3012,20 @@
         showToast("Não foi possível salvar as alterações no Firebase. Tente novamente.", true);
         return false;
       } finally {
-        setTimeout(() => { isSavingToDb = false; }, 350);
+        setTimeout(() => {
+          isSavingToDb = false;
+          if (deferredSnapshotData) {
+            const deferred = deferredSnapshotData; deferredSnapshotData = null;
+            normalizeState(deferred);
+            if (currentRoute === "chat") refreshChatMessagesOnly();
+            else refreshLiveWidgetsOnly();
+          }
+        }, 350);
       }
     }
 
     onSnapshot(STATE_DOC, async (snap) => {
-      if (isSavingToDb) return;
+      if (isSavingToDb) { if (snap.exists()) deferredSnapshotData = snap.data(); return; }
       const firstDatabaseSync = !dbSyncedOnce;
       const footer = document.getElementById("sync-status-footer");
       if (!snap.exists()) {
@@ -3026,9 +3049,11 @@
       if (footer) footer.textContent = "Ligado à base online (system-omr)";
 
       checkIncomingBalloonsAndBadges();
+      checkBirthdayAnnouncements();
 
       if (isUserTypingInForm()) {
         refreshLiveWidgetsOnly();
+        if (currentRoute === "chat") refreshChatMessagesOnly();
         return;
       }
       if (!document.getElementById("app-shell")?.classList.contains("hidden")) {
@@ -3054,9 +3079,63 @@
       return state.users[nick.trim().toLowerCase()] || null;
     }
 
+    function calculateMedalBalanceFromHistory(user) {
+      return (user?.history || []).reduce((sum, h) => {
+        if (!h || (h.category !== "gratification" && h.modalityText !== "Gratificação" && h.modalityText !== "Concessão administrativa") || ["Reprovado", "Cancelado", "Apagado", "Em análise"].includes(h.status)) return sum;
+        const match = String(h.obs || "").match(/Medalhas:\s*([+-]?\d+)/i);
+        return sum + (match ? Number(match[1]) : 0);
+      }, 0);
+    }
+    function getMedalBalance(user) {
+      if (!user) return 0;
+      if (Number.isFinite(Number(user.medalsBalance))) return Number(user.medalsBalance);
+      return calculateMedalBalanceFromHistory(user);
+    }
+    function getWeeklyShiftSeconds(user, now = new Date()) {
+      const monday = getMondayKey(now);
+      const [y,m,d] = monday.split("-").map(Number);
+      const start = new Date(y,m-1,d); start.setHours(0,0,0,0);
+      const end = new Date(start); end.setDate(end.getDate()+7);
+      return (user?.shiftLogs || []).reduce((sum, log) => {
+        const match = String(log.dateBR || "").match(/(\d{2})\/(\d{2})\/(\d{4})/);
+        if (!match) return sum;
+        const date = new Date(Number(match[3]),Number(match[2])-1,Number(match[1]));
+        return date >= start && date < end ? sum + Math.max(0,Number(log.totalSeconds)||0) : sum;
+      }, 0);
+    }
+
     function getCurrentUser() {
       const user = getUser(currentUserNick);
       return user && soldierPreviewMode ? { ...user, rank: "Soldado", isAdmin: false } : user;
+    }
+
+    function birthdayParts(value) {
+      const raw=String(value||"");
+      let m=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if(m)return {month:Number(m[2]),day:Number(m[3])};
+      m=raw.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      return m?{month:Number(m[2]),day:Number(m[1])}:null;
+    }
+    function isBirthdayToday(user, date=new Date()) { const b=birthdayParts(user?.birthday); return !!b&&b.month===date.getMonth()+1&&b.day===date.getDate(); }
+    let birthdayCheckBusy=false;
+    async function checkBirthdayAnnouncements() {
+      if(!dbSyncedOnce||birthdayCheckBusy)return;
+      const today=new Date(), year=today.getFullYear(), due=Object.values(state.users||{}).filter(u=>isBirthdayToday(u,today));
+      const pending=due.filter(u=>!(state.birthdayBroadcasts||[]).includes(`${year}:${u.nick.toLowerCase()}`));
+      if(!pending.length)return;
+      birthdayCheckBusy=true;
+      try {
+        await runTransaction(db,async transaction=>{
+          const snap=await transaction.get(STATE_DOC);if(!snap.exists())return;
+          const latest=snap.data();latest.birthdayBroadcasts=Array.isArray(latest.birthdayBroadcasts)?latest.birthdayBroadcasts:[];
+          for(const birthdayUser of pending){const key=`${year}:${birthdayUser.nick.toLowerCase()}`;if(latest.birthdayBroadcasts.includes(key))continue;
+            Object.values(latest.users||{}).forEach(recipient=>{recipient.notifications=Array.isArray(recipient.notifications)?recipient.notifications:[];recipient.notifications.unshift({id:`birthday-${year}-${birthdayUser.nick.toLowerCase()}-${recipient.nick.toLowerCase()}`,title:"Aniversário",text:`Hoje é o aniversário de ${birthdayUser.nick}!`,date:formatDateTime(),read:false,linkNick:birthdayUser.nick});if(recipient.notifications.length>60)recipient.notifications.length=60;});
+            latest.birthdayBroadcasts.push(key);
+          }
+          transaction.set(STATE_DOC,latest);
+        });
+        const fresh=await getDoc(STATE_DOC);if(fresh.exists()){normalizeState(fresh.data());if(currentRoute==="home")renderCurrentView();updateTopBadgesOnly();}
+      }catch(err){console.warn("Falha ao publicar avisos de aniversário:",err);}finally{birthdayCheckBusy=false;}
     }
 
     function pushUserNotification(targetNick, title, text) {
@@ -3285,6 +3364,7 @@
     setInterval(() => {
       if (getCurrentUser()) checkMyHabboOnlineStatus();
     }, 30000);
+    setInterval(() => { if(getCurrentUser()) checkBirthdayAnnouncements(); }, 6*60*60*1000);
 
     setInterval(() => {
       checkExpiredMilitaryLicenses();
@@ -3613,13 +3693,14 @@
           </div>
         </div>
         ${list.length ? list.map(n => `
-          <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-left:3px solid var(--red-primary);border-radius:8px;padding:8px 10px;margin-bottom:6px;">
-            <div style="font-size:0.78rem;font-weight:800;">${escapeHtml(n.text)}</div>
-            <div style="font-size:0.66rem;color:var(--text-muted);margin-top:3px;">${escapeHtml(n.date || "")}</div>
-          </div>
+          <button type="button" class="omr-notification-item" onclick="openNotificationTarget('${String(n.linkNick||"").replace(/'/g,"\'")}')">
+            <strong>${escapeHtml(n.text)}</strong><small>${escapeHtml(n.date || "")}</small>${n.linkNick?`<span>Ver perfil →</span>`:""}
+          </button>
         `).join("") : `<div style="font-size:0.78rem;color:var(--text-muted);text-align:center;padding:12px 0;">Nenhuma notificação recebida.</div>`}
       `;
     }
+
+    window.openNotificationTarget=async function(nick){if(!nick)return;const u=getCurrentUser();const note=(u?.notifications||[]).find(n=>n.linkNick&&n.linkNick.toLowerCase()===nick.toLowerCase());if(note)note.read=true;await saveState();toggleNotificationsPopover(false);openUserProfile(nick);};
 
     window.clearMyNotifications = async function() {
       const u = getCurrentUser();
@@ -4094,11 +4175,12 @@
     }
 
     let omrHomeBannerAnimation = null;
+    let omrHomeBannerPhaseMs = 0;
     let omrHomeBannerClickAnimation = null;
     let omrHomeBannerResizeHandler = null;
     let omrHomeBannerResumeTimer = null;
     function stopHomeBannerRotation() {
-      if (omrHomeBannerAnimation) { omrHomeBannerAnimation.cancel(); omrHomeBannerAnimation = null; }
+      if (omrHomeBannerAnimation) { omrHomeBannerPhaseMs = Number(omrHomeBannerAnimation.currentTime || omrHomeBannerPhaseMs || 0); omrHomeBannerAnimation.cancel(); omrHomeBannerAnimation = null; }
       if (omrHomeBannerClickAnimation) { omrHomeBannerClickAnimation.cancel(); omrHomeBannerClickAnimation = null; }
       if (omrHomeBannerResumeTimer) { clearTimeout(omrHomeBannerResumeTimer); omrHomeBannerResumeTimer = null; }
       if (omrHomeBannerResizeHandler) { window.removeEventListener("resize", omrHomeBannerResizeHandler); omrHomeBannerResizeHandler = null; }
@@ -4106,6 +4188,7 @@
       if (track) track.style.transform = "";
     }
     function startHomeBannerRotation() {
+      if (omrHomeBannerAnimation && document.getElementById("home-banner-track")) return;
       stopHomeBannerRotation();
       const track = document.getElementById("home-banner-track");
       const windowEl = track?.parentElement;
@@ -4115,7 +4198,7 @@
       const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const launch = () => {
         if (!document.getElementById("home-banner-track")) return;
-        if (omrHomeBannerAnimation) omrHomeBannerAnimation.cancel();
+        if (omrHomeBannerAnimation) { omrHomeBannerPhaseMs = Number(omrHomeBannerAnimation.currentTime || omrHomeBannerPhaseMs || 0); omrHomeBannerAnimation.cancel(); }
         const first = slides[0].getBoundingClientRect();
         const second = slides[1].getBoundingClientRect();
         const viewport = windowEl.getBoundingClientRect();
@@ -4124,12 +4207,12 @@
         const step = slideWidth + gap;
         const initial = -step + (viewport.width - slideWidth) / 2;
         const distance = step * 3;
-        track.style.transform = `translate3d(${initial}px,0,0)`;
-        if (reducedMotion || typeof track.animate !== "function") return;
+        if (reducedMotion || typeof track.animate !== "function") { track.style.transform = `translate3d(${initial}px,0,0)`; return; }
         omrHomeBannerAnimation = track.animate(
           [{ transform: `translate3d(${initial}px,0,0)` }, { transform: `translate3d(${initial-distance}px,0,0)` }],
           { duration: 48000, iterations: Infinity, easing: "linear" }
         );
+        omrHomeBannerAnimation.currentTime = omrHomeBannerPhaseMs % 48000;
       };
       requestAnimationFrame(launch);
       omrHomeBannerResizeHandler = () => requestAnimationFrame(launch);
@@ -4140,25 +4223,33 @@
       if (!track || !omrHomeBannerAnimation) return;
       if (omrHomeBannerResumeTimer) clearTimeout(omrHomeBannerResumeTimer);
       const slides = Array.from(track.querySelectorAll(".home-banner-slide"));
-      if (slides.length < 2) return;
-      const step = slides[0].getBoundingClientRect().width + Math.max(0, slides[1].getBoundingClientRect().left - slides[0].getBoundingClientRect().right);
+      if (slides.length < 6) return;
+      const first = slides[0].getBoundingClientRect();
+      const second = slides[1].getBoundingClientRect();
+      const viewport = track.parentElement.getBoundingClientRect();
+      const step = first.width + Math.max(0, second.left - first.right);
+      const initial = -step + (viewport.width - first.width) / 2;
       const matrix = new DOMMatrixReadOnly(getComputedStyle(track).transform);
       const fromX = matrix.m41 || 0;
-      const current = Number(omrHomeBannerAnimation.currentTime || 0);
+      const progressed = Math.max(0, (initial - fromX) / step);
+      const nextIndex = Math.floor(progressed + 0.0001) + 1;
+      const targetX = initial - nextIndex * step;
+      const phase = (nextIndex / 3) * 48000;
       omrHomeBannerAnimation.pause();
-      omrHomeBannerAnimation.currentTime = current + 16000;
       if (omrHomeBannerClickAnimation) omrHomeBannerClickAnimation.cancel();
       omrHomeBannerClickAnimation = track.animate(
-        [{ transform: `translate3d(${fromX}px,0,0)` }, { transform: `translate3d(${fromX-step}px,0,0)` }],
+        [{ transform: `translate3d(${fromX}px,0,0)` }, { transform: `translate3d(${targetX}px,0,0)` }],
         { duration: 430, easing: "cubic-bezier(.2,.8,.25,1)", fill: "forwards" }
       );
       omrHomeBannerClickAnimation.onfinish = () => {
+        omrHomeBannerPhaseMs = phase % 48000;
         if (omrHomeBannerClickAnimation) { omrHomeBannerClickAnimation.cancel(); omrHomeBannerClickAnimation = null; }
+        if (omrHomeBannerAnimation) { omrHomeBannerAnimation.currentTime = omrHomeBannerPhaseMs; omrHomeBannerAnimation.play(); }
       };
       omrHomeBannerResumeTimer = setTimeout(() => {
-        if (omrHomeBannerAnimation) omrHomeBannerAnimation.play();
+        if (omrHomeBannerAnimation && omrHomeBannerAnimation.playState === "paused") omrHomeBannerAnimation.play();
         omrHomeBannerResumeTimer = null;
-      }, 4700);
+      }, 900);
     };
 
     function renderCurrentView() {
@@ -4177,6 +4268,7 @@
       let innerHtml = "";
       if (currentRoute === "home") innerHtml = buildHomeHtml(user);
       else if (currentRoute === "profile") innerHtml = buildProfileHtml(user);
+      else if (currentRoute === "profile-settings") innerHtml = buildDedicatedProfileSettingsHtml(user);
       else if (currentRoute === "shift") innerHtml = buildShiftHtml(user);
       else if (currentRoute === "chat") innerHtml = buildChatHtml(user);
       else if (currentRoute === "req-form") innerHtml = `
@@ -4203,6 +4295,8 @@
       else if (currentRoute === "listings") innerHtml = buildListingsHtml();
       else if (currentRoute === "si-panel") innerHtml = buildSIPanelHtml();
       else if (currentRoute === "admin-panel") innerHtml = buildAdminPanelHtml();
+      else if (currentRoute === "shop-emblems") innerHtml = buildShopHtml(user, "emblems");
+      else if (currentRoute === "shop-rewards") innerHtml = buildShopHtml(user, "rewards");
       else if (String(currentRoute).startsWith("custom-panel:")) innerHtml = buildCustomPanelHtml(String(currentRoute).slice(13));
 
       const presenceHtml = (currentRoute === "home" || currentRoute === "chat") ? "" : buildPresenceCardHtml();
@@ -4571,11 +4665,28 @@
       const scrollBox = document.getElementById("chat-messages-scroll");
       if (scrollBox) {
         const wasNearBottom = scrollBox.scrollHeight - scrollBox.scrollTop - scrollBox.clientHeight < 60;
-        scrollBox.innerHTML = buildChatMessagesListHtml(u, activeChatPartnerNick);
-        if (wasNearBottom) scrollBox.scrollTop = scrollBox.scrollHeight;
+        const nextHtml = buildChatMessagesListHtml(u, activeChatPartnerNick);
+        if (scrollBox.innerHTML !== nextHtml) {
+          scrollBox.innerHTML = nextHtml;
+          if (wasNearBottom) scrollBox.scrollTop = scrollBox.scrollHeight;
+        }
       }
       if (activeChatPartnerNick && markChatThreadAsRead(activeChatPartnerNick)) {
-        saveState();
+        const partner = activeChatPartnerNick;
+        const threadId = getChatThreadId(u.nick, partner);
+        const myKey = u.nick.toLowerCase();
+        runTransaction(db, async (transaction) => {
+          const snap = await transaction.get(STATE_DOC);
+          if (!snap.exists()) return;
+          const latest = snap.data();
+          const thread = latest.chats?.[threadId];
+          if (!thread || !Array.isArray(thread.messages)) return;
+          thread.messages.forEach(m => {
+            m.readBy = Array.isArray(m.readBy) ? m.readBy : [];
+            if (String(m.sender || "").toLowerCase() !== myKey && !m.readBy.includes(myKey)) m.readBy.push(myKey);
+          });
+          transaction.set(STATE_DOC, latest);
+        }).catch(err => console.warn("Falha ao marcar conversa como lida:", err));
       }
     }
 
@@ -4770,8 +4881,28 @@
       }
 
       inp.value = "";
-      if (await saveState()) {
+      try {
+        await runTransaction(db, async (transaction) => {
+          const snap = await transaction.get(STATE_DOC);
+          const latest = snap.exists() ? snap.data() : structuredClone(INITIAL_STATE);
+          latest.chats = latest.chats && typeof latest.chats === "object" ? latest.chats : {};
+          const current = latest.chats[tid] || {id:tid,participants:[u.nick,activeChatPartnerNick],messages:[],hiddenFor:[],clearedAt:{},updatedAt:Date.now()};
+          current.messages = Array.isArray(current.messages) ? current.messages : [];
+          const msgId = thread.messages[thread.messages.length-1]?.id;
+          const pendingMsg = thread.messages.find(m => m.id === msgId);
+          if (pendingMsg && !current.messages.some(m => m.id === pendingMsg.id)) current.messages.push(pendingMsg);
+          current.participants = [u.nick,activeChatPartnerNick];
+          current.hiddenFor = [];
+          current.updatedAt = Date.now();
+          latest.chats[tid] = current;
+          latest.chatTyping = latest.chatTyping && typeof latest.chatTyping === "object" ? latest.chatTyping : {};
+          if (latest.chatTyping[tid]) delete latest.chatTyping[tid][u.nick.toLowerCase()];
+          transaction.set(STATE_DOC, latest);
+        });
         refreshChatMessagesOnly();
+      } catch (err) {
+        console.error("Erro ao enviar mensagem:", err);
+        showToast("Não foi possível enviar a mensagem. Tente novamente.", true);
       }
     };
 
@@ -4906,6 +5037,7 @@
             </div>
             <div class="home-masthead-seal"><img src="habbo_avatar.png" alt="Emblema OMR"/></div>
           </section>
+          ${isBirthdayToday(user)?`<section class="omr-home-birthday">🎂 Hoje é seu aniversário, ${escapeHtml(user.nick)}! A OMR deseja a você um dia incrível!</section>`:""}
 
           <section class="home-banner-carousel" aria-label="Destaques institucionais">
             <div class="home-banner-window">
@@ -5071,6 +5203,13 @@
       if (await saveState()) { showToast("Registro removido do histórico militar."); renderCurrentView(); }
     };
 
+    function buildDedicatedProfileSettingsHtml(user) {
+      const target=getUser(user.nick)||user;
+      const tagHtml=isFounderNick(target.nick)?`<div class="omr-settings-section"><h3>TAG do Fundador</h3><p>Somente o próprio Fundador pode alterar esta TAG.</p><input id="cfg-new-tag" class="form-control" maxlength="3" value="${escapeHtml(target.tag||"")}" placeholder="TAG (3 caracteres)"/><button class="btn btn-green" onclick="saveOwnTagFromSettings()">Salvar TAG</button></div>`:`<div class="omr-settings-section"><h3>${target.tag?"Alterar TAG pessoal":"Criar TAG pessoal"}</h3><p>A TAG deve ter três caracteres e ser exclusiva. Confirme sua senha atual para salvar.</p><input id="cfg-new-tag" class="form-control" maxlength="3" value="${escapeHtml(target.tag||"")}" placeholder="Ex.: ABC"/><input id="cfg-tag-confirm-pass" type="password" class="form-control" placeholder="Senha atual"/><button class="btn btn-green" onclick="saveOwnTagFromSettings()">${target.tag?"Atualizar TAG":"Criar TAG"}</button></div>`;
+      return `<section class="omr-profile-settings-page"><header><span>ÁREA PESSOAL · CONTA</span><h1>Configurações do perfil</h1><p>Gerencie sua identificação, segurança e informações exibidas no perfil.</p></header><div class="omr-settings-avatar"><img src="${habboHeadUrl(target.nick)}" alt=""/><div><strong>${escapeHtml(target.nick)}</strong><small>${escapeHtml(target.rank)}</small></div></div>${tagHtml}<div class="omr-settings-section"><h3>Informações do perfil</h3><label>Biografia <small>(até 300 caracteres)</small></label><textarea id="cfg-profile-bio" class="form-textarea" maxlength="300" rows="4" placeholder="Conte um pouco sobre você...">${escapeHtml(target.bio||"")}</textarea><label>Data de aniversário</label><input id="cfg-profile-birthday" type="date" class="form-control" value="${escapeHtml(target.birthday||"")}"/><button class="btn btn-green" onclick="saveOwnProfileDetails()">Salvar informações</button></div><div class="omr-settings-section"><h3>Segurança</h3><label>Nova senha</label><input id="cfg-new-password" type="password" class="form-control" placeholder="Digite a nova senha"/><button class="btn btn-green" onclick="saveOwnPasswordFromSettings()">Atualizar senha</button></div><button class="btn btn-dark" onclick="openMyProfile()">Voltar ao perfil</button></section>`;
+    }
+    window.saveOwnProfileDetails=async function(){const u=getUser(currentUserNick);if(!u)return;const bio=(document.getElementById("cfg-profile-bio")?.value||"").trim().slice(0,300);const birthday=(document.getElementById("cfg-profile-birthday")?.value||"").trim();if(birthday&&!/^\d{4}-\d{2}-\d{2}$/.test(birthday))return showToast("Informe uma data de aniversário válida.",true);u.bio=bio;u.birthday=birthday;if(await saveState()){showToast("Informações do perfil atualizadas!");renderCurrentView();}};
+
     function buildProfileHtml(viewer) {
       const target = getUser(selectedProfileNick) || viewer;
       const isOwn = target.nick.toLowerCase() === viewer.nick.toLowerCase();
@@ -5089,7 +5228,7 @@
 
       const visibleHistory = (target.history || []).filter(h => {
         if (!h || typeof h !== "object") return true;
-        if (["Reprovado", "Cancelado", "Apagado"].includes(h.status)) return false;
+        if (["Reprovado", "Cancelado", "Apagado", "Em análise"].includes(h.status)) return false;
         if (h.reqId) {
           const linkedReq = state.requirements.find(r => r.id === h.reqId);
           if (linkedReq && ["Reprovado", "Cancelado"].includes(linkedReq.status)) return false;
@@ -5097,12 +5236,15 @@
         return true;
       });
 
-      const militaryItems = visibleHistory.filter(h => h.modalityText !== "Gratificação" && h.category !== "class");
+      const militaryItems = visibleHistory.filter(h => h.category !== "gratification" && h.modalityText !== "Gratificação" && h.category !== "class");
       const classItems = visibleHistory.filter(h => h.category === "class" || (typeof h.modalityText === "string" && h.modalityText.includes("Curso")));
-      const gratItems = visibleHistory.filter(h => h.modalityText === "Gratificação");
+      const gratItems = visibleHistory.filter(h => h.category === "gratification" || h.modalityText === "Gratificação");
       const shiftLogs = target.shiftLogs || [];
 
       const regLine = target.lastPromoLine || `${target.nick} ${target.tag ? `[${target.tag}]` : ""} ${formatShortDate()}`;
+      const medalTotal = getMedalBalance(target);
+      const weeklyShift = getWeeklyShiftSeconds(target);
+      const profileStatsHtml = `<div class="omr-profile-metrics"><div class="omr-profile-metric"><span class="omr-profile-metric-icon">✦</span><div><small>MEDALHAS TOTAIS</small><strong>${medalTotal.toLocaleString("pt-BR")}</strong></div></div><div class="omr-profile-metric"><span class="omr-profile-metric-icon">◷</span><div><small>TURNO SEMANAL</small><strong>${formatSecondsDuration(weeklyShift)}</strong></div></div></div>`;
 
       const settingsPanelHtml = (isOwn && showProfileSettings) ? `
         <div style="background:var(--bg-card);border:1px solid var(--border-red);border-radius:12px;padding:13px;margin-top:11px;text-align:left;">
@@ -5167,7 +5309,9 @@
           const m = o.members.find(x => x.nick.toLowerCase() === target.nick.toLowerCase());
           return `<div class="listing-card"><img src="${o.emblem || OMR_LOGO_PATH}" alt="${o.id}" class="emblem-img" /><div style="font-size:0.85rem;">${escapeHtml(o.name)} (${o.id}) — ${escapeHtml(m?.role || "Membro")}</div></div>`;
         }).join("");
-        tabBodyHtml = orgFunctionCards + customFunctionCards || '<p style="color:var(--text-muted);font-size:0.8rem;">Este militar não possui funções ativas de momento.</p>';
+        const acquiredEmblems = getShopPurchases(target.nick,"emblems");
+        const emblemGallery = acquiredEmblems.length ? `<section class="omr-profile-emblems"><div class="omr-profile-emblems-title">✦ EMBLEMAS</div><div class="omr-profile-emblems-grid">${acquiredEmblems.map(item=>`<button type="button" class="omr-profile-emblem ${activeProfileEmblem===item.id?"selected":""}" onclick="toggleProfileEmblem('${String(item.id).replace(/'/g,"\'")}')" title="${escapeHtml(item.name)}"><img src="${escapeHtml(safeShopImagePath(item.image)||"")}" alt="${escapeHtml(item.name)}"/><span>${activeProfileEmblem===item.id?escapeHtml(item.name):""}</span></button>`).join("")}</div></section>` : "";
+        tabBodyHtml = (orgFunctionCards + customFunctionCards + emblemGallery) || '<p style="color:var(--text-muted);font-size:0.8rem;">Este militar não possui funções ou emblemas ativos de momento.</p>';
       } else if (selectedProfileTab === "turnos") {
         tabBodyHtml = shiftLogs.length
           ? shiftLogs.map(log => `
@@ -5196,6 +5340,8 @@
             <div class="profile-circle-frame"><img src="${habboFullUrl(target.nick)}" alt="${escapeHtml(target.nick)}" /></div>
             <div style="font-size:1.06rem;font-weight:900;">${escapeHtml(target.nick)} ${tagBlock}</div>
             <div class="rank-badge-red" style="margin-top:5px;">${escapeHtml(target.rank)}</div>
+            ${target.bio ? `<p class="omr-profile-bio">${escapeHtml(target.bio)}</p>` : ""}
+            ${target.birthday ? `<div class="omr-profile-birthday">🎂 Aniversário: ${escapeHtml(formatDateBR(new Date(`${target.birthday}T12:00:00`)))}</div>` : ""}
 
             <div style="margin-top:9px;background:var(--bg-card);border:1px solid var(--border-subtle);padding:6px 10px;border-radius:8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center;">
               <code style="font-size:0.76rem;">${escapeHtml(regLine)}</code>
@@ -5206,8 +5352,8 @@
               <span class="badge ${statusColors[target.status] || "badge-pending"}">Estado: ${escapeHtml(target.status)}</span>
               ${isTargetFounder ? `<span class="badge badge-approved">${ICONS.shield} Conta Blindada</span>` : ""}
               ${isOwn ? `
-                <button type="button" class="btn btn-dark btn-sm" onclick="toggleProfileSettings()">
-                  ${ICONS.gear} ${showProfileSettings ? "Fechar Configurações" : "Configurações"}
+                <button type="button" class="btn btn-dark btn-sm" onclick="navigate('profile-settings')">
+                  ${ICONS.gear} Configurações
                 </button>
               ` : `
                 <button type="button" class="btn btn-dark btn-sm" onclick="openChatWithNick('${target.nick.replace(/'/g, "\\'")}')">
@@ -5236,6 +5382,8 @@
             ` : ""}
           </div>
 
+          ${profileStatsHtml}
+          ${(() => { const pend=(state.shopPurchases||[]).filter(p=>String(p.userNick||"").toLowerCase()===target.nick.toLowerCase()&&p.kind==="rewards"&&p.status==="Pendente"); const groups=Object.values(pend.reduce((acc,p)=>{const k=p.itemId||p.name;acc[k]=acc[k]||{...p,ids:[],qty:0};acc[k].ids.push(p.id);acc[k].qty++;return acc;},{})); const canRedeem=canManageShop(viewer); return `<section class="omr-pending-rewards"><button type="button" class="omr-pending-rewards-toggle" onclick="togglePendingRewards()"><span>🎁</span><span><strong>Resgates pendentes</strong><small>${pend.length} ${pend.length===1?"resgate aguardando":"resgates aguardando"}</small></span><b>${showPendingRewards?"−":"＋"}</b></button>${showPendingRewards?`<div class="omr-pending-rewards-list">${groups.length?groups.map(g=>`<div class="omr-pending-reward-row"><img src="${escapeHtml(safeShopImagePath(g.image)||"")}" alt=""/><div><strong>${escapeHtml(g.name||"Resgate")}</strong><small>Quantidade: ${g.qty}</small></div>${canRedeem?`<button type="button" onclick="confirmRewardRedemption(${JSON.stringify(g.ids)})">Confirmar resgate</button>`:`<span class="omr-shop-status poor">Pendente</span>`}</div>`).join(""):`<div class="omr-shop-empty compact">Nenhum resgate pendente.</div>`}</div>`:""}</section>`; })()}
           <div class="profile-tabs-strip">
             <button type="button" class="profile-tab-btn ${selectedProfileTab === "historico" ? "active" : ""}" onclick="setProfileTab('historico')">Histórico Militar</button>
             <button type="button" class="profile-tab-btn ${selectedProfileTab === "aulas" ? "active" : ""}" onclick="setProfileTab('aulas')">Aulas e Diplomas</button>
@@ -5263,21 +5411,20 @@
       const u = getUser(currentUserNick);
       if (!u) return;
       const isFounderAccount = isFounderNick(u.nick);
-      if (u.tag && !isFounderAccount) return showToast("A sua TAG já foi criada e não pode ser alterada por você (somente o SI).", true);
-
+      const hadTag = !!u.tag;
       const rawTag = (document.getElementById("cfg-new-tag")?.value || "").trim().toUpperCase();
       const confirmPass = document.getElementById("cfg-tag-confirm-pass")?.value || "";
       if (rawTag.length !== 3) return showToast("A TAG deve ter exatamente 3 caracteres.", true);
       if (Object.values(state.users).some(other => other.tag && other.tag.toUpperCase() === rawTag && other.nick.toLowerCase() !== u.nick.toLowerCase())) {
         return showToast(`A TAG [${rawTag}] já está em uso por outro militar.`, true);
       }
-      if (!isFounderAccount && u.password && u.password !== confirmPass) return showToast("Senha incorreta! Confirme sua senha atual para criar a TAG.", true);
-      if (!isFounderAccount && !confirmPass) return showToast("Digite sua senha atual para confirmar a criação da TAG.", true);
-      if (!(await systemConfirm(`${isFounderAccount ? "Alterar" : "Criar"} a TAG para [${rawTag}]?`, isFounderAccount ? "Alterar TAG do Fundador" : "Criar TAG"))) return;
+      if (!isFounderAccount && u.password && u.password !== confirmPass) return showToast("Senha incorreta! Confirme sua senha atual para alterar a TAG.", true);
+      if (!isFounderAccount && !confirmPass) return showToast("Digite sua senha atual para confirmar a alteração da TAG.", true);
+      if (!(await systemConfirm(`${u.tag ? "Alterar" : "Criar"} a TAG para [${rawTag}]?`, u.tag ? "Alterar TAG" : "Criar TAG"))) return;
 
       u.tag = rawTag;
       if (await saveState()) {
-        showToast(`TAG [${rawTag}] ${isFounderAccount ? "atualizada" : "criada"} com sucesso!`);
+        showToast(`TAG [${rawTag}] ${hadTag ? "atualizada" : "criada"} com sucesso!`);
         renderCurrentView();
       }
     };
@@ -5408,6 +5555,8 @@
                   <div style="font-size:0.82rem;line-height:1.65;color:var(--text-main);display:flex;flex-direction:column;gap:7px;">
                     <div class="hist-meta-line"><strong>Requerente:</strong> ${escapeHtml(r.author || "—")} <span style="color:var(--red-bright);font-weight:800;">[${escapeHtml(r.tagUsed || "OMR")}]</span></div><div class="hist-meta-line"><strong>Requerido:</strong> ${escapeHtml(r.targetNick || "—")}</div><div class="hist-meta-line"><strong>Data:</strong> ${escapeHtml(r.date || "Data não informada")}</div>
                     ${r.newRank ? `<div><strong>Nova Patente:</strong> ${escapeHtml(r.newRank)}</div>` : ""}
+                    ${r.type === "Venda" && r.saleValue ? `<div><strong>Valor:</strong> ${escapeHtml(r.saleValue)}</div>` : ""}
+                    ${r.type === "Demissão" ? `<div><strong>Modalidade:</strong> ${escapeHtml(r.dismissalKind || "Honroso")}</div>` : ""}
                     ${r.type === "Gratificação" ? `<div><strong>Medalhas:</strong> ${Number(r.medals) > 0 ? "+" : ""}${escapeHtml(r.medals)}</div>` : ""}
                     ${r.endDate ? `<div><strong>Término da Licença:</strong> ${escapeHtml(r.endDate)}</div>` : ""}
                     ${r.permissor ? `<div><strong>Permissor:</strong> ${escapeHtml(r.permissor)}</div>` : ""}
@@ -5478,6 +5627,7 @@
         rank:targetUser?.rank ?? null,
         status:targetUser?.status ?? null,
         lastPromoLine:targetUser?.lastPromoLine ?? null,
+        medalsBalance:targetUser?.medalsBalance ?? null,
         isAdmin:targetUser?.isAdmin ?? false,
         activeLicenseReqId:targetUser?.activeLicenseReqId ?? null,
         licenseEndDate:targetUser?.licenseEndDate ?? null,
@@ -5491,6 +5641,7 @@
       if (!snap.userExisted) { if(target) delete state.users[key]; }
       else if(target) {
         target.rank=snap.rank; target.status=snap.status; target.lastPromoLine=snap.lastPromoLine; target.isAdmin=snap.isAdmin;
+        if(snap.medalsBalance==null) delete target.medalsBalance; else target.medalsBalance=snap.medalsBalance;
         if(snap.activeLicenseReqId==null)delete target.activeLicenseReqId;else target.activeLicenseReqId=snap.activeLicenseReqId;
         if(snap.licenseEndDate==null)delete target.licenseEndDate;else target.licenseEndDate=snap.licenseEndDate;
         if(snap.licensePreviousStatus==null)delete target.licensePreviousStatus;else target.licensePreviousStatus=snap.licensePreviousStatus;
@@ -5657,6 +5808,8 @@
             </div>
           ` : ""}
           ${showProofs ? `<div class="form-group"><label class="form-label">Provas (link de print/vídeo)</label><input id="req-proofs" class="form-control" placeholder="https://..." /></div>` : ""}
+          ${type === "Demissão" ? `<div class="form-group"><label class="form-label">Modalidade</label><div class="omr-radio-row"><label><input type="radio" name="req-dismissal-kind" value="Honroso" checked> <span>Honroso</span></label><label><input type="radio" name="req-dismissal-kind" value="Desonroso"> <span>Desonroso</span></label></div></div>` : ""}
+          ${type === "Venda" ? `<div class="form-group"><label class="form-label">Valor (opcional)</label><input id="req-sale-value" class="form-control" placeholder="Ex.: 25c, 500 moedas..." /></div>` : ""}
           ${showPermissor ? `<div class="form-group"><label class="form-label">Permissor (opcional)</label><input id="req-permissor" class="form-control" placeholder="Nick de quem autorizou (opcional)" /></div>` : ""}
           <div class="form-group"><label class="form-label">Observações</label><textarea id="req-obs" class="form-textarea" rows="3"></textarea></div>
           <button type="button" class="btn btn-red" style="width:100%;padding:10px;" onclick="submitRequirement('${type}')">Publicar Requerimento para Análise</button>
@@ -5782,6 +5935,8 @@
         medals: 0,
         endDate: "",
         proofs,
+        saleValue: type === "Venda" ? (document.getElementById("req-sale-value")?.value || "").trim() : "",
+        dismissalKind: type === "Demissão" ? (document.querySelector('input[name="req-dismissal-kind"]:checked')?.value || "Honroso") : "",
         permissor,
         obs,
         date: formatDateTime(),
@@ -5819,6 +5974,8 @@
             <div><strong>Requerido:</strong> ${escapeHtml(r.targetNick || "—")}${targetUser ? ` (${escapeHtml(targetUser.rank)})` : ""}</div>
             <div><strong>Data:</strong> ${escapeHtml(r.date)}</div>
             ${r.newRank ? `<div><strong>Nova Patente:</strong> ${escapeHtml(r.newRank)}</div>` : ""}
+            ${r.type === "Venda" && r.saleValue ? `<div><strong>Valor:</strong> ${escapeHtml(r.saleValue)}</div>` : ""}
+            ${r.type === "Demissão" ? `<div><strong>Modalidade:</strong> ${escapeHtml(r.dismissalKind || "Honroso")}</div>` : ""}
             ${r.type === "Gratificação" ? `<div><strong>Medalhas:</strong> ${Number(r.medals) > 0 ? "+" : ""}${escapeHtml(r.medals)}</div>` : ""}
             ${r.endDate ? `<div><strong>Término da Licença:</strong> ${escapeHtml(r.endDate)}</div>` : ""}
             ${r.permissor ? `<div><strong>Permissor:</strong> ${escapeHtml(r.permissor)}</div>` : ""}
@@ -5948,6 +6105,7 @@
         if(oldStatus==="Aprovado"&&decision==="Reprovado") {
           if(req.appliedBefore) rollbackRequirementEffects(req);
           else if(req.type==="Licença") restoreLicenseStatus(req,getUser(req.targetNick));
+          else if(req.type==="Gratificação") { const legacyTarget=getUser(req.targetNick); if(legacyTarget) legacyTarget.medalsBalance=getMedalBalance(legacyTarget)-Number(req.medals||0); }
           removeRequirementHistory(req.id);
         }
         if(oldStatus!=="Aprovado"&&decision==="Aprovado") {
@@ -6024,7 +6182,8 @@
         const signatureTag = req.type === "Rebaixamento" ? `[R/${actorTag}]` : `[${actorTag}]`;
         const promoSignature = `${targetUser.nick} ${signatureTag} ${shortDate}`.replace(/\s+/g, " ").trim();
         // A linha copiável identifica quem executou a movimentação, não a TAG pessoal do militar requerido.
-        targetUser.lastPromoLine = promoSignature;
+        const changesMilitaryRecord = ["Promoção", "Rebaixamento", "Demissão", "Exoneração", "Contrato", "Venda"].includes(req.type);
+        if (changesMilitaryRecord) targetUser.lastPromoLine = promoSignature;
 
         const isPositive = POSITIVE_REQ_TYPES.has(req.type) || (req.type === "Gratificação" && Number(req.medals || 0) >= 0);
 
@@ -6075,7 +6234,7 @@
             reqId: req.id,
             author: req.author,
             category: "military",
-            modalityText: "Demissão",
+            modalityText: `Demissão ${req.dismissalKind || "Honroso"}`,
             isPositive: false,
             obs: `Observações: ${req.obs || "Sem observações"}\n${promoSignature}`,
             date: formatDateTime(),
@@ -6109,6 +6268,7 @@
           });
         } else if (req.type === "Gratificação") {
           const mVal = Number(req.medals || 0);
+          targetUser.medalsBalance = getMedalBalance(targetUser) + mVal;
           targetUser.history.unshift({
             reqId: req.id,
             author: req.author,
@@ -7620,6 +7780,72 @@
     window.adminEditCustomFunction = async function(id){const cfg=getSystemCustomization(),x=cfg.customFunctions.find(y=>y.id===id);if(!x)return;const name=prompt("Nome da função:",x.name);if(name===null)return;const rank=prompt("Cargo / patente vinculada:",x.rank||"");if(rank===null)return;const icon=prompt("URL do emblema:",x.iconUrl||"");if(icon===null)return;Object.assign(x,{name:name.trim()||x.name,rank:rank.trim(),iconUrl:icon.trim()});if(await persistSystemCustomization())showToast("Função atualizada.");};
     window.adminEditCustomModality = async function(id){const cfg=getSystemCustomization(),x=cfg.customRequirementModalities.find(y=>y.id===id);if(!x)return;const name=prompt("Nome da modalidade:",x.name);if(name===null)return;const icon=prompt("URL do ícone:",x.iconUrl||"");if(icon===null)return;Object.assign(x,{name:name.trim()||x.name,iconUrl:icon.trim()});if(await persistSystemCustomization())showToast("Modalidade atualizada.");};
 
+    window.adminGrantMedals = async function() {
+      const actor=getCurrentUser();
+      if(!actor || (!actor.isAdmin && !isFounderNick(actor.nick) && !isHighAuthority(actor.nick))) return showToast("Sem permissão para conceder medalhas.",true);
+      const nick=(document.getElementById("admin-medal-nick")?.value||"").trim();
+      const amount=Number(document.getElementById("admin-medal-amount")?.value);
+      const note=(document.getElementById("admin-medal-note")?.value||"").trim();
+      const target=getUser(nick);
+      if(!target) return showToast("Militar não encontrado.",true);
+      if(!Number.isInteger(amount)||amount<=0) return showToast("Informe uma quantidade inteira maior que zero.",true);
+      target.medalsBalance=getMedalBalance(target)+amount;
+      target.history=Array.isArray(target.history)?target.history:[];
+      target.history.unshift({author:actor.nick,category:"gratification",modalityText:"Concessão administrativa",isPositive:true,obs:`Medalhas: +${amount}\nObservações: ${note||"Concessão pelo Painel do Admin"}`,date:formatDateTime(),status:"Aprovado"});
+      if(await saveState()){showToast(`${amount.toLocaleString("pt-BR")} medalhas concedidas a ${target.nick}.`);renderCurrentView();}
+    };
+
+    // ==================== LOJA DE MEDALHAS ====================
+    function canManageShop(user=getCurrentUser()) {
+      return !!user && (isFounderNick(user.nick) || !!user.isAdmin || isHighAuthority(user.nick));
+    }
+    function safeShopImagePath(value) {
+      const raw=String(value||"").trim();
+      if(!raw || raw.includes("..") || raw.startsWith("/") || !/^[\w .()\-/]+\.(png|jpe?g|gif|webp)$/i.test(raw)) return "";
+      return raw;
+    }
+    function getShopCatalog(kind) {
+      state.shopCatalog=state.shopCatalog||{emblems:[],rewards:[]};
+      state.shopCatalog[kind]=Array.isArray(state.shopCatalog[kind])?state.shopCatalog[kind]:[];
+      return state.shopCatalog[kind];
+    }
+    function getShopPurchases(nick=currentUserNick, kind="") {
+      return (state.shopPurchases||[]).filter(p=>String(p.userNick||"").toLowerCase()===String(nick||"").toLowerCase()&&(!kind||p.kind===kind));
+    }
+    function buildShopHtml(user,kind) {
+      const isEmblem=kind==="emblems", title=isEmblem?"Emblemas":"Resgates", icon=isEmblem?"✦":"🎁";
+      const catalog=getShopCatalog(kind), balance=getMedalBalance(user), canManage=canManageShop(user);
+      const purchases=getShopPurchases(user.nick,kind);
+      return `<section class="omr-shop-page">
+        <header class="omr-shop-hero"><div class="omr-shop-hero-icon">${icon}</div><div><span>LOJA INSTITUCIONAL · OMR</span><h1>${title}</h1><p>${isEmblem?"Adquira emblemas exclusivos e personalize sua identidade militar.":"Troque suas medalhas por recompensas e acompanhe seus resgates."}</p></div><div class="omr-shop-balance"><small>SEU SALDO</small><strong>✦ ${balance.toLocaleString("pt-BR")}</strong><span>medalhas</span></div></header>
+        <div class="omr-shop-tabs"><button type="button" class="${isEmblem?"active":""}" onclick="navigate('shop-emblems')">✦ Emblemas</button><button type="button" class="${!isEmblem?"active":""}" onclick="navigate('shop-rewards')">🎁 Resgates</button></div>
+        ${canManage?`<section class="omr-shop-admin"><button type="button" class="omr-shop-add-toggle" onclick="toggleShopAddForm()">＋ Adicionar itens</button><div id="omr-shop-add-form" class="omr-shop-add-form ${shopAddFormOpen?"open":""}"><label>Item <small>(nome do arquivo/imagem no GitHub)</small></label><input id="shop-item-image" class="form-control" placeholder="Ex.: medalha-ouro.png"/><label>Nome de exibição</label><input id="shop-item-name" class="form-control" placeholder="Ex.: Medalha de Honra"/><label>Preço em medalhas</label><input id="shop-item-price" class="form-control" type="number" min="0" step="1" placeholder="1800"/><button type="button" class="btn btn-green" onclick="adminAddShopItem('${kind}')">Adicionar ao catálogo</button></div></section>`:""}
+        <div class="omr-shop-catalog-head"><div><span>CATÁLOGO</span><h2>${title} disponíveis</h2></div><small>${catalog.length} ${catalog.length===1?"item":"itens"}</small></div>
+        <div class="omr-shop-grid">${catalog.length?catalog.map(item=>{
+          const owned=isEmblem&&purchases.some(p=>p.itemId===item.id);
+          const affordable=balance>=Number(item.price||0);
+          const sold=!!item.soldOut;
+          const img=safeShopImagePath(item.image);
+          const action=owned?`<span class="omr-shop-status owned">Já adquirido</span>`:sold?`<span class="omr-shop-status sold">Esgotado</span>`:affordable?`<button class="omr-shop-buy" onclick="buyShopItem('${kind}','${String(item.id).replace(/'/g,"\\'")}')">COMPRAR</button>`:`<span class="omr-shop-status poor">Medalhas Insuficientes</span>`;
+          return `<article class="omr-shop-item"><div class="omr-shop-item-art">${img?`<img src="${escapeHtml(img)}" alt="${escapeHtml(item.name)}" loading="lazy"/>`:`<span>✦</span>`}</div><div class="omr-shop-item-name">${escapeHtml(item.name||"Item")}</div><div class="omr-shop-price">✦ ${Number(item.price||0).toLocaleString("pt-BR")} <small>medalhas</small></div>${action}${canManage?`<div class="omr-shop-item-admin"><button type="button" onclick="adminEditShopItem('${kind}','${String(item.id).replace(/'/g,"\\'")}')">Editar</button><button type="button" onclick="adminToggleShopSold('${kind}','${String(item.id).replace(/'/g,"\\'")}')">${sold?"Repor":"Esgotado"}</button><button type="button" onclick="adminDeleteShopItem('${kind}','${String(item.id).replace(/'/g,"\\'")}')">Apagar</button></div>`:""}</article>`;
+        }).join(""):`<div class="omr-shop-empty"><span>✧</span><strong>Nenhum item cadastrado ainda</strong><small>Os novos itens aparecerão aqui quando forem adicionados ao catálogo.</small></div>`}</div>
+        <div class="omr-shop-footnote">As imagens são carregadas pelos nomes dos arquivos publicados junto ao index.html no GitHub Pages.</div>
+      </section>`;
+    }
+    let shopAddFormOpen=false;
+    window.toggleShopAddForm=function(){shopAddFormOpen=!shopAddFormOpen;document.getElementById("omr-shop-add-form")?.classList.toggle("open",shopAddFormOpen);};
+    window.adminAddShopItem=async function(kind){const actor=getCurrentUser();if(!canManageShop(actor))return showToast("Somente a administração pode editar o catálogo.",true);const image=safeShopImagePath(document.getElementById("shop-item-image")?.value);const name=(document.getElementById("shop-item-name")?.value||"").trim();const price=Number(document.getElementById("shop-item-price")?.value);if(!image)return showToast("Informe um nome de arquivo de imagem válido (PNG, JPG, GIF ou WEBP).",true);if(!name)return showToast("Informe o nome de exibição.",true);if(!Number.isInteger(price)||price<0)return showToast("Informe um preço inteiro válido.",true);getShopCatalog(kind).push({id:`shop-${Date.now()}-${Math.random().toString(36).slice(2,6)}`,image,name,price,soldOut:false,createdAt:Date.now()});if(await saveState()){shopAddFormOpen=false;showToast("Item adicionado ao catálogo!");renderCurrentView();}};
+    window.adminEditShopItem=async function(kind,id){const actor=getCurrentUser();if(!canManageShop(actor))return showToast("Sem permissão.",true);const item=getShopCatalog(kind).find(x=>String(x.id)===String(id));if(!item)return;const image=prompt("Nome do arquivo da imagem:",item.image||"");if(image===null)return;const name=prompt("Nome de exibição:",item.name||"");if(name===null)return;const price=prompt("Preço em medalhas:",String(item.price||0));if(price===null)return;const safe=safeShopImagePath(image),n=Number(price);if(!safe||!name.trim()||!Number.isInteger(n)||n<0)return showToast("Confira imagem, nome e preço.",true);Object.assign(item,{image:safe,name:name.trim(),price:n});if(await saveState()){showToast("Item atualizado.");renderCurrentView();}};
+    window.adminToggleShopSold=async function(kind,id){if(!canManageShop())return showToast("Sem permissão.",true);const item=getShopCatalog(kind).find(x=>String(x.id)===String(id));if(!item)return;item.soldOut=!item.soldOut;if(await saveState()){showToast(item.soldOut?"Item marcado como esgotado.":"Item disponível novamente.");renderCurrentView();}};
+    window.adminDeleteShopItem=async function(kind,id){if(!canManageShop())return showToast("Sem permissão.",true);if(!(await systemConfirm("Apagar este item do catálogo? Compras anteriores serão preservadas.","Apagar item","Apagar",true)))return;state.shopCatalog[kind]=getShopCatalog(kind).filter(x=>String(x.id)!==String(id));if(await saveState()){showToast("Item removido do catálogo.");renderCurrentView();}};
+    window.buyShopItem=async function(kind,id){const actor=getCurrentUser();if(!actor)return;const item=getShopCatalog(kind).find(x=>String(x.id)===String(id));if(!item||item.soldOut)return showToast("Este item não está disponível.",true);const key=actor.nick.toLowerCase();const currentPurchases=getShopPurchases(actor.nick,kind);if(kind==="emblems"&&currentPurchases.some(p=>p.itemId===item.id))return showToast("Você já adquiriu este emblema.",true);if(getMedalBalance(actor)<Number(item.price||0))return showToast("Você não possui medalhas suficientes.",true);if(!(await systemConfirm(`Comprar ${item.name} por ${Number(item.price||0).toLocaleString("pt-BR")} medalhas?`,"Confirmar compra","Comprar")))return;
+      try{await runTransaction(db,async transaction=>{const snap=await transaction.get(STATE_DOC);if(!snap.exists())throw new Error("Base não encontrada");const latest=snap.data();const user=latest.users?.[key];if(!user)throw new Error("Militar não encontrado");latest.shopPurchases=Array.isArray(latest.shopPurchases)?latest.shopPurchases:[];latest.shopCatalog=latest.shopCatalog||{emblems:[],rewards:[]};const freshItem=(latest.shopCatalog[kind]||[]).find(x=>String(x.id)===String(id));if(!freshItem||freshItem.soldOut)throw new Error("Item indisponível");if(kind==="emblems"&&latest.shopPurchases.some(p=>p.kind===kind&&p.itemId===id&&String(p.userNick||"").toLowerCase()===key))throw new Error("Emblema já adquirido");const balance=Number.isFinite(Number(user.medalsBalance))?Number(user.medalsBalance):calculateMedalBalanceFromHistory(user);if(balance<Number(freshItem.price||0))throw new Error("Medalhas insuficientes");user.medalsBalance=balance-Number(freshItem.price||0);latest.shopPurchases.push({id:`buy-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,userNick:user.nick,kind,itemId:id,image:freshItem.image,name:freshItem.name,price:Number(freshItem.price||0),purchasedAt:formatDateTime(),status:kind==="rewards"?"Pendente":"Adquirido"});transaction.set(STATE_DOC,latest);});
+        const fresh=await getDoc(STATE_DOC);if(fresh.exists())normalizeState(fresh.data());showToast(kind==="emblems"?"Emblema adquirido! Ele já está disponível no seu perfil.":"Compra realizada! Seu resgate foi enviado ao Alto Comando Supremo.");renderCurrentView();
+      }catch(err){console.error("Erro na compra:",err);showToast(err.message||"Não foi possível concluir a compra.",true);}};
+    window.confirmRewardRedemption=async function(purchaseIds){const actor=getCurrentUser();if(!canManageShop(actor))return showToast("Somente o Alto Comando Supremo ou a administração pode confirmar resgates.",true);const ids=Array.isArray(purchaseIds)?purchaseIds:[purchaseIds];state.shopPurchases=(state.shopPurchases||[]).map(p=>ids.includes(p.id)&&p.status==="Pendente"?{...p,status:"Resgatado",redeemedBy:actor.nick,redeemedAt:formatDateTime()}:p);if(await saveState()){showToast("Resgate confirmado.");renderCurrentView();}};
+    window.togglePendingRewards= function(){showPendingRewards=!showPendingRewards;renderCurrentView();};
+    window.toggleProfileEmblem=function(id){activeProfileEmblem=activeProfileEmblem===id?"":id;renderCurrentView();};
+
     // ==================== PAINEL DO ADMIN ====================
     function buildAdminPanelHtml() {
       const courseCatalog = getCourseCatalogList();
@@ -7711,6 +7937,11 @@
           </div>
 
           ${buildSystemCustomizationHtml()}
+
+          <section class="omr-admin-medal-grant">
+            <div class="omr-admin-medal-title"><span>✦</span><div><strong>Conceder medalhas</strong><small>Crédito administrativo direto para qualquer militar.</small></div></div>
+            <div class="omr-admin-medal-form"><input id="admin-medal-nick" class="form-control" placeholder="Nick do militar"/><input id="admin-medal-amount" class="form-control" type="number" min="1" step="1" placeholder="Quantidade"/><input id="admin-medal-note" class="form-control" placeholder="Motivo (opcional)"/><button type="button" class="btn btn-green" onclick="adminGrantMedals()">Conceder</button></div>
+          </section>
 
           <div style="font-size:0.74rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;">Hierarquia Oficial</div>
           ${state.ranks.map((r, i) => `
@@ -8465,6 +8696,39 @@ body.light-theme .topbar{background:rgba(255,255,255,.93)!important;border-botto
     .home-banner-slide:nth-child(2) img,.home-banner-slide:nth-child(5) img{object-position:center 70%!important}
   }
 </style>
+
+<style id="omr-dec14-profile-metrics-and-forms">
+.omr-profile-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0 16px}
+.omr-profile-metric{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border:1px solid var(--border-subtle);border-radius:15px;background:linear-gradient(135deg,var(--bg-card),var(--bg-elevated));box-shadow:var(--shadow-card)}
+.omr-profile-metric-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:rgba(28,158,133,.13);color:#42c6aa;font-size:1.3rem}
+.omr-profile-metric small{display:block;font-size:.62rem;font-weight:900;letter-spacing:.1em;color:var(--text-muted)}
+.omr-profile-metric strong{display:block;margin-top:4px;font-size:1.05rem;color:var(--text-main);overflow-wrap:anywhere}
+.omr-radio-row{display:flex;gap:10px;flex-wrap:wrap}.omr-radio-row label{display:flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-elevated);font-weight:750;cursor:pointer}.omr-radio-row input{accent-color:var(--red-bright)}
+.omr-admin-medal-grant{margin:14px 0;padding:15px;border:1px solid rgba(39,178,151,.3);border-radius:15px;background:linear-gradient(135deg,rgba(25,145,126,.12),var(--bg-elevated))}
+.omr-admin-medal-title{display:flex;align-items:center;gap:11px;margin-bottom:12px}.omr-admin-medal-title>span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(39,178,151,.16);color:#45c7aa;font-size:1.35rem}.omr-admin-medal-title strong,.omr-admin-medal-title small{display:block}.omr-admin-medal-title small{margin-top:3px;color:var(--text-muted);font-size:.72rem}.omr-admin-medal-form{display:grid;grid-template-columns:1.2fr .7fr 1.2fr auto;gap:8px;align-items:center}
+@media(max-width:620px){.omr-profile-metrics{gap:7px}.omr-profile-metric{padding:10px;gap:8px}.omr-profile-metric-icon{width:34px;height:34px;flex-basis:34px}.omr-profile-metric small{font-size:.52rem}.omr-profile-metric strong{font-size:.84rem}.omr-admin-medal-form{grid-template-columns:1fr 1fr}.omr-admin-medal-form input:first-child,.omr-admin-medal-form input:nth-child(3){grid-column:1/-1}.omr-admin-medal-form button{grid-column:1/-1}}
+</style>
+
+
+<style id="omr-dec14-chat-polish">
+.chat-layout{display:grid!important;grid-template-columns:minmax(190px,.72fr) minmax(0,1.8fr)!important;gap:13px!important;align-items:stretch!important}
+.chat-sidebar,.chat-main-box{min-width:0!important;border:1px solid var(--border-subtle)!important;border-radius:17px!important;background:linear-gradient(155deg,var(--bg-card),var(--bg-elevated))!important;overflow:hidden!important}
+.chat-sidebar{padding:12px!important}.chat-thread-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:10px!important;margin-top:7px!important;border:1px solid transparent!important;border-radius:12px!important;background:rgba(120,140,160,.07)!important;transition:background .18s,border-color .18s,transform .18s!important}.chat-thread-row:hover,.chat-thread-row.active{background:rgba(36,165,145,.13)!important;border-color:rgba(48,184,159,.28)!important;transform:translateY(-1px)}
+.chat-header-bar{min-height:58px!important;padding:11px 14px!important;border-bottom:1px solid var(--border-subtle)!important;background:rgba(120,140,160,.06)!important}.chat-messages-scroll{min-height:330px!important;max-height:55vh!important;padding:15px!important;gap:10px!important;scroll-behavior:smooth!important}.chat-msg-bubble{max-width:min(82%,520px)!important;padding:11px 13px!important;border-radius:16px!important;box-shadow:0 4px 13px rgba(0,0,0,.09)!important;overflow-wrap:anywhere!important}.chat-msg-mine{border-bottom-right-radius:5px!important;background:linear-gradient(135deg,rgba(24,143,126,.24),rgba(20,95,103,.22))!important;border:1px solid rgba(45,178,153,.24)!important}.chat-msg-theirs{border-bottom-left-radius:5px!important;background:var(--bg-elevated)!important;border:1px solid var(--border-subtle)!important}.typing-dots{display:flex!important;align-items:center!important;gap:5px!important;width:max-content!important;margin:5px 0 2px 5px!important;padding:10px 13px!important;border-radius:16px!important;background:var(--bg-elevated)!important;border:1px solid var(--border-subtle)!important}.typing-dots span{width:6px!important;height:6px!important;border-radius:50%!important;background:#4ec6ad!important;animation:typingBounce 1.05s infinite ease-in-out!important}
+@media(max-width:700px){.chat-layout{grid-template-columns:1fr!important}.chat-sidebar{max-height:190px!important;overflow:auto!important}.chat-messages-scroll{min-height:300px!important;max-height:52vh!important}.chat-msg-bubble{max-width:88%!important}}
+</style>
+
+
+<style id="omr-dec14-shop-design">
+.omr-shop-page{max-width:1200px;margin:0 auto;padding-bottom:24px}.omr-shop-hero{display:flex;align-items:center;gap:18px;padding:clamp(18px,3vw,28px);border:1px solid rgba(67,181,162,.3);border-radius:21px;background:radial-gradient(circle at 85% 20%,rgba(38,167,151,.22),transparent 36%),linear-gradient(135deg,#132b3a,#1b3445 58%,#263f48);color:#f5fbff;box-shadow:0 18px 40px rgba(0,0,0,.16)}.omr-shop-hero-icon{display:grid;place-items:center;width:64px;height:64px;flex:0 0 64px;border-radius:19px;background:rgba(80,207,180,.14);border:1px solid rgba(117,226,201,.25);font-size:2rem;color:#77e0c5}.omr-shop-hero>div:nth-child(2){flex:1;min-width:0}.omr-shop-hero span,.omr-shop-hero small{font-size:.62rem;font-weight:900;letter-spacing:.14em;color:#92d8c9}.omr-shop-hero h1{margin:5px 0;font-size:clamp(1.55rem,4vw,2.1rem);font-weight:950}.omr-shop-hero p{margin:0;color:#c0d0d9;font-size:.84rem;line-height:1.5}.omr-shop-balance{min-width:145px;padding:13px;border:1px solid rgba(255,255,255,.15);border-radius:15px;background:rgba(5,18,28,.3);text-align:center}.omr-shop-balance strong{display:block;margin-top:5px;font-size:1.35rem;color:#f4d67e}.omr-shop-balance span{letter-spacing:.04em;color:#c5d5dc}.omr-shop-tabs{display:flex;gap:8px;margin:15px 0;padding:5px;border:1px solid var(--border-subtle);border-radius:13px;background:var(--bg-card)}.omr-shop-tabs button{flex:1;padding:11px;border:0;border-radius:9px;background:transparent;color:var(--text-muted);font-weight:850;cursor:pointer}.omr-shop-tabs button.active{background:linear-gradient(135deg,rgba(34,160,142,.22),rgba(46,100,119,.2));color:var(--text-main);box-shadow:inset 0 0 0 1px rgba(48,174,153,.28)}.omr-shop-admin{margin:12px 0;padding:13px;border:1px dashed rgba(55,180,153,.4);border-radius:14px;background:var(--bg-card)}.omr-shop-add-toggle{width:100%;padding:11px;border:1px solid rgba(51,180,151,.35);border-radius:10px;background:rgba(39,164,139,.1);color:var(--text-main);font-weight:900;cursor:pointer}.omr-shop-add-form{display:none;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end;padding-top:12px}.omr-shop-add-form.open{display:grid}.omr-shop-add-form label{display:block;font-size:.7rem;font-weight:850;color:var(--text-muted)}.omr-shop-add-form label small{font-weight:500}.omr-shop-add-form input{margin-top:5px}.omr-shop-catalog-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 2px 12px}.omr-shop-catalog-head span{font-size:.59rem;letter-spacing:.14em;font-weight:900;color:#49bca4}.omr-shop-catalog-head h2{margin:4px 0 0;font-size:1.2rem}.omr-shop-catalog-head>small{padding:6px 10px;border:1px solid var(--border-subtle);border-radius:99px;color:var(--text-muted)}.omr-shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:13px}.omr-shop-item{min-width:0;padding:11px;border:1px solid var(--border-subtle);border-radius:16px;background:var(--bg-card);box-shadow:var(--shadow-card);text-align:center;transition:transform .2s,border-color .2s}.omr-shop-item:hover{transform:translateY(-3px);border-color:rgba(50,174,150,.45)}.omr-shop-item-art{display:grid;place-items:center;aspect-ratio:1.55/1;overflow:hidden;border-radius:11px;background:linear-gradient(145deg,#1a2d3d,#263c4b);border:1px solid rgba(150,180,195,.12)}.omr-shop-item-art img{width:100%;height:100%;object-fit:contain;padding:12px}.omr-shop-item-art>span{font-size:2.5rem;color:#75d7bd}.omr-shop-item-name{margin:11px 0 5px;font-weight:900;font-size:.92rem;overflow-wrap:anywhere}.omr-shop-price{margin-bottom:10px;font-size:1.08rem;font-weight:950;color:#e7c96d}.omr-shop-price small{font-size:.65rem;font-weight:750;color:var(--text-muted)}.omr-shop-buy{width:100%;padding:10px;border:0;border-radius:10px;background:linear-gradient(135deg,#1d9b82,#197f7d);color:#fff;font-weight:950;letter-spacing:.08em;cursor:pointer}.omr-shop-status{display:block;padding:9px 6px;border-radius:9px;font-size:.72rem;font-weight:900}.omr-shop-status.owned{background:rgba(43,161,117,.14);color:#56c89e}.omr-shop-status.sold{background:rgba(196,93,93,.14);color:#e58a8a}.omr-shop-status.poor{background:rgba(140,150,165,.12);color:var(--text-muted)}.omr-shop-item-admin{display:flex;gap:5px;margin-top:9px}.omr-shop-item-admin button{flex:1;padding:6px 3px;border:1px solid var(--border-subtle);border-radius:7px;background:transparent;color:var(--text-muted);font-size:.63rem;font-weight:800;cursor:pointer}.omr-shop-empty{grid-column:1/-1;display:grid;justify-items:center;gap:7px;padding:40px 20px;border:1px dashed var(--border-subtle);border-radius:16px;color:var(--text-muted);text-align:center}.omr-shop-empty>span{font-size:2rem;color:#50bda4}.omr-shop-empty strong{color:var(--text-main)}.omr-shop-empty small{max-width:340px;line-height:1.5}.omr-shop-empty.compact{padding:18px}.omr-shop-footnote{margin-top:13px;color:var(--text-muted);font-size:.68rem;text-align:center}.omr-profile-emblems{margin-top:14px;padding:14px;border:1px solid var(--border-subtle);border-radius:14px;background:var(--bg-elevated)}.omr-profile-emblems-title{margin-bottom:12px;font-size:.67rem;letter-spacing:.14em;font-weight:950;color:#50bda4}.omr-profile-emblems-grid{display:flex;flex-wrap:wrap;gap:10px}.omr-profile-emblem{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:72px;min-height:76px;padding:8px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-card);color:var(--text-main);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}.omr-profile-emblem img{width:44px;height:44px;object-fit:contain;transition:transform .2s}.omr-profile-emblem.selected{border-color:#50bda4;box-shadow:0 0 0 2px rgba(80,189,164,.16),0 8px 20px rgba(25,145,125,.15);transform:translateY(-4px)}.omr-profile-emblem.selected img{transform:scale(1.12)}.omr-profile-emblem span{font-size:.68rem;font-weight:850}.omr-pending-rewards{margin:12px 0;border:1px solid var(--border-subtle);border-radius:14px;background:var(--bg-card);overflow:hidden}.omr-pending-rewards-toggle{display:flex;align-items:center;gap:11px;width:100%;padding:13px;border:0;background:transparent;color:var(--text-main);text-align:left;cursor:pointer}.omr-pending-rewards-toggle>span:first-child{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(37,161,140,.13);font-size:1.25rem}.omr-pending-rewards-toggle>span:nth-child(2){flex:1}.omr-pending-rewards-toggle strong,.omr-pending-rewards-toggle small{display:block}.omr-pending-rewards-toggle small{margin-top:3px;color:var(--text-muted);font-size:.7rem}.omr-pending-rewards-toggle b{font-size:1.1rem;color:#50bda4}.omr-pending-rewards-list{padding:0 12px 12px}.omr-pending-reward-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border-subtle)}.omr-pending-reward-row img{width:42px;height:42px;object-fit:contain;border-radius:9px;background:var(--bg-elevated)}.omr-pending-reward-row>div{flex:1;min-width:0}.omr-pending-reward-row strong,.omr-pending-reward-row small{display:block}.omr-pending-reward-row small{color:var(--text-muted);font-size:.68rem;margin-top:3px}.omr-pending-reward-row button{padding:8px 10px;border:0;border-radius:9px;background:#208f78;color:#fff;font-size:.68rem;font-weight:850;cursor:pointer}
+@media(max-width:700px){.omr-shop-hero{align-items:flex-start;gap:11px;padding:15px}.omr-shop-hero-icon{width:45px;height:45px;flex-basis:45px;border-radius:13px;font-size:1.45rem}.omr-shop-hero p{font-size:.72rem}.omr-shop-balance{min-width:94px;padding:9px}.omr-shop-balance strong{font-size:1rem}.omr-shop-balance small,.omr-shop-balance span{font-size:.5rem}.omr-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.omr-shop-item{padding:8px;border-radius:12px}.omr-shop-item-name{font-size:.76rem}.omr-shop-price{font-size:.9rem}.omr-shop-price small{font-size:.55rem}.omr-shop-buy{padding:9px 5px;font-size:.7rem}.omr-shop-item-admin button{font-size:.56rem}.omr-shop-add-form.open{grid-template-columns:1fr 1fr}.omr-shop-add-form label:first-child,.omr-shop-add-form button{grid-column:1/-1}.omr-pending-reward-row{flex-wrap:wrap}.omr-pending-reward-row button{margin-left:52px}}
+</style>
+
+
+<style id="omr-dec14-profile-settings-birthday">
+.omr-profile-bio{max-width:560px;margin:8px auto 4px;color:var(--text-muted);font-size:.78rem;line-height:1.6;overflow-wrap:anywhere}.omr-profile-birthday{margin:7px auto 2px;padding:6px 10px;border:1px solid rgba(225,183,91,.25);border-radius:9px;background:rgba(225,183,91,.08);color:#d6b75f;font-size:.72rem;font-weight:850}.omr-profile-settings-page{max-width:850px;margin:0 auto;padding:clamp(15px,3vw,26px);border:1px solid var(--border-subtle);border-radius:19px;background:var(--bg-card);box-shadow:var(--shadow-card)}.omr-profile-settings-page>header{margin-bottom:16px}.omr-profile-settings-page>header>span{font-size:.6rem;letter-spacing:.15em;font-weight:950;color:#43b89f}.omr-profile-settings-page h1{margin:5px 0;font-size:clamp(1.35rem,4vw,1.9rem)}.omr-profile-settings-page>header p{margin:0;color:var(--text-muted);font-size:.78rem}.omr-settings-avatar{display:flex;align-items:center;gap:12px;margin:14px 0;padding:12px;border:1px solid var(--border-subtle);border-radius:13px;background:var(--bg-elevated)}.omr-settings-avatar img{width:48px;height:48px;border-radius:50%;background:var(--bg-card)}.omr-settings-avatar strong,.omr-settings-avatar small{display:block}.omr-settings-avatar small{margin-top:3px;color:var(--text-muted)}.omr-settings-section{display:grid;gap:9px;margin:12px 0;padding:15px;border:1px solid var(--border-subtle);border-radius:14px;background:var(--bg-elevated)}.omr-settings-section h3{margin:0;font-size:.94rem}.omr-settings-section p{margin:0;color:var(--text-muted);font-size:.72rem;line-height:1.5}.omr-settings-section label{font-size:.74rem;font-weight:850}.omr-settings-section label small{color:var(--text-muted);font-weight:500}.omr-settings-section button{justify-self:start}.omr-home-birthday{margin:12px 0;padding:13px 16px;border:1px solid rgba(224,184,95,.35);border-radius:13px;background:linear-gradient(110deg,rgba(224,184,95,.13),rgba(44,156,134,.09));color:var(--text-main);font-weight:850;font-size:.83rem}.omr-notification-item{display:block;width:100%;margin-bottom:7px;padding:10px;text-align:left;border:1px solid var(--border-subtle);border-left:3px solid #3bb69c;border-radius:10px;background:var(--bg-elevated);color:var(--text-main);cursor:pointer}.omr-notification-item strong,.omr-notification-item small,.omr-notification-item span{display:block}.omr-notification-item strong{font-size:.78rem}.omr-notification-item small{margin-top:4px;color:var(--text-muted);font-size:.65rem}.omr-notification-item span{margin-top:5px;color:#4fc4a7;font-size:.65rem;font-weight:850}
+</style>
+
 </body>
 </html>
 
