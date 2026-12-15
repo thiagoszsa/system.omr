@@ -1949,8 +1949,8 @@ button .omr-pixel-icon{pointer-events:none;}
       </div>
 
       <div class="topbar-right">
-        <button type="button" class="icon-action-btn" id="global-search-toggle-btn" onclick="toggleGlobalSearch()" title="Pesquisar Militar e Copiar Cadastro">
-          <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></svg>
+        <button type="button" class="icon-action-btn" id="global-search-toggle-btn" onclick="toggleGlobalSearch()" title="Pesquisar Militar e Copiar Cadastro" aria-label="Pesquisar militar">
+          <img class="omr-pixel-icon" src="pixel-icons/search.png" alt="" aria-hidden="true" decoding="async" />
         </button>
         <button type="button" class="icon-action-btn" id="top-chat-btn" onclick="navigate('chat')" title="Bate-papo">
           <svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
@@ -2657,6 +2657,7 @@ button .omr-pixel-icon{pointer-events:none;}
     let seenNotificationIds = new Set(JSON.parse(localStorage.getItem("omr_seen_notifs") || "[]"));
     let seenChatMsgIds = new Set(JSON.parse(localStorage.getItem("omr_seen_chat_msgs") || "[]"));
     let lastTypingPingAt = 0;
+    let chatTypingExpiryTimer = null;
 
     let clientNetInfo = {
       ip: localStorage.getItem("omr_client_ip") || "",
@@ -3029,7 +3030,28 @@ button .omr-pixel-icon{pointer-events:none;}
           (Array.isArray(state.requirements) ? state.requirements : []).forEach(req => {
             if (req && req.id && !deletedIds.has(String(req.id))) mergedRequirements.set(String(req.id), req);
           });
-          const nextState = { ...state, deletedRequirementIds: [...deletedIds], requirements: [...mergedRequirements.values()] };
+          const mergedChats = { ...(latest.chats && typeof latest.chats === "object" ? latest.chats : {}) };
+          Object.entries(state.chats && typeof state.chats === "object" ? state.chats : {}).forEach(([threadId, localThread]) => {
+            if (!localThread || typeof localThread !== "object") return;
+            const remoteThread = mergedChats[threadId] && typeof mergedChats[threadId] === "object" ? mergedChats[threadId] : {};
+            const messagesById = new Map();
+            [...(Array.isArray(remoteThread.messages) ? remoteThread.messages : []), ...(Array.isArray(localThread.messages) ? localThread.messages : [])].forEach(message => {
+              if (message && message.id) messagesById.set(String(message.id), message);
+            });
+            mergedChats[threadId] = {
+              ...remoteThread,
+              ...localThread,
+              messages: [...messagesById.values()].sort((a, b) => Number(a.ts || 0) - Number(b.ts || 0))
+            };
+          });
+          const mergedChatTyping = { ...(latest.chatTyping && typeof latest.chatTyping === "object" ? latest.chatTyping : {}) };
+          Object.entries(state.chatTyping && typeof state.chatTyping === "object" ? state.chatTyping : {}).forEach(([threadId, localTyping]) => {
+            mergedChatTyping[threadId] = { ...(mergedChatTyping[threadId] || {}) };
+            Object.entries(localTyping || {}).forEach(([nick, timestamp]) => {
+              mergedChatTyping[threadId][nick] = Math.max(Number(mergedChatTyping[threadId][nick] || 0), Number(timestamp || 0));
+            });
+          });
+          const nextState = { ...state, chats: mergedChats, chatTyping: mergedChatTyping, deletedRequirementIds: [...deletedIds], requirements: [...mergedRequirements.values()] };
           transaction.set(STATE_DOC, nextState);
           return nextState;
         });
@@ -4701,6 +4723,13 @@ button .omr-pixel-icon{pointer-events:none;}
           if (wasNearBottom) scrollBox.scrollTop = scrollBox.scrollHeight;
         }
       }
+      if (chatTypingExpiryTimer) { clearTimeout(chatTypingExpiryTimer); chatTypingExpiryTimer = null; }
+      if (activeChatPartnerNick) {
+        const activeThreadId = getChatThreadId(u.nick, activeChatPartnerNick);
+        const typingAt = Number(state.chatTyping?.[activeThreadId]?.[activeChatPartnerNick.toLowerCase()] || 0);
+        const remaining = 4500 - (Date.now() - typingAt);
+        if (typingAt && remaining > 0) chatTypingExpiryTimer = setTimeout(() => { chatTypingExpiryTimer = null; refreshChatMessagesOnly(); }, remaining + 60);
+      }
       if (activeChatPartnerNick && markChatThreadAsRead(activeChatPartnerNick)) {
         const partner = activeChatPartnerNick;
         const threadId = getChatThreadId(u.nick, partner);
@@ -4839,24 +4868,20 @@ button .omr-pixel-icon{pointer-events:none;}
       const u = getCurrentUser();
       if (!u || !activeChatPartnerNick) return;
       const now = Date.now();
-      if (now - lastTypingPingAt < 2000) return;
+      if (now - lastTypingPingAt < 1100) return;
       lastTypingPingAt = now;
       const tid = getChatThreadId(u.nick, activeChatPartnerNick);
+      const typingNick = u.nick.toLowerCase();
       state.chatTyping = state.chatTyping || {};
       state.chatTyping[tid] = state.chatTyping[tid] || {};
-      state.chatTyping[tid][u.nick.toLowerCase()] = now;
-      // A digitação no chat altera somente chatTyping. Evita sobrescrever
-      // requerimentos e demais dados compartilhados com uma cópia antiga do estado.
-      const threadKey = tid;
-      const typingNick = u.nick.toLowerCase();
-      const typingAt = now;
+      state.chatTyping[tid][typingNick] = now;
       runTransaction(db, async (transaction) => {
         const snap = await transaction.get(STATE_DOC);
         if (!snap.exists()) return;
         const latest = snap.data();
         latest.chatTyping = latest.chatTyping && typeof latest.chatTyping === "object" ? latest.chatTyping : {};
-        latest.chatTyping[threadKey] = latest.chatTyping[threadKey] && typeof latest.chatTyping[threadKey] === "object" ? latest.chatTyping[threadKey] : {};
-        latest.chatTyping[threadKey][typingNick] = typingAt;
+        latest.chatTyping[tid] = latest.chatTyping[tid] && typeof latest.chatTyping[tid] === "object" ? latest.chatTyping[tid] : {};
+        latest.chatTyping[tid][typingNick] = now;
         transaction.set(STATE_DOC, latest);
       }).catch((err) => console.warn("Falha ao atualizar digitação do chat:", err));
     };
@@ -4877,62 +4902,51 @@ button .omr-pixel-icon{pointer-events:none;}
     window.sendChatMessage = async function() {
       const u = getCurrentUser();
       const inp = document.getElementById("chat-msg-input");
-      if (!u || !activeChatPartnerNick || !inp) return;
-      const text = inp.value.trim();
-      if (!text) return;
+      if (!u || !activeChatPartnerNick || !inp || inp.disabled) return;
+      const messageText = inp.value.trim();
+      if (!messageText) return;
 
-      const tid = getChatThreadId(u.nick, activeChatPartnerNick);
-      state.chats = state.chats || {};
-      if (!state.chats[tid]) {
-        state.chats[tid] = {
-          id: tid,
-          participants: [u.nick, activeChatPartnerNick],
-          messages: [],
-          hiddenFor: [],
-          clearedAt: {},
-          updatedAt: Date.now()
-        };
-      }
-
-      const thread = state.chats[tid];
-      thread.hiddenFor = [];
-      thread.updatedAt = Date.now();
-      thread.messages = Array.isArray(thread.messages) ? thread.messages : [];
-      thread.messages.push({
-        id: "msg-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
+      const partnerNick = activeChatPartnerNick;
+      const tid = getChatThreadId(u.nick, partnerNick);
+      const message = {
+        id: "msg-" + Date.now() + "-" + Math.random().toString(36).slice(2, 9),
         sender: u.nick,
-        text,
+        text: messageText,
         ts: Date.now(),
         readBy: [u.nick.toLowerCase()]
-      });
-
-      if (state.chatTyping?.[tid]) {
-        delete state.chatTyping[tid][u.nick.toLowerCase()];
-      }
-
-      inp.value = "";
+      };
+      inp.disabled = true;
       try {
-        await runTransaction(db, async (transaction) => {
+        const savedThread = await runTransaction(db, async (transaction) => {
           const snap = await transaction.get(STATE_DOC);
-          const latest = snap.exists() ? snap.data() : structuredClone(INITIAL_STATE);
+          if (!snap.exists()) throw new Error("Base de dados não encontrada.");
+          const latest = snap.data();
           latest.chats = latest.chats && typeof latest.chats === "object" ? latest.chats : {};
-          const current = latest.chats[tid] || {id:tid,participants:[u.nick,activeChatPartnerNick],messages:[],hiddenFor:[],clearedAt:{},updatedAt:Date.now()};
+          const current = latest.chats[tid] || { id: tid, participants: [u.nick, partnerNick], messages: [], hiddenFor: [], clearedAt: {}, updatedAt: Date.now() };
           current.messages = Array.isArray(current.messages) ? current.messages : [];
-          const msgId = thread.messages[thread.messages.length-1]?.id;
-          const pendingMsg = thread.messages.find(m => m.id === msgId);
-          if (pendingMsg && !current.messages.some(m => m.id === pendingMsg.id)) current.messages.push(pendingMsg);
-          current.participants = [u.nick,activeChatPartnerNick];
+          if (!current.messages.some(item => String(item.id) === String(message.id))) current.messages.push(message);
+          current.messages.sort((a, b) => Number(a.ts || 0) - Number(b.ts || 0));
+          current.participants = [u.nick, partnerNick];
           current.hiddenFor = [];
           current.updatedAt = Date.now();
           latest.chats[tid] = current;
           latest.chatTyping = latest.chatTyping && typeof latest.chatTyping === "object" ? latest.chatTyping : {};
           if (latest.chatTyping[tid]) delete latest.chatTyping[tid][u.nick.toLowerCase()];
           transaction.set(STATE_DOC, latest);
+          return current;
         });
+        state.chats = state.chats || {};
+        state.chats[tid] = savedThread;
+        if (state.chatTyping?.[tid]) delete state.chatTyping[tid][u.nick.toLowerCase()];
+        inp.value = "";
+        updateTopBadgesOnly();
         refreshChatMessagesOnly();
       } catch (err) {
         console.error("Erro ao enviar mensagem:", err);
-        showToast("Não foi possível enviar a mensagem. Tente novamente.", true);
+        showToast("A mensagem não foi enviada. Ela continua no campo para você tentar novamente.", true);
+      } finally {
+        inp.disabled = false;
+        if (document.activeElement !== inp) inp.focus();
       }
     };
 
@@ -5212,7 +5226,13 @@ button .omr-pixel-icon{pointer-events:none;}
         return `<div class="history-detail-row plain">${escapeHtml(line)}</div>`;
       };
       const licensePeriod = linkedReq?.endDate ? `Até ${String(linkedReq.endDate).split("-").reverse().join("/")}` : "";
-      const detailLinesHtml = `${hasRankDetail && rankValue ? `<div class="history-detail-row"><strong>Patente:</strong><span>${escapeHtml(rankValue)}</span></div>` : ""}${isLicenseRecord && licensePeriod ? `<div class="history-detail-row"><strong>Período:</strong><span>${escapeHtml(licensePeriod)}</span></div>` : ""}${lines.map(renderLine).join("")}`;
+      const isGratificationRecord = linkedType === "Gratificação" || modalityText === "Gratificação" || h?.category === "gratification";
+      const medalsFromHistory = String(rawText || "").match(/Medalhas\s*:\s*([+-]?\d+)/i);
+      const medalsAmount = linkedReq && linkedReq.type === "Gratificação" ? Number(linkedReq.medals || 0) : (medalsFromHistory ? Number(medalsFromHistory[1]) : null);
+      const medalsDetailHtml = isGratificationRecord && medalsAmount !== null && Number.isFinite(medalsAmount)
+        ? `<div class="history-detail-row"><strong>Medalhas:</strong><span>${medalsAmount > 0 ? "+" : ""}${medalsAmount.toLocaleString("pt-BR")} medalhas</span></div>`
+        : "";
+      const detailLinesHtml = `${hasRankDetail && rankValue ? `<div class="history-detail-row"><strong>Patente:</strong><span>${escapeHtml(rankValue)}</span></div>` : ""}${isLicenseRecord && licensePeriod ? `<div class="history-detail-row"><strong>Período:</strong><span>${escapeHtml(licensePeriod)}</span></div>` : ""}${medalsDetailHtml}${lines.map(renderLine).join("")}`;
       return `
         <article class="history-item pab-history-card">
           <div class="pab-history-topline"><span class="pab-history-category">${escapeHtml(h?.category === "gratification" ? "RECONHECIMENTO" : "REGISTRO FUNCIONAL")}</span><span class="pab-history-date">${escapeHtml(h?.date || "")}</span></div>
@@ -7818,19 +7838,36 @@ button .omr-pixel-icon{pointer-events:none;}
     window.adminEditCustomFunction = async function(id){const cfg=getSystemCustomization(),x=cfg.customFunctions.find(y=>y.id===id);if(!x)return;const name=prompt("Nome da função:",x.name);if(name===null)return;const rank=prompt("Cargo / patente vinculada:",x.rank||"");if(rank===null)return;const icon=prompt("URL do emblema:",x.iconUrl||"");if(icon===null)return;Object.assign(x,{name:name.trim()||x.name,rank:rank.trim(),iconUrl:icon.trim()});if(await persistSystemCustomization())showToast("Função atualizada.");};
     window.adminEditCustomModality = async function(id){const cfg=getSystemCustomization(),x=cfg.customRequirementModalities.find(y=>y.id===id);if(!x)return;const name=prompt("Nome da modalidade:",x.name);if(name===null)return;const icon=prompt("URL do ícone:",x.iconUrl||"");if(icon===null)return;Object.assign(x,{name:name.trim()||x.name,iconUrl:icon.trim()});if(await persistSystemCustomization())showToast("Modalidade atualizada.");};
 
+    window.adminMedalModeChanged = function() {
+      const mode = document.getElementById("admin-medal-mode")?.value || "grant";
+      const amount = document.getElementById("admin-medal-amount");
+      const button = document.getElementById("admin-medal-submit");
+      if (amount) {
+        amount.min = mode === "set" ? "0" : "1";
+        amount.placeholder = mode === "set" ? "Novo saldo total" : "Quantidade a conceder";
+      }
+      if (button) button.textContent = mode === "set" ? "Alterar saldo" : "Conceder";
+    };
+
     window.adminGrantMedals = async function() {
-      const actor=getCurrentUser();
-      if(!actor || (!actor.isAdmin && !isFounderNick(actor.nick) && !isHighAuthority(actor.nick))) return showToast("Sem permissão para conceder medalhas.",true);
-      const nick=(document.getElementById("admin-medal-nick")?.value||"").trim();
-      const amount=Number(document.getElementById("admin-medal-amount")?.value);
-      const note=(document.getElementById("admin-medal-note")?.value||"").trim();
-      const target=getUser(nick);
-      if(!target) return showToast("Militar não encontrado.",true);
-      if(!Number.isInteger(amount)||amount<=0) return showToast("Informe uma quantidade inteira maior que zero.",true);
-      target.medalsBalance=getMedalBalance(target)+amount;
-      target.history=Array.isArray(target.history)?target.history:[];
-      target.history.unshift({author:actor.nick,category:"gratification",modalityText:"Concessão administrativa",isPositive:true,obs:`Medalhas: +${amount}\nObservações: ${note||"Concessão pelo Painel do Admin"}`,date:formatDateTime(),status:"Aprovado"});
-      if(await saveState()){showToast(`${amount.toLocaleString("pt-BR")} medalhas concedidas a ${target.nick}.`);renderCurrentView();}
+      const actor = getCurrentUser();
+      if (!actor || (!actor.isAdmin && !isFounderNick(actor.nick) && !isHighAuthority(actor.nick))) return showToast("Sem permissão para administrar medalhas.", true);
+      const mode = document.getElementById("admin-medal-mode")?.value || "grant";
+      const nick = (document.getElementById("admin-medal-nick")?.value || "").trim();
+      const amount = Number(document.getElementById("admin-medal-amount")?.value);
+      const target = getUser(nick);
+      if (!target) return showToast("Militar não encontrado.", true);
+      if (!Number.isInteger(amount) || amount < 0 || (mode === "grant" && amount === 0)) return showToast(mode === "set" ? "Informe um saldo inteiro igual ou maior que zero." : "Informe uma quantidade inteira maior que zero.", true);
+      const previousBalance = getMedalBalance(target);
+      const nextBalance = mode === "set" ? amount : previousBalance + amount;
+      target.medalsBalance = nextBalance;
+      if (await saveState()) {
+        const message = mode === "set"
+          ? `Saldo de ${target.nick} atualizado para ${nextBalance.toLocaleString("pt-BR")} medalhas.`
+          : `${amount.toLocaleString("pt-BR")} medalhas concedidas a ${target.nick}.`;
+        showToast(message);
+        renderCurrentView();
+      }
     };
 
     // ==================== LOJA DE MEDALHAS ====================
@@ -7985,8 +8022,13 @@ button .omr-pixel-icon{pointer-events:none;}
           ${buildSystemCustomizationHtml()}
 
           <section class="omr-admin-medal-grant">
-            <div class="omr-admin-medal-title"><span>✦</span><div><strong>Conceder medalhas</strong><small>Crédito administrativo direto para qualquer militar.</small></div></div>
-            <div class="omr-admin-medal-form"><input id="admin-medal-nick" class="form-control" placeholder="Nick do militar"/><input id="admin-medal-amount" class="form-control" type="number" min="1" step="1" placeholder="Quantidade"/><input id="admin-medal-note" class="form-control" placeholder="Motivo (opcional)"/><button type="button" class="btn btn-green" onclick="adminGrantMedals()">Conceder</button></div>
+            <div class="omr-admin-medal-title"><span>✦</span><div><strong>Gestão de medalhas</strong><small>Conceda medalhas ou defina diretamente o saldo de um militar. Essas operações administrativas não criam gratificações no histórico.</small></div></div>
+            <div class="omr-admin-medal-form">
+              <select id="admin-medal-mode" class="form-control" onchange="adminMedalModeChanged()"><option value="grant">Conceder medalhas</option><option value="set">Alterar quantidade</option></select>
+              <input id="admin-medal-nick" class="form-control" placeholder="Nick do militar"/>
+              <input id="admin-medal-amount" class="form-control" type="number" min="1" step="1" placeholder="Quantidade a conceder"/>
+              <button id="admin-medal-submit" type="button" class="btn btn-green" onclick="adminGrantMedals()">Conceder</button>
+            </div>
           </section>
 
           <div style="font-size:0.74rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;">Hierarquia Oficial</div>
@@ -8840,10 +8882,10 @@ body.light-theme .topbar{background:rgba(255,255,255,.93)!important;border-botto
     if(/emblema/.test(text))return 'medal';
     if(/medalhista|conquista|trof[eé]u/.test(text))return 'trophy';
     if(/requerimento|solicita|aprova|pendente/.test(text))return 'checklist';
+    if(/pesquis|buscar|localizar/.test(text))return 'search';
     if(/perfil|militar|conta|usu[aá]rio/.test(text))return 'avatar';
     if(/chat|mensagem|conversa/.test(text))return 'chat';
     if(/notifica|alerta/.test(text))return 'bell';
-    if(/pesquis|buscar|localizar/.test(text))return 'search';
     if(/configura|prefer[eê]ncia|ajuste|tema/.test(text))return 'gear';
     if(/document|regimento|regulamento|certific|diploma/.test(text))return 'folder';
     if(/aula|curso|educa/.test(text))return 'lesson';
@@ -8877,7 +8919,20 @@ body.light-theme .topbar{background:rgba(255,255,255,.93)!important;border-botto
 })();
 </script>
 
-<style id="omr-pixel-icon-final-tune">.nav-modality-icon{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:34px!important;min-width:34px!important;height:34px!important}.nav-modality-icon:before{display:none!important;content:none!important}.nav-modality-icon img.omr-pixel-icon{width:30px!important;height:30px!important;min-width:30px!important;margin:0!important;object-fit:contain!important;image-rendering:pixelated!important}.omr-shop-hero-icon img{width:100%;height:100%;object-fit:contain}</style>\n</body>
+<style id="omr-pixel-icon-final-tune">.nav-modality-icon{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:34px!important;min-width:34px!important;height:34px!important}.nav-modality-icon:before{display:none!important;content:none!important}.nav-modality-icon img.omr-pixel-icon{width:30px!important;height:30px!important;min-width:30px!important;margin:0!important;object-fit:contain!important;image-rendering:pixelated!important}.omr-shop-hero-icon img{width:100%;height:100%;object-fit:contain}</style>\n
+<style id="omr-dec15-icon-size-and-chat-fix">
+  .omr-pixel-icon{width:29px!important;height:29px!important;min-width:29px!important}
+  .omr-pixel-icon.omr-pixel-sm{width:21px!important;height:21px!important;min-width:21px!important}
+  .omr-pixel-icon.omr-pixel-lg{width:43px!important;height:43px!important;min-width:43px!important}
+  .icon-action-btn>.omr-pixel-icon{width:30px!important;height:30px!important;min-width:30px!important}
+  .bottom-nav-btn>.omr-pixel-icon{width:26px!important;height:26px!important;min-width:26px!important}
+  .nav-modality-icon img.omr-pixel-icon{width:27px!important;height:27px!important;min-width:27px!important}
+  .hamburger-btn span{width:14px!important;height:2px!important}
+  .omr-admin-medal-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto!important}
+  @media(max-width:620px){.omr-admin-medal-form{grid-template-columns:1fr 1fr!important}.omr-admin-medal-form select,.omr-admin-medal-form input:nth-child(2),.omr-admin-medal-form button{grid-column:1/-1!important}}
+</style>
+
+</body>
 </html>
 
 <style id="omr-latest-layout-tune">
