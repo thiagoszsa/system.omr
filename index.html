@@ -1819,6 +1819,26 @@
     body.light-theme .rank-list-row{background:#fff!important;border-color:#e3e8ed!important}body.light-theme .document-paper-cover{background:linear-gradient(145deg,#eee6d5,#e2d4b5 60%,#d2c29b)!important}body.light-theme .official-announcement-card .home-ann-body{color:#536171!important}
   </style>
 
+
+<style id="omr-pixel-art-theme">
+:root{--omr-pixel-shadow:0 2px 0 rgba(0,0,0,.32)}
+.omr-pixel-icon{display:inline-block;flex:0 0 auto;width:30px!important;height:20px!important;min-width:30px;vertical-align:middle;background-image:url('pixel-icons.png');background-repeat:no-repeat;background-size:500% 500%;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));}
+.omr-pixel-icon.omr-pixel-sm{width:22px!important;height:15px!important;min-width:22px;}
+.omr-pixel-icon.omr-pixel-lg{width:42px!important;height:28px!important;min-width:42px;}
+.omr-px-menu{background-position:0% 0%}.omr-px-home{background-position:25% 0%}.omr-px-search{background-position:50% 0%}.omr-px-mail{background-position:75% 0%}.omr-px-bell{background-position:100% 0%}
+.omr-px-sun{background-position:0% 25%}.omr-px-avatar{background-position:25% 25%}.omr-px-users{background-position:50% 25%}.omr-px-clock{background-position:75% 25%}.omr-px-checklist{background-position:100% 25%}
+.omr-px-shop{background-position:0% 50%}.omr-px-medal{background-position:25% 50%}.omr-px-gift{background-position:50% 50%}.omr-px-trophy{background-position:75% 50%}.omr-px-shield{background-position:100% 50%}
+.omr-px-book{background-position:0% 75%}.omr-px-certificate{background-position:25% 75%}.omr-px-birthday{background-position:50% 75%}.omr-px-gear{background-position:75% 75%}.omr-px-chat{background-position:100% 75%}
+.omr-px-edit{background-position:0% 100%}.omr-px-trash{background-position:25% 100%}.omr-px-check{background-position:50% 100%}.omr-px-coins{background-position:75% 100%}.omr-px-megaphone{background-position:100% 100%}
+.nav-modality-icon .omr-pixel-icon{width:27px!important;height:18px!important;min-width:27px;}
+.nav-item-left>.omr-pixel-icon,.bottom-nav-btn>.omr-pixel-icon{margin-right:7px;}
+.icon-action-btn>.omr-pixel-icon{width:36px!important;height:24px!important;min-width:36px;}
+/* Remove the old monochrome SVG sizing after its pixel sprite replacement. */
+.omr-pixel-replaced{display:inline-block!important;stroke:none!important;fill:none!important;}
+button .omr-pixel-icon{pointer-events:none;}
+@media(max-width:700px){.omr-pixel-icon{width:27px!important;height:18px!important;min-width:27px}.omr-pixel-icon.omr-pixel-sm{width:20px!important;height:13px!important;min-width:20px}.icon-action-btn>.omr-pixel-icon{width:32px!important;height:21px!important;min-width:32px}}
+</style>
+
 </head>
 <body>
 
@@ -2237,6 +2257,20 @@
       send: `<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
       users: `<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
     };
+
+    // Pixel-art icon set: replaces the old line SVG icon templates without touching app logic.
+    const omrPixelIcon = (name, size='') => `<span class="omr-pixel-icon ${size==='sm'?'omr-pixel-sm':size==='lg'?'omr-pixel-lg':''} omr-px-${name}" aria-hidden="true"></span>`;
+    Object.assign(ICONS, {
+      sun: omrPixelIcon('sun'), moon: omrPixelIcon('sun'), calendar: omrPixelIcon('birthday','lg'),
+      megaphone: omrPixelIcon('megaphone'), camera: omrPixelIcon('avatar'), clipboard: omrPixelIcon('checklist'),
+      scale: omrPixelIcon('shield'), shield: omrPixelIcon('shield'), book: omrPixelIcon('book'), scroll: omrPixelIcon('checklist'),
+      search: omrPixelIcon('search'), gear: omrPixelIcon('gear'), copy: omrPixelIcon('check','sm'), trash: omrPixelIcon('trash','sm'),
+      edit: omrPixelIcon('edit','sm'), plus: omrPixelIcon('check','sm'), chevronRight: omrPixelIcon('check','sm'),
+      chevronLeft: omrPixelIcon('check','sm'), check: omrPixelIcon('check','sm'), x: omrPixelIcon('trash','sm'),
+      ban: omrPixelIcon('shield','sm'), clock: omrPixelIcon('clock'), play: omrPixelIcon('clock'), stopSquare: omrPixelIcon('clock'),
+      loopArrows: omrPixelIcon('clock','sm'), bell: omrPixelIcon('bell'), mail: omrPixelIcon('mail'), send: omrPixelIcon('chat'), users: omrPixelIcon('users')
+    });
+
 
     const REQ_MODALITIES = [
       "Promoção",
@@ -8751,6 +8785,50 @@ body.light-theme .topbar{background:rgba(255,255,255,.93)!important;border-botto
 <style id="omr-profile-emblem-settings-controls">
 .omr-emblem-settings-list{display:grid;gap:8px;margin-top:4px}.omr-emblem-settings-row{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-card);min-width:0}.omr-emblem-settings-row>img{width:42px;height:42px;object-fit:contain;flex:0 0 42px}.omr-emblem-settings-info{flex:1;min-width:0}.omr-emblem-settings-info strong{display:block;font-size:.78rem;overflow-wrap:anywhere}.omr-emblem-state{display:inline-block;margin-top:4px;font-size:.63rem;font-weight:850}.omr-emblem-state.visible{color:#4fc49b}.omr-emblem-state.hidden{color:#d6b75f}.omr-emblem-state.removed{color:#df8585}.omr-emblem-settings-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.omr-emblem-action{padding:7px 9px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-elevated);color:var(--text-main);font-size:.65rem;font-weight:850;cursor:pointer}.omr-emblem-action.remove{color:#e58a8a;border-color:rgba(220,100,100,.3)}.omr-emblem-action.restore{color:#55c6a3;border-color:rgba(70,190,155,.3)}@media(max-width:520px){.omr-emblem-settings-row{align-items:flex-start;flex-wrap:wrap}.omr-emblem-settings-actions{width:100%;padding-left:52px;justify-content:flex-start}}
 </style>
+
+<script id="omr-pixel-art-runtime">
+(function(){
+  const positions={menu:[0,0],home:[1,0],search:[2,0],mail:[3,0],bell:[4,0],sun:[0,1],avatar:[1,1],users:[2,1],clock:[3,1],checklist:[4,1],shop:[0,2],medal:[1,2],gift:[2,2],trophy:[3,2],shield:[4,2],book:[0,3],certificate:[1,3],birthday:[2,3],gear:[3,3],chat:[4,3],edit:[0,4],trash:[1,4],check:[2,4],coins:[3,4],megaphone:[4,4]};
+  function sprite(name, old){const p=positions[name]||positions.check;const size=old&&old.classList&&old.classList.contains('ui-icon-sm')?'omr-pixel-sm':old&&old.classList&&old.classList.contains('ui-icon-lg')?'omr-pixel-lg':'';const el=document.createElement('span');el.className='omr-pixel-icon '+size+' omr-px-'+name;el.setAttribute('aria-hidden','true');el.style.backgroundPosition=(p[0]*25)+'% '+(p[1]*25)+'%';return el;}
+  function infer(el){
+    const mod=el.closest('[data-mod]')?.getAttribute('data-mod');
+    if(mod){const m={'Promoção':'medal','Rebaixamento':'shield','Advertência':'megaphone','Notificação':'bell','Demissão':'trash','Exoneração':'avatar','Licença':'clock','Contrato':'certificate','Venda':'coins','Gratificação':'medal'};return m[mod]||'check';}
+    const host=el.closest('button,a,[role="button"]')||el.parentElement;
+    const text=((host?.innerText||'')+' '+(host?.id||'')+' '+(typeof host?.className==='string'?host.className:'')+' '+(host?.getAttribute('title')||'')+' '+(host?.getAttribute('aria-label')||'')+' '+(host?.getAttribute('onclick')||'')).toLowerCase();
+    if(/menu|drawer|hamburger|navega/.test(text))return 'menu';
+    if(/tema|theme|modo|sol/.test(text))return 'sun';
+    if(/in[ií]cio|home|in[ií]cial/.test(text))return 'home';
+    if(/turno|horas|tempo/.test(text))return 'clock';
+    if(/loja|cat[aá]logo/.test(text))return 'shop';
+    if(/resgate|presente/.test(text))return 'gift';
+    if(/emblema|medalha|gratifica|premia|honra/.test(text))return 'medal';
+    if(/requerimento|solicita|aprova|pendente/.test(text))return 'checklist';
+    if(/perfil|militar|conta|usu[aá]rio/.test(text))return 'avatar';
+    if(/chat|mensagem|conversa/.test(text))return 'chat';
+    if(/notifica|alerta/.test(text))return 'bell';
+    if(/pesquis|buscar|localizar/.test(text))return 'search';
+    if(/configura|prefer[eê]ncia|ajuste|tema/.test(text))return 'gear';
+    if(/document|regimento|regulamento|certific|diploma/.test(text))return 'certificate';
+    if(/aula|curso|educa/.test(text))return 'book';
+    if(/listagem|membros|efetivo|equipe|usu[aá]rios/.test(text))return 'users';
+    if(/painel|admin|drh|si|supremo|seguran/.test(text))return 'shield';
+    if(/copiar|confirmar|salvar|concluir|enviar/.test(text))return 'check';
+    if(/editar|alterar/.test(text))return 'edit';
+    if(/apagar|excluir|remover|cancelar|sair/.test(text))return 'trash';
+    if(/valor|moeda|medalhas/.test(text))return 'coins';
+    if(/anivers[aá]rio|nascimento/.test(text))return 'birthday';
+    return 'check';
+  }
+  function replace(root){
+    (root.matches&&root.matches('svg.ui-icon')?[root]:[]).concat(Array.from(root.querySelectorAll?root.querySelectorAll('svg.ui-icon'):[])).forEach(svg=>{if(svg.dataset.pixelDone)return;const name=infer(svg);const repl=sprite(name,svg);repl.dataset.pixelDone='1';svg.replaceWith(repl);});
+    (root.matches&&root.matches('.nav-modality-icon svg')?[root]:[]).concat(Array.from(root.querySelectorAll?root.querySelectorAll('.nav-modality-icon svg'):[])).forEach(svg=>{if(svg.dataset.pixelDone)return;const name=infer(svg);const repl=sprite(name,svg);repl.dataset.pixelDone='1';svg.replaceWith(repl);});
+  }
+  // Give all static icons a pixel-art equivalent, then catch dynamically rendered cards/modals.
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>replace(document),{once:true});else replace(document);
+  const mo=new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)replace(n);})));mo.observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
 </body>
 </html>
 
