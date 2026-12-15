@@ -1822,21 +1822,15 @@
 
 <style id="omr-pixel-art-theme">
 :root{--omr-pixel-shadow:0 2px 0 rgba(0,0,0,.32)}
-.omr-pixel-icon{display:inline-block;flex:0 0 auto;width:30px!important;height:20px!important;min-width:30px;vertical-align:middle;background-image:url('pixel-icons.png');background-repeat:no-repeat;background-size:500% 500%;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));}
-.omr-pixel-icon.omr-pixel-sm{width:22px!important;height:15px!important;min-width:22px;}
-.omr-pixel-icon.omr-pixel-lg{width:42px!important;height:28px!important;min-width:42px;}
-.omr-px-menu{background-position:0% 0%}.omr-px-home{background-position:25% 0%}.omr-px-search{background-position:50% 0%}.omr-px-mail{background-position:75% 0%}.omr-px-bell{background-position:100% 0%}
-.omr-px-sun{background-position:0% 25%}.omr-px-avatar{background-position:25% 25%}.omr-px-users{background-position:50% 25%}.omr-px-clock{background-position:75% 25%}.omr-px-checklist{background-position:100% 25%}
-.omr-px-shop{background-position:0% 50%}.omr-px-medal{background-position:25% 50%}.omr-px-gift{background-position:50% 50%}.omr-px-trophy{background-position:75% 50%}.omr-px-shield{background-position:100% 50%}
-.omr-px-book{background-position:0% 75%}.omr-px-certificate{background-position:25% 75%}.omr-px-birthday{background-position:50% 75%}.omr-px-gear{background-position:75% 75%}.omr-px-chat{background-position:100% 75%}
-.omr-px-edit{background-position:0% 100%}.omr-px-trash{background-position:25% 100%}.omr-px-check{background-position:50% 100%}.omr-px-coins{background-position:75% 100%}.omr-px-megaphone{background-position:100% 100%}
-.nav-modality-icon .omr-pixel-icon{width:27px!important;height:18px!important;min-width:27px;}
+.omr-pixel-icon{display:inline-block!important;flex:0 0 auto;width:32px!important;height:32px!important;min-width:32px;max-width:100%;object-fit:contain;vertical-align:middle;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22));}
+.omr-pixel-icon.omr-pixel-sm{width:24px!important;height:24px!important;min-width:24px;}
+.omr-pixel-icon.omr-pixel-lg{width:46px!important;height:46px!important;min-width:46px;}
+.nav-modality-icon .omr-pixel-icon{width:30px!important;height:30px!important;min-width:30px;}
 .nav-item-left>.omr-pixel-icon,.bottom-nav-btn>.omr-pixel-icon{margin-right:7px;}
-.icon-action-btn>.omr-pixel-icon{width:36px!important;height:24px!important;min-width:36px;}
-/* Remove the old monochrome SVG sizing after its pixel sprite replacement. */
+.icon-action-btn>.omr-pixel-icon{width:36px!important;height:36px!important;min-width:36px;}
 .omr-pixel-replaced{display:inline-block!important;stroke:none!important;fill:none!important;}
 button .omr-pixel-icon{pointer-events:none;}
-@media(max-width:700px){.omr-pixel-icon{width:27px!important;height:18px!important;min-width:27px}.omr-pixel-icon.omr-pixel-sm{width:20px!important;height:13px!important;min-width:20px}.icon-action-btn>.omr-pixel-icon{width:32px!important;height:21px!important;min-width:32px}}
+@media(max-width:700px){.omr-pixel-icon{width:29px!important;height:29px!important;min-width:29px}.omr-pixel-icon.omr-pixel-sm{width:22px!important;height:22px!important;min-width:22px}.icon-action-btn>.omr-pixel-icon{width:34px!important;height:34px!important;min-width:34px}}
 </style>
 
 </head>
@@ -2028,8 +2022,8 @@ button .omr-pixel-icon{pointer-events:none;}
         <span class="nav-item-left"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 5 4h14l2 4.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5z"/><path d="M3 8.5h18M8 8.5a4 4 0 0 0 8 0M8 13h8M9 17h6"/><path d="m7 4 1-2h8l1 2"/></svg>Loja</span><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div id="sub-shop" class="nav-sublist">
-        <button type="button" class="nav-subitem" onclick="navigate('shop-emblems')"><span class="nav-modality-icon">🏅</span>Emblemas</button>
-        <button type="button" class="nav-subitem" onclick="navigate('shop-rewards')"><span class="nav-modality-icon">🎁</span>Resgates</button>
+        <button type="button" class="nav-subitem" onclick="navigate('shop-emblems')"><span class="nav-modality-icon"><img class="omr-pixel-icon" src="pixel-icons/medal.png" alt="" aria-hidden="true"></span>Emblemas</button>
+        <button type="button" class="nav-subitem" onclick="navigate('shop-rewards')"><span class="nav-modality-icon"><img class="omr-pixel-icon" src="pixel-icons/gift.png" alt="" aria-hidden="true"></span>Resgates</button>
       </div>
 
       <button type="button" class="nav-item" onclick="toggleSubmenu('sub-req')">
@@ -2259,16 +2253,16 @@ button .omr-pixel-icon{pointer-events:none;}
     };
 
     // Pixel-art icon set: replaces the old line SVG icon templates without touching app logic.
-    const omrPixelIcon = (name, size='') => `<span class="omr-pixel-icon ${size==='sm'?'omr-pixel-sm':size==='lg'?'omr-pixel-lg':''} omr-px-${name}" aria-hidden="true"></span>`;
+    const omrPixelIcon = (name, size='') => `<img class="omr-pixel-icon ${size==='sm'?'omr-pixel-sm':size==='lg'?'omr-pixel-lg':''} omr-px-${name}" src="pixel-icons/${name}.png" alt="" aria-hidden="true" loading="lazy" decoding="async">`;
     Object.assign(ICONS, {
-      sun: omrPixelIcon('sun'), moon: omrPixelIcon('sun'), calendar: omrPixelIcon('birthday','lg'),
-      megaphone: omrPixelIcon('megaphone'), camera: omrPixelIcon('avatar'), clipboard: omrPixelIcon('checklist'),
-      scale: omrPixelIcon('shield'), shield: omrPixelIcon('shield'), book: omrPixelIcon('book'), scroll: omrPixelIcon('checklist'),
-      search: omrPixelIcon('search'), gear: omrPixelIcon('gear'), copy: omrPixelIcon('check','sm'), trash: omrPixelIcon('trash','sm'),
-      edit: omrPixelIcon('edit','sm'), plus: omrPixelIcon('check','sm'), chevronRight: omrPixelIcon('check','sm'),
-      chevronLeft: omrPixelIcon('check','sm'), check: omrPixelIcon('check','sm'), x: omrPixelIcon('trash','sm'),
-      ban: omrPixelIcon('shield','sm'), clock: omrPixelIcon('clock'), play: omrPixelIcon('clock'), stopSquare: omrPixelIcon('clock'),
-      loopArrows: omrPixelIcon('clock','sm'), bell: omrPixelIcon('bell'), mail: omrPixelIcon('mail'), send: omrPixelIcon('chat'), users: omrPixelIcon('users')
+      sun: omrPixelIcon('sun'), moon: omrPixelIcon('moon'), calendar: omrPixelIcon('calendar','lg'),
+      megaphone: omrPixelIcon('megaphone'), camera: omrPixelIcon('camera'), clipboard: omrPixelIcon('checklist'),
+      scale: omrPixelIcon('shield'), shield: omrPixelIcon('shield'), book: omrPixelIcon('book'), scroll: omrPixelIcon('certificate'),
+      search: omrPixelIcon('search'), gear: omrPixelIcon('gear'), copy: omrPixelIcon('copy','sm'), trash: omrPixelIcon('trash','sm'),
+      edit: omrPixelIcon('edit','sm'), plus: omrPixelIcon('plus','sm'), chevronRight: omrPixelIcon('arrow-right','sm'),
+      chevronLeft: omrPixelIcon('arrow-left','sm'), check: omrPixelIcon('check','sm'), x: omrPixelIcon('x','sm'),
+      ban: omrPixelIcon('ban','sm'), clock: omrPixelIcon('clock'), play: omrPixelIcon('play'), stopSquare: omrPixelIcon('stop'),
+      loopArrows: omrPixelIcon('refresh','sm'), bell: omrPixelIcon('bell'), mail: omrPixelIcon('mail'), send: omrPixelIcon('chat'), users: omrPixelIcon('users')
     });
 
 
@@ -2300,20 +2294,20 @@ button .omr-pixel-icon{pointer-events:none;}
 
     function requirementTypeIcon(type) {
       const customModality = (state?.systemCustomization?.customRequirementModalities || []).find(item => item.name === type);
-      if (customModality?.iconUrl) return `<img src="${escapeHtml(customModality.iconUrl)}" alt="" style="width:19px;height:19px;object-fit:contain;vertical-align:middle"/>`;
+      if (customModality?.iconUrl) return `<img src="${escapeHtml(customModality.iconUrl)}" alt="" style="width:30px;height:30px;object-fit:contain;vertical-align:middle;image-rendering:pixelated"/>`;
       const icons = {
-        "Exoneração": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M3 21v-2a7 7 0 0 1 14 0v2M16 5l6 6m0-6-6 6"/></svg>`,
-        "Demissão": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V4a2 2 0 0 1 2-2h8v19"/><path d="M13 12h8m-3-3 3 3-3 3M7 7h2"/></svg>`,
-        "Venda": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.7-1.8-1-3.1-1-1.7 0-2.9.8-2.9 2s1.2 1.8 3 2.2 3 1 3 2.3-1.2 2.3-3.1 2.3c-1.3 0-2.5-.4-3.4-1.2M12 5.5v13"/></svg>`,
-        "Contrato": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/></svg>`,
-        "Notificação": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2l13 4V7L3 11zM16 9a4 4 0 0 1 0 6M5 14l2 6h3l-1-5M19 8l2-2m-2 12 2 2"/></svg>`,
-        "Promoção": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg>`,
-        "Rebaixamento": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>`,
-        "Advertência": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.8 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/><path d="M12 9v5m0 3h.01"/></svg>`,
-        "Licença": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 14 18-5-7 7-3-1-3 4-2-1 2-4-5 0Z"/><path d="m10 12 3-7 2 1-1 6"/></svg>`,
-        "Gratificação": `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8M12 6.5l.8 1.6 1.8.3-1.3 1.3.3 1.8-1.6-.8-1.6.8.3-1.8-1.3-1.3 1.8-.3Z"/></svg>`
+        "Promoção": "promotion",
+        "Rebaixamento": "demotion",
+        "Advertência": "warning",
+        "Notificação": "megaphone",
+        "Demissão": "dismissal",
+        "Exoneração": "exoneration",
+        "Licença": "license",
+        "Contrato": "contract",
+        "Venda": "coins",
+        "Gratificação": "gratification"
       };
-      return icons[type] || ICONS.clipboard;
+      return omrPixelIcon(icons[type] || 'check');
     }
 
     const DEFAULT_CLASS_COURSES = ["Curso Introdutório Militar (CIM)"];
@@ -8788,48 +8782,102 @@ body.light-theme .topbar{background:rgba(255,255,255,.93)!important;border-botto
 
 <script id="omr-pixel-art-runtime">
 (function(){
-  const positions={menu:[0,0],home:[1,0],search:[2,0],mail:[3,0],bell:[4,0],sun:[0,1],avatar:[1,1],users:[2,1],clock:[3,1],checklist:[4,1],shop:[0,2],medal:[1,2],gift:[2,2],trophy:[3,2],shield:[4,2],book:[0,3],certificate:[1,3],birthday:[2,3],gear:[3,3],chat:[4,3],edit:[0,4],trash:[1,4],check:[2,4],coins:[3,4],megaphone:[4,4]};
-  function sprite(name, old){const p=positions[name]||positions.check;const size=old&&old.classList&&old.classList.contains('ui-icon-sm')?'omr-pixel-sm':old&&old.classList&&old.classList.contains('ui-icon-lg')?'omr-pixel-lg':'';const el=document.createElement('span');el.className='omr-pixel-icon '+size+' omr-px-'+name;el.setAttribute('aria-hidden','true');el.style.backgroundPosition=(p[0]*25)+'% '+(p[1]*25)+'%';return el;}
+  const modalityIcons={
+    'Promoção':'promotion',
+    'Rebaixamento':'demotion',
+    'Advertência':'warning',
+    'Notificação':'megaphone',
+    'Demissão':'dismissal',
+    'Exoneração':'exoneration',
+    'Licença':'license',
+    'Contrato':'contract',
+    'Venda':'coins',
+    'Gratificação':'gratification'
+  };
+  const aliases={
+    menu:'menu',home:'home',search:'search',mail:'mail',bell:'bell',sun:'sun',moon:'moon',
+    avatar:'avatar',users:'users',clock:'clock',checklist:'checklist',shop:'shop',chat:'chat',
+    medal:'medal',gift:'gift',trophy:'trophy',shield:'shield',book:'book',certificate:'certificate',
+    promotion:'promotion',demotion:'demotion',warning:'warning',megaphone:'megaphone',dismissal:'dismissal',
+    exoneration:'exoneration',license:'license',contract:'contract',coins:'coins',
+    gratification:'gratification',functions:'functions',folder:'folder',lesson:'lesson',
+    gear:'gear',edit:'edit',trash:'trash',check:'check',list:'list',copy:'copy',
+    plus:'plus',x:'x',camera:'camera',calendar:'calendar',birthday:'birthday',play:'play',
+    stop:'stop',refresh:'refresh',ban:'ban','arrow-right':'arrow-right','arrow-left':'arrow-left'
+  };
+  function sprite(name, old){
+    name=aliases[name]||'check';
+    const size=old&&old.classList&&old.classList.contains('ui-icon-sm')?'omr-pixel-sm':old&&old.classList&&old.classList.contains('ui-icon-lg')?'omr-pixel-lg':'';
+    const el=document.createElement('img');
+    el.className='omr-pixel-icon '+size+' omr-px-'+name;
+    el.src='pixel-icons/'+name+'.png';
+    el.alt=''; el.setAttribute('aria-hidden','true'); el.loading='lazy'; el.decoding='async';
+    el.dataset.pixelDone='1';
+    return el;
+  }
   function infer(el){
-    const mod=el.closest('[data-mod]')?.getAttribute('data-mod');
-    if(mod){const m={'Promoção':'medal','Rebaixamento':'shield','Advertência':'megaphone','Notificação':'bell','Demissão':'trash','Exoneração':'avatar','Licença':'clock','Contrato':'certificate','Venda':'coins','Gratificação':'medal'};return m[mod]||'check';}
-    const host=el.closest('button,a,[role="button"]')||el.parentElement;
+    const modNode=el.closest('[data-mod]');
+    const mod=modNode?.getAttribute('data-mod');
+    if(mod&&modalityIcons[mod])return modalityIcons[mod];
+    const host=el.closest('button,a,[role="button"],.nav-subitem')||el.parentElement;
     const text=((host?.innerText||'')+' '+(host?.id||'')+' '+(typeof host?.className==='string'?host.className:'')+' '+(host?.getAttribute('title')||'')+' '+(host?.getAttribute('aria-label')||'')+' '+(host?.getAttribute('onclick')||'')).toLowerCase();
+    if(/promo[cç][aã]o/.test(text))return 'promotion';
+    if(/rebaixamento/.test(text))return 'demotion';
+    if(/advert[eê]ncia|aviso/.test(text))return 'warning';
+    if(/notifica[cç][aã]o/.test(text))return 'megaphone';
+    if(/demiss[aã]o/.test(text))return 'dismissal';
+    if(/exonera[cç][aã]o/.test(text))return 'exoneration';
+    if(/licen[cç]a/.test(text))return 'license';
+    if(/contrato/.test(text))return 'contract';
+    if(/venda/.test(text))return 'coins';
+    if(/gratifica[cç][aã]o/.test(text))return 'gratification';
     if(/menu|drawer|hamburger|navega/.test(text))return 'menu';
     if(/tema|theme|modo|sol/.test(text))return 'sun';
     if(/in[ií]cio|home|in[ií]cial/.test(text))return 'home';
     if(/turno|horas|tempo/.test(text))return 'clock';
     if(/loja|cat[aá]logo/.test(text))return 'shop';
     if(/resgate|presente/.test(text))return 'gift';
-    if(/emblema|medalha|gratifica|premia|honra/.test(text))return 'medal';
+    if(/emblema/.test(text))return 'medal';
+    if(/medalhista|conquista|trof[eé]u/.test(text))return 'trophy';
     if(/requerimento|solicita|aprova|pendente/.test(text))return 'checklist';
     if(/perfil|militar|conta|usu[aá]rio/.test(text))return 'avatar';
     if(/chat|mensagem|conversa/.test(text))return 'chat';
     if(/notifica|alerta/.test(text))return 'bell';
     if(/pesquis|buscar|localizar/.test(text))return 'search';
     if(/configura|prefer[eê]ncia|ajuste|tema/.test(text))return 'gear';
-    if(/document|regimento|regulamento|certific|diploma/.test(text))return 'certificate';
-    if(/aula|curso|educa/.test(text))return 'book';
+    if(/document|regimento|regulamento|certific|diploma/.test(text))return 'folder';
+    if(/aula|curso|educa/.test(text))return 'lesson';
     if(/listagem|membros|efetivo|equipe|usu[aá]rios/.test(text))return 'users';
+    if(/fun[cç][oõ]es/.test(text))return 'functions';
     if(/painel|admin|drh|si|supremo|seguran/.test(text))return 'shield';
-    if(/copiar|confirmar|salvar|concluir|enviar/.test(text))return 'check';
+    if(/copiar/.test(text))return 'copy';
+    if(/confirmar|salvar|concluir|aprovar/.test(text))return 'check';
+    if(/adicionar|novo|incluir/.test(text))return 'plus';
     if(/editar|alterar/.test(text))return 'edit';
-    if(/apagar|excluir|remover|cancelar|sair/.test(text))return 'trash';
+    if(/apagar|excluir|remover/.test(text))return 'trash';
+    if(/cancelar|fechar/.test(text))return 'x';
     if(/valor|moeda|medalhas/.test(text))return 'coins';
     if(/anivers[aá]rio|nascimento/.test(text))return 'birthday';
+    if(/lista|listar/.test(text))return 'list';
     return 'check';
   }
   function replace(root){
-    (root.matches&&root.matches('svg.ui-icon')?[root]:[]).concat(Array.from(root.querySelectorAll?root.querySelectorAll('svg.ui-icon'):[])).forEach(svg=>{if(svg.dataset.pixelDone)return;const name=infer(svg);const repl=sprite(name,svg);repl.dataset.pixelDone='1';svg.replaceWith(repl);});
-    (root.matches&&root.matches('.nav-modality-icon svg')?[root]:[]).concat(Array.from(root.querySelectorAll?root.querySelectorAll('.nav-modality-icon svg'):[])).forEach(svg=>{if(svg.dataset.pixelDone)return;const name=infer(svg);const repl=sprite(name,svg);repl.dataset.pixelDone='1';svg.replaceWith(repl);});
+    const svgs=[];
+    if(root.matches&&root.matches('svg.ui-icon'))svgs.push(root);
+    if(root.querySelectorAll)svgs.push(...root.querySelectorAll('svg.ui-icon'));
+    svgs.forEach(svg=>{if(svg.dataset.pixelDone)return;const repl=sprite(infer(svg),svg);svg.replaceWith(repl);});
+    const modalitySvgs=[];
+    if(root.matches&&root.matches('.nav-modality-icon svg'))modalitySvgs.push(root);
+    if(root.querySelectorAll)modalitySvgs.push(...root.querySelectorAll('.nav-modality-icon svg'));
+    modalitySvgs.forEach(svg=>{if(svg.dataset.pixelDone)return;const repl=sprite(infer(svg),svg);svg.replaceWith(repl);});
   }
-  // Give all static icons a pixel-art equivalent, then catch dynamically rendered cards/modals.
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>replace(document),{once:true});else replace(document);
-  const mo=new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)replace(n);})));mo.observe(document.documentElement,{childList:true,subtree:true});
+  const mo=new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)replace(n);})));
+  mo.observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 
-</body>
+<style id="omr-pixel-icon-final-tune">.nav-modality-icon{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:34px!important;min-width:34px!important;height:34px!important}.nav-modality-icon:before{display:none!important;content:none!important}.nav-modality-icon img.omr-pixel-icon{width:30px!important;height:30px!important;min-width:30px!important;margin:0!important;object-fit:contain!important;image-rendering:pixelated!important}.omr-shop-hero-icon img{width:100%;height:100%;object-fit:contain}</style>\n</body>
 </html>
 
 <style id="omr-latest-layout-tune">
